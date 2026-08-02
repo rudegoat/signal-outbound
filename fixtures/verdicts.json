@@ -1,307 +1,917 @@
 {
-  "stripe": {
+  "abnormalsecurity": {
+    "size_fit": 0,
+    "industry_fit": 20,
+    "motion_fit": 8,
+    "timing": 12,
+    "score": 40,
     "verdict": "reject",
-    "score": 15,
-    "reasoning": "Stripe is an enterprise-scale sales org with 79 sales roles out of 548 total openings (14% ratio), which signals business-as-usual expansion rather than a GTM motion shift. They operate with massive procurement cycles and established vendor relationships\u2014wrong motion for Vantage.",
+    "reasoning": "Abnormal Security is a mature enterprise-scale security vendor (1,514 employees) executing a global land-grab expansion, not building a new outbound motion. Only 3 SDR/BDR roles among 22 sales hires signals backfill and regional AE scaling for existing motion, not GTM transformation. This is a 12-month procurement cycle enterprise buyer, not our ICP.",
     "key_signals": [
-      "548 total open roles (enterprise scale)",
-      "79 sales roles across many regions and verticals (distributed hiring, not concentrated build)",
-      "14:1 total-to-sales ratio indicates mature, steady-state org",
-      "No SDR/BDR concentration (only 14 SDR/BDR vs 79 AEs)"
+      "1,514 employee company \u2014 enterprise-scale org",
+      "Only 3 SDR/BDR of 22 sales roles \u2014 no junior outbound team formation",
+      "13 Enterprise AE + Major AE roles spread across 6+ regions \u2014 regional expansion, not new motion",
+      "30.6% of total hiring is sales, but denominator is 72 roles \u2014 absolute scale mismatch",
+      "18 roles posted in 30d \u2014 active hiring, but no motion signal"
+    ],
+    "risks": [
+      "If Abnormal is entering a new vertical or geography with a greenfield outbound team (hidden from titles), we'd underweight motion_fit",
+      "If 3 SDR/BDR roles are part of a larger inside-sales rebuild we can't see in the data, motion_fit could be higher"
     ],
     "suggested_angle": ""
   },
-  "gitlab": {
+  "airlockdigital": {
+    "size_fit": 8,
+    "industry_fit": 0,
+    "motion_fit": 8,
+    "timing": 20,
+    "score": 36,
     "verdict": "reject",
-    "score": 15,
-    "reasoning": "GitLab is an enterprise-scale organization with 184 total open roles and a sales-to-total ratio of 16% (30/184)\u2014this signals business-as-usual hiring, not a scaling outbound motion. Zero SDR/BDR roles and 30 AE backfills across geographies indicate they're staffing an established global sales org, not building or scaling an outbound team. They will have procurement-driven buying cycles and an entrenched stack.",
+    "reasoning": "Airlock Digital shows a massive, enterprise-scale hiring blitz (27 roles, 66.7% sales) with 13 senior director-level positions across fragmented regional territories\u2014this is a classic land-grab expansion, not a new outbound team formation. Without confirmed B2B software classification and with the hiring pattern suggesting established enterprise sales infrastructure, this falls outside our ICP despite strong hiring velocity.",
     "key_signals": [
-      "0 SDR/BDR roles (no early-stage outbound motion)",
-      "30/184 total roles = 16% ratio (distributed backfilling, not GTM push)",
-      "All Account Executive backfills across regions (replacing seats, not scaling)",
-      "Enterprise-scale org (184 open roles) = wrong buying motion"
+      "18 sales roles posted in last 30 days (strong timing signal)",
+      "13 senior sales roles (13 Directors/Enterprise roles) suggests mature org restructuring",
+      "Only 3 SDR/BDR roles among 18 sales hires (minority of mix)",
+      "Multi-region Director expansion across 6+ states (land-grab, not team-building)",
+      "66.7% of total hiring is sales (disproportionate ratio)"
+    ],
+    "risks": [
+      "If Airlock Digital is a high-growth B2B SaaS company undergoing rapid scaling, this would actually be a strong fit\u2014we may be over-indexing on the 'enterprise' pattern",
+      "Unknown employee count means we may be misjudging baseline org size; if they're <200 headcount, this is a legitimate scaling motion",
+      "Company classification unclear from data; if they're SaaS not services, motion_fit should be higher"
     ],
     "suggested_angle": ""
   },
-  "datadog": {
+  "alphasense": {
+    "size_fit": 8,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 20,
+    "score": 60,
     "verdict": "reject",
-    "score": 8,
-    "reasoning": "Datadog is an enterprise-scale sales organization with 153 open sales roles across dozens of global regions and locations\u2014this is high-volume, procurement-driven hiring at the wrong motion for Vantage. While they meet technical criteria (B2B SaaS, sales hiring), the scale (153/429 = 36% sales hiring) and organizational maturity indicate they operate through established vendor management processes with 12+ month sales cycles, not the agile outbound team dynamics Vantage targets.",
+    "reasoning": "AlphaSense is an enterprise-scale operator with 210 total open roles and 30 sales roles (14.3% ratio), which signals business-as-usual scaling rather than a nascent outbound motion. Only 5 SDR/BDR roles among 30 sales openings\u2014dominated by AEs and managers across many regions\u2014indicates a land-grab hiring pattern typical of mature enterprise orgs, not a team being built from scratch.",
     "key_signals": [
-      "429 total open roles (enterprise scale)",
-      "153 sales roles across 12+ geographies",
-      "Majority AE roles (not SDR/BDR forward)",
-      "Only 15 SDR/BDR roles relative to 150+ AEs"
+      "210 total open roles (enterprise scale)",
+      "Only 5 SDR/BDR out of 30 sales roles",
+      "7 senior sales roles (building management layers)",
+      "30 sales roles posted in 30d (recent activity)",
+      "Multi-region hiring: US (3 cities), UK, Remote"
+    ],
+    "risks": [
+      "If AlphaSense is actually mid-market and this is a real outbound expansion (not just AE seat-filling), motion_fit would be higher",
+      "Unknown headcount means we may be underestimating size_fit; 210 open roles suggests 1000+ total employees, well beyond typical ICP"
     ],
     "suggested_angle": ""
   },
-  "figma": {
+  "delinea": {
+    "size_fit": 20,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 10,
+    "score": 62,
     "verdict": "reject",
-    "score": 15,
-    "reasoning": "Figma is an enterprise-scale sales org with 46 open sales roles across 6+ regions\u2014this signals a mature, global GTM machine operating at a scale and complexity (procurement cycles, regional teams, multi-tier segmentation) that doesn't match Vantage's motion. The 26% sales-to-total ratio masks that these are almost entirely backfill/scaling AEs (zero SDR/BDR roles), not a team forming signal.",
+    "reasoning": "While Delinea is squarely in our industry and size band (68 headcount, 25.4% sales hiring ratio), the motion is enterprise-driven, not outbound-team-building. Only 1 SDR/BDR role against 13 senior sales roles and 16 AEs across multiple geographies signals a land-grab expansion of an existing enterprise sales org, not a nascent outbound motion that needs our tooling.",
     "key_signals": [
-      "176 total open roles (enterprise scale)",
-      "Zero SDR/BDR roles (mature stack, no early-stage onboarding)",
-      "46 AE positions across Enterprise/Mid-Market segments globally",
-      "13 senior sales roles (likely VPs/Directors managing established teams)"
+      "16 sales roles / 63 total (25.4%) \u2014 meaningful GTM push",
+      "13 senior sales roles (Directors, Managers) \u2014 large org restructuring",
+      "Only 1 SDR/BDR role \u2014 not building a dedicated outbound team",
+      "7 roles posted in 30d \u2014 recent activity",
+      "68 headcount \u2014 established company, not scaling from zero"
+    ],
+    "risks": [
+      "New sales leadership (13 senior hires) *could* be re-evaluating tools \u2014 if we reach them in the next 60 days, they may be in stack review",
+      "The 'Manager, Sales Development Representatives' role might indicate intent to build an SDR org that isn't yet reflected in individual SDR postings"
     ],
     "suggested_angle": ""
   },
-  "airbnb": {
+  "flexport": {
+    "size_fit": 8,
+    "industry_fit": 0,
+    "motion_fit": 18,
+    "timing": 20,
+    "score": 46,
     "verdict": "reject",
-    "score": 15,
-    "reasoning": "Airbnb is enterprise-scale (180 total roles) with only 2 isolated AE backfills (0.01% of hiring). No SDR/BDR roles, no senior sales leadership hires, and the ratio signals business-as-usual replacement hiring, not a GTM push. Wrong motion entirely.",
+    "reasoning": "Flexport is a logistics/transportation company, not B2B software\u2014our playbooks and integrations don't map to their sales cycle. While they show strong outbound hiring signals (13 SDR/BDR roles, 40 sales hires in 30 days), the core industry mismatch disqualifies them; we'd be selling into a business model where our tooling has no competitive edge.",
     "key_signals": [
-      "2 senior AE roles only (no SDR/BDR or sales leadership)",
-      "0.01% sales-to-total hiring ratio (2 of 180)",
-      "Enterprise-scale org with established sales infrastructure",
-      "Isolated regional backfills, not team scaling"
+      "40 sales roles posted in last 30 days",
+      "13 SDR/BDR roles (strong outbound signal)",
+      "13 senior sales roles (leadership build-out)",
+      "26.3% of hiring is sales-focused (meaningful GTM push)",
+      "Multi-region expansion (Amsterdam, Atlanta, Denver, San Francisco)"
+    ],
+    "risks": [
+      "Flexport has modernized its GTM and may use SaaS tooling despite logistics origin",
+      "Their outbound team could adopt playbook-driven sequencing if buyer personas are B2B",
+      "Company size (2,857 employees) shows scale and budget for tooling"
     ],
     "suggested_angle": ""
   },
-  "doordashusa": {
+  "grafanalabs": {
+    "size_fit": 3,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 18,
+    "score": 53,
     "verdict": "reject",
-    "score": 15,
-    "reasoning": "DoorDash is an enterprise-scale organization with 472 total roles and 44 sales positions (9.3% ratio), but they operate as a consumer marketplace platform, not B2B software. Their sales hiring is heavily weighted toward account management and enterprise ad sales (non-outbound motion roles), with only 1 SDR/BDR role\u2014insufficient signal for an outbound team forming. This is business-as-usual hiring at scale, not a GTM motion we can serve.",
+    "reasoning": "Grafana Labs is enterprise-scale (1,824 employees) with 142 total open roles\u2014this is a large, mature organization executing a broad GTM expansion, not a focused outbound motion being built. While they have 17 sales roles and 3 SDR/BDRs posted in the last 30 days, the 12% ratio and multi-region AE spread signal enterprise land-grab hiring rather than the outbound-team-scaling signal our ICP targets.",
     "key_signals": [
-      "Only 1 SDR/BDR role (no outbound team building)",
-      "Consumer marketplace business model, not B2B SaaS",
-      "44 sales roles across 472 total (business-as-usual scaling, not concentrated GTM push)",
-      "Account Manager and enterprise ad sales titles (not outbound-dependent roles)"
+      "3 SDR/BDR roles (strongest signal for outbound tooling need)",
+      "2 senior sales hires (Director, Regional Sales Director) - leadership in place",
+      "17 sales roles in 30 days (fresh hiring wave)",
+      "B2B software company with clear SaaS motion"
+    ],
+    "risks": [
+      "If Grafana is consolidating or restructuring sales ops, they may re-evaluate the full stack despite scale",
+      "New regional/senior leadership could drive tool evaluation even in large orgs",
+      "Sales roles concentrated in commercial/SDR tiers might indicate a scrappier GTM team than typical enterprise"
     ],
     "suggested_angle": ""
   },
-  "coinbase": {
+  "hightouch": {
+    "size_fit": 18,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 16,
+    "score": 66,
     "verdict": "reject",
-    "score": 15,
-    "reasoning": "Coinbase is an enterprise-scale organization with 162 open roles and only 1 sales hire (0.6% ratio), indicating business-as-usual hiring rather than an active outbound motion. A single Senior Account Manager backfill doesn't signal a team build or stack re-evaluation, and their massive hiring footprint suggests they operate through procurement-driven sales cycles misaligned with our GTM motion.",
+    "reasoning": "Hightouch is scaling aggressively (68 open roles, 41% sales hiring), but the motion is enterprise land-grab, not outbound development. Only 4 SDR/BDR roles among 28 sales openings\u2014the rest are regional Enterprise AE spreads and solutions engineering, indicating a top-down expansion with established reps, not a ground-up outbound team formation. Our sequencing and call-coaching tooling doesn't fit an enterprise deal-closing motion.",
     "key_signals": [
-      "1 sales role out of 162 total (0.6% ratio)",
-      "No SDR/BDR roles",
-      "Enterprise-scale org with 162 concurrent openings",
-      "Single isolated senior IC hire (backfill pattern)"
+      "4 SDR/BDR roles (weak signal for outbound motion building)",
+      "28 total sales roles with heavy Enterprise AE footprint across 6+ regions",
+      "7 senior sales roles (Manager, Solutions Engineering leads)",
+      "12 sales roles posted in last 30 days (active hiring, recent momentum)",
+      "41% of 68 total roles in sales (meaningful GTM push)"
+    ],
+    "risks": [
+      "If the 4 SDR/BDR roles signal an incoming outbound transformation, we may be premature\u2014they could be the seed of a new motion.",
+      "Hightouch's positioning as a reverse-ETL platform could expand into mid-market outbound; firm may be building AE coverage before scaling SDR teams downstream.",
+      "Unknown headcount means we can't confirm if this is truly enterprise-scale or a mid-market company with aggressive expansion."
     ],
     "suggested_angle": ""
   },
-  "brex": {
+  "kong": {
+    "size_fit": 8,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 10,
+    "score": 50,
     "verdict": "reject",
-    "score": 15,
-    "reasoning": "Brex is an enterprise-scale fintech with 302 total roles and 54 sales openings (18% ratio)\u2014this signals business-as-usual scaling for a massive org, not an emerging outbound motion. They operate at the scale where procurement cycles and vendor consolidation dominate; they're not a GTM-stage company evaluating new sales tools.",
+    "reasoning": "Kong is a large, mature enterprise sales org (962 employees, 93 total roles) executing a regional land-grab strategy rather than building a new outbound motion. Only 1 SDR/BDR role against 23 total sales hires signals backfill and geographic expansion of existing AE teams, not GTM acceleration. Recent activity is minimal (6 roles in 30d) for an org this size.",
     "key_signals": [
-      "302 total open roles (enterprise scale)",
-      "54 sales roles across multiple seniority levels and functions",
-      "Multi-region hiring (6 locations globally)",
-      "Heavy senior sales leadership hiring (35 senior roles)",
-      "GTM operations/enablement roles suggest mature stack already in place"
+      "1 SDR/BDR vs. 23 sales roles = AE-heavy, not motion-building",
+      "7 senior sales roles in absolute terms, but distributed across regions (France, Germany, Italy, Dubai, etc.) = established org scaling, not new team",
+      "962 employees = enterprise-scale headcount",
+      "24.7% of hiring in sales = normal for mature SaaS, not a spike",
+      "6 roles posted in 30d = slow recent velocity"
+    ],
+    "risks": [
+      "If Kong is restructuring its sales org or launching a new product line with dedicated outbound teams, this could be misclassified",
+      "The ANZ and public sector AE roles could indicate new verticals, though the pattern looks geographic rather than motion-based"
     ],
     "suggested_angle": ""
   },
-  "robinhood": {
+  "pigment": {
+    "size_fit": 0,
+    "industry_fit": 20,
+    "motion_fit": 8,
+    "timing": 5,
+    "score": 33,
     "verdict": "reject",
-    "score": 5,
-    "reasoning": "Robinhood has 0 open sales roles despite 128 total open positions, indicating no active outbound team building or scaling. This is a consumer fintech company, not B2B software, making them outside our ICP regardless of hiring volume.",
+    "reasoning": "Pigment is a 686-person enterprise software company executing a global expansion and backfill strategy, not building a new outbound motion. Zero SDR/BDR roles, AE-only hiring across 7+ regions, and 12 sales managers signal mature org re-staffing\u2014not the scaling GTM team we target.",
     "key_signals": [
-      "0 sales roles out of 128 total",
-      "0 SDR/BDR positions",
-      "0 senior sales hires",
-      "Consumer fintech (not B2B SaaS)"
+      "27 sales roles open but 0 SDR/BDR (all AE/Manager/TAM)",
+      "686 employees\u2014well outside mid-market ICP band",
+      "27.8% of hiring is sales (business-as-usual ratio for enterprise)",
+      "Multi-region AE spread (Austin, Frankfurt, London, Paris, SF, NYC) indicates geographic expansion backfill",
+      "Only 5 sales roles posted in last 30 days despite 27 total\u2014stale requisitions"
     ],
-    "suggested_angle": ""
-  },
-  "vercel": {
-    "verdict": "reject",
-    "score": 25,
-    "reasoning": "Vercel is enterprise-scale (81 total roles, 14 sales = 17% ratio is healthy), but the sales hiring mix signals a mature, established GTM motion\u2014not an actively *building* outbound team. Only 1 SDR/BDR role among 14 sales hires indicates they're scaling AEs and leadership, not onboarding new reps who need tooling. This is stack-already-settled territory.",
-    "key_signals": [
-      "14 sales roles (strong absolute number)",
-      "Only 1 SDR/BDR among them (weak signal for new outbound motion)",
-      "3 senior sales roles + 10 AE variants (mature org re-optimization, not new team formation)",
-      "81 total roles (enterprise-scale hiring, different buying motion)"
-    ],
-    "suggested_angle": ""
-  },
-  "mongodb": {
-    "verdict": "reject",
-    "score": 15,
-    "reasoning": "MongoDB is enterprise-scale with 86 sales roles across 399 total openings (21.5% ratio). While they have SDR/BDR and senior sales hiring, this is a massive, established org with global multi-region expansion typical of Fortune 500 procurement cycles\u2014not a scaling team evaluating their first sales stack.",
-    "key_signals": [
-      "86 sales roles across 399 total (enterprise volume)",
-      "4 SDR/BDR roles (too small relative to scale)",
-      "12 senior sales roles (restructuring, not new motion)",
-      "Multi-region global expansion pattern",
-      "Established company (MongoDB is public/mature)"
-    ],
-    "suggested_angle": ""
-  },
-  "cloudflare": {
-    "verdict": "reject",
-    "score": 15,
-    "reasoning": "Cloudflare is enterprise-scale (284 total roles, 90 sales roles = 32% ratio looks strong in isolation, but absolute headcount and multi-region/multi-segment hiring across 18 senior roles indicates a mature, distributed sales org). They operate with procurement-driven enterprise buying cycles incompatible with our motion\u2014this is business-as-usual scaling for a large public company, not a emerging GTM motion.",
-    "key_signals": [
-      "284 total open roles (enterprise-scale org)",
-      "90 sales roles across multiple geographies and segments (AI, Enterprise, Developer, Japan, LATAM, SAARC)",
-      "18 senior sales roles including multiple Directors and Head of GTM (established leadership structure, not new evaluation)",
-      "Only 3 SDR/BDR roles despite 90 sales headcount (not building outbound motion\u2014backfilling mature org)"
-    ],
-    "suggested_angle": ""
-  },
-  "elastic": {
-    "verdict": "reject",
-    "score": 15,
-    "reasoning": "Elastic is an enterprise-scale organization with 232 total open roles and 48 sales positions (21% ratio), operating across 6+ regions with heavy federal/public sector and strategic account focus. This hiring volume and procurement-driven motion (Enterprise AAE, FedCiv, FSI) indicates a mature sales org with 12-month procurement cycles\u2014not a GTM team scaling outbound motion that needs sales engagement tooling.",
-    "key_signals": [
-      "48 sales roles across global regions = enterprise hiring scale",
-      "Only 4 SDR/BDR roles (rest are AAE/strategic/federal) = no outbound team building",
-      "Public sector focus (FedCiv, Federal Account Executive) = procurement-driven sales",
-      "6 senior sales roles = stack already mature and established"
+    "risks": [
+      "Pigment may be quietly building an inside sales or net-new sales development layer we can't see in job titles",
+      "Enterprise expansion into EMEA could signal first-time outbound motion in those regions\u2014worth manual review if founder/investor signals align"
     ],
     "suggested_angle": ""
   },
   "plaid": {
+    "size_fit": 0,
+    "industry_fit": 20,
+    "motion_fit": 8,
+    "timing": 5,
+    "score": 33,
     "verdict": "reject",
-    "score": 0,
-    "reasoning": "Plaid has zero open roles across the entire company, including zero sales roles. Without any hiring momentum, there's no signal of an outbound motion being built or scaled, which is our core qualification criterion.",
+    "reasoning": "Plaid is a mature, enterprise-scale organization (1,405 employees) with 113 total open roles\u2014well outside our ICP band. While they have 27 sales roles (23.9% of hiring), the structure is clearly a large-org maintenance cycle: mostly AEs and AMs across named/territorial accounts and geographies, with only 2 SDR/BDR roles and minimal recent activity (10 posted in 30d). This is procurement-driven enterprise hiring, not an outbound motion we can serve.",
     "key_signals": [
-      "0 total open roles",
-      "0 sales roles",
-      "0 SDR/BDR roles",
-      "0 senior sales roles"
+      "1,405 employee headcount (well above ICP)",
+      "113 total open roles (enterprise-scale hiring)",
+      "Only 2 SDR/BDR roles out of 27 sales openings",
+      "AE/AM spread across named accounts, regions, and verticals (land/expand, not building outbound)",
+      "10 roles posted in last 30 days (stale relative to size)"
+    ],
+    "risks": [
+      "If Plaid is actually restructuring or spinning up a new outbound line of business within one vertical, we'd miss it\u2014but current signals suggest territorial/account management scaling, not outbound team formation",
+      "Senior sales roles (11 count) could indicate leadership churn and stack re-evaluation, but the AE/AM structure contradicts a greenfield outbound build"
     ],
     "suggested_angle": ""
   },
-  "attentive": {
-    "verdict": "qualify",
-    "score": 78,
-    "reasoning": "Attentive is actively scaling an outbound motion with 3 SDR/BDR roles plus 2 Account Executives across multiple regions (US, UK, AUS), signaling a deliberate GTM expansion. The 8 sales roles out of 44 total (18%) is a meaningful ratio indicating a focused sales hiring push. This is a B2B SaaS company (customer communication platform) building distributed sales capacity, not backfilling.",
-    "key_signals": [
-      "3 SDR/BDR roles open across geographies",
-      "2 AE roles (Mid-Market + Enterprise) alongside SDRs",
-      "Multi-region expansion (US, UK, AUS)",
-      "18% sales-to-total hiring ratio shows GTM prioritization",
-      "No senior sales leadership hire (slight gap), but scaling motion is clear"
-    ],
-    "suggested_angle": "You're expanding your outbound engine across three regions\u2014Vantage helps your new SDRs/AEs work smarter with sequencing, call coaching, and pipeline visibility from day one."
-  },
-  "klaviyo": {
+  "postman": {
+    "size_fit": 18,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 22,
+    "score": 72,
     "verdict": "reject",
-    "score": 15,
-    "reasoning": "Klaviyo is enterprise-scale with 152 total roles and 41 sales positions (27% ratio), operating at a magnitude where they likely have established procurement processes and 12-month buying cycles. While they have some SDR/BDR roles (3), the volume and geographic distribution signal a mature, well-resourced sales org that doesn't match our GTM motion\u2014they're not in a scrappy scaling phase where Vantage's rep-enablement tooling is a quick win.",
+    "reasoning": "Postman is a large, mature B2B SaaS company with strong timing (17 sales roles posted in 30d, 5 senior hires), but the motion_fit is weak: zero SDR/BDR roles and a geographically dispersed AE-only hiring pattern (Pune, Korea, Delhi, Germany, Japan) signals enterprise land-grab and regional backfill, not an outbound team being built from scratch. Their sales stack is already settled at scale.",
     "key_signals": [
-      "152 total open roles (enterprise scale)",
-      "Only 3 SDR/BDR roles despite 41 sales hires (mature team, not building from scratch)",
-      "19 senior sales roles indicate established leadership structure",
-      "Global hiring across 6 regions (established GTM)"
+      "17 sales roles in 30 days (strong recency)",
+      "5 senior sales roles (Head of GTM, Regional Director, etc.)",
+      "0 SDR/BDR openings (critical miss)",
+      "15% sales-to-total ratio (meaningful GTM spend)",
+      "Global multi-region AE spread (enterprise playbook, not outbound startup motion)"
+    ],
+    "risks": [
+      "Postman may be launching a new outbound-first GTM initiative under the new Head of GTM Centralized Planning\u2014if so, they'd be evaluating tools",
+      "Missing employee count data means we're inferring maturity from hiring volume alone; could be earlier-stage than appears"
     ],
     "suggested_angle": ""
   },
-  "braze": {
+  "profound": {
+    "size_fit": 20,
+    "industry_fit": 20,
+    "motion_fit": 8,
+    "timing": 5,
+    "score": 53,
     "verdict": "reject",
-    "score": 15,
-    "reasoning": "Braze is an enterprise-scale sales org with 93 sales roles out of 247 total openings (38% ratio is high, but the absolute scale and composition signal established, mature GTM). Only 1 SDR/BDR role despite massive AE hiring indicates they're backfilling and expanding existing teams, not building a new outbound motion. This is a procurement-cycle enterprise buyer, not an emerging sales team that needs sequencing and coaching tools.",
+    "reasoning": "Profound shows strong size and industry fit (225 employees, software), but motion_fit is too low: zero SDR/BDR roles and zero sales hires in the last 30 days signal a mature, stable sales org conducting routine backfills rather than building outbound. The 16 sales roles are spread across AE tiers, account management, and GTM ops\u2014classic enterprise scaling pattern, not early-stage motion building.",
     "key_signals": [
-      "247 total open roles \u2014 enterprise scale",
-      "93 sales roles across multiple geographies and segments \u2014 backfilling mature teams",
-      "Only 1 SDR/BDR role \u2014 no early-stage sales motion building",
-      "32 senior sales roles \u2014 already has established leadership"
+      "0 SDR/BDR roles (no outbound team formation)",
+      "0 sales roles posted in last 30 days (stale reqs, no urgency)",
+      "Sales titles skew toward AE/AM/ops (backfill and optimization, not growth)",
+      "225 employees, 19% sales hiring ratio (mature org, business-as-usual hiring)"
+    ],
+    "risks": [
+      "If 7 senior sales roles include a new Head of Sales or VP hired recently (not in data), they may be re-evaluating stack in Q1\u2014would elevate motion_fit.",
+      "If Profound is quietly transitioning to outbound after a land-and-expand phase, timing data may lag job board visibility."
+    ],
+    "suggested_angle": ""
+  },
+  "remotecom": {
+    "size_fit": 8,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 16,
+    "score": 56,
+    "verdict": "reject",
+    "reasoning": "While Remote is a B2B SaaS company with strong timing (17 sales roles in 30d) and clear GTM investment (13% of headcount), the motion_fit falls short. The 28 sales roles are heavily weighted toward enterprise distribution (4 senior roles, 6 Solutions Consultants, multi-region AE spread) rather than building a core outbound SDR/BDR team\u2014only 15 SDR/BDR roles across massive hiring suggests backfill and geographic expansion, not a new outbound motion.",
+    "key_signals": [
+      "215 total open roles (enterprise-scale hiring)",
+      "28 sales roles with only 15 SDR/BDR (not the core motion signal)",
+      "4 senior sales roles + Solutions Consultants (land-grab expansion, not motion build)",
+      "13% sales-to-total ratio (meaningful GTM push)",
+      "17 roles posted in 30d (active, but stale underlying growth)"
+    ],
+    "risks": [
+      "Remote may be simultaneously scaling outbound in specific regions; multi-region SDR hiring could signal a new distributed outbound program we're misjudging as backfill.",
+      "Unknown employee count prevents sizing confidence; if Remote is <150 headcount, the GTM motion intensity changes materially."
+    ],
+    "suggested_angle": ""
+  },
+  "vanta": {
+    "size_fit": 0,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 8,
+    "score": 40,
+    "verdict": "reject",
+    "reasoning": "Vanta is a 1,843-person enterprise-scale sales org that falls outside our ICP. The 22% sales hiring ratio and 100 total open roles signal a company-wide expansion, not a focused outbound motion build. While they have 6 SDR/BDR roles, they're hiring at enterprise velocity with procurement-driven buying cycles.",
+    "key_signals": [
+      "1,843 employees \u2014 well beyond mid-market",
+      "100 total open roles \u2014 company-wide scaling, not GTM-focused",
+      "6 SDR/BDR roles among 22 sales hires \u2014 diluted by 16 AE roles across 6 regions",
+      "6 senior sales roles \u2014 leadership adds suggest organizational restructure, not new motion"
+    ],
+    "risks": [
+      "If Vanta is spinning up a new subsidiary or product line with its own independent GTM, this could be a greenfield outbound build we're misjudging as enterprise sprawl",
+      "If the 6 SDR/BDR roles represent a newly formalized development team (previously ad-hoc), there could be urgency to tool them quickly"
+    ],
+    "suggested_angle": ""
+  },
+  "xometry": {
+    "size_fit": 8,
+    "industry_fit": 12,
+    "motion_fit": 12,
+    "timing": 16,
+    "score": 48,
+    "verdict": "reject",
+    "reasoning": "Xometry is a B2B marketplace platform (supplier + buyer sides), not a B2B SaaS company where our sequencing and call-coaching playbooks are built. The 39 sales roles across 6 regions with zero SDR/BDR openings signals enterprise-scale hiring (land-grab across geographies for existing AE roles) rather than a nascent outbound motion needing tooling onboarding.",
+    "key_signals": [
+      "39 sales roles, 17.2% of total (meaningful ratio)",
+      "5 senior sales roles posted in 30 days",
+      "Zero SDR/BDR roles\u2014no early-stage outbound team forming",
+      "Multi-region AE-heavy distribution (Charlotte, Chicago, Denver, etc.)",
+      "Marketplace business model (supplier + buyer sales channels)"
+    ],
+    "risks": [
+      "If Xometry is rapidly scaling a new outbound segment within the supplier/buyer motion, they may need engagement tooling despite the AE-only hiring pattern",
+      "Unknown headcount makes it hard to confirm whether this is true enterprise-scale or a fast-growing mid-market company scaling regionally"
     ],
     "suggested_angle": ""
   },
   "amplitude": {
+    "size_fit": 18,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 10,
+    "score": 60,
     "verdict": "reject",
-    "score": 28,
-    "reasoning": "While Amplitude is a B2B SaaS company with 8 sales roles open, the sales-to-total hiring ratio (8/42 = 19%) suggests business-as-usual hiring rather than an aggressive GTM push. More critically, there are only 2 SDR/BDR roles\u2014the strongest signal for an emerging outbound motion\u2014and the remaining 6 roles are AEs and Sales Engineers, which indicates they're filling out an existing org rather than building a new outbound team from scratch.",
+    "reasoning": "While Amplitude is a solid B2B software company actively hiring sales (8 roles, 19% of headcount), the motion is enterprise-focused land-grab, not outbound team scaling. Only 2 SDR/BDR roles among 8 total sales hires, with zero senior sales leadership driving stack re-evaluation, and 5 roles posted in 30d suggests backfill velocity rather than urgent GTM acceleration.",
     "key_signals": [
-      "Only 2 SDR/BDR roles (weak signal for new outbound motion)",
-      "6 AE/Senior AE roles suggest backfilling/scaling existing team",
-      "19% sales-to-total hiring ratio (8 of 42) = business as usual",
-      "No Head of Sales or Sales Manager roles (no stack re-evaluation trigger)",
-      "B2B SaaS (correct industry)"
+      "42 total open roles suggests established company, not early-stage",
+      "2 SDR/BDR roles out of 8 sales hires (25%) \u2014 weak outbound signal",
+      "Enterprise + Strategic AE titles dominate \u2014 territory/account-based hiring pattern",
+      "No senior sales leadership hires (Head of Sales, Sales Manager, Director)",
+      "5 of 8 roles posted in last 30 days \u2014 incremental hiring, not urgent push"
+    ],
+    "risks": [
+      "Unknown headcount could shift size_fit if much smaller than inferred",
+      "If the 2 SDR/BDR roles are part of a newly-formed outbound team in a previously AE-only org, motion_fit could be underweighted",
+      "Rapid international expansion (India, Saudi Arabia, UK) could signal new market entry requiring new playbooks"
     ],
     "suggested_angle": ""
   },
-  "mixpanel": {
+  "carta": {
+    "size_fit": 0,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 8,
+    "score": 40,
     "verdict": "reject",
-    "score": 15,
-    "reasoning": "Mixpanel is a mature, enterprise-scale sales org with 16 sales roles across multiple regions and senior hiring (9 senior/manager roles), indicating an established GTM function re-optimizing rather than building outbound motion. Zero SDR/BDR roles signal they're not forming a new outbound team\u2014they're scaling account management and partnership models in existing markets.",
+    "reasoning": "Carta is a mature, large-scale enterprise (2,046 employees) running business-as-usual hiring across 59 roles. The 10.2% sales-to-total ratio and only 1 SDR/BDR opening signal portfolio maintenance rather than a new outbound motion being built. This is exactly the type of established org our ICP excludes.",
     "key_signals": [
-      "0 SDR/BDR roles",
-      "9 senior/manager roles (Account Managers, Partner Sales Managers) \u2014 stack already settled",
-      "16 sales roles across 6+ global locations \u2014 enterprise-scale distributed team",
-      "37% sales hiring ratio is high, but composition is account management + partnerships, not outbound building"
+      "2,046 employees \u2014 well beyond early/mid-market scaling phase",
+      "59 total roles \u2014 enterprise-scale hiring spread",
+      "Only 1 SDR/BDR role (legal services niche) \u2014 not building outbound team",
+      "6 sales roles across multiple geographies and specializations (Legal, SMB, PE, Fund Admin) \u2014 diversified account management, not concentrated growth motion",
+      "2 roles posted in 30d \u2014 slow velocity for a 59-role open book",
+      "0 senior sales leader hires \u2014 no stack re-evaluation signal"
+    ],
+    "risks": [
+      "Carta could be expanding into a new vertical (e.g., Legal Services) where outbound is being built from scratch \u2014 single SDR role might be the pilot.",
+      "Job board timing lag \u2014 recent hires may not show; they could have just onboarded a Head of Sales 6 weeks ago."
     ],
     "suggested_angle": ""
   },
-  "webflow": {
+  "clickup": {
+    "size_fit": 20,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 14,
+    "score": 66,
+    "verdict": "reject",
+    "reasoning": "ClickUp is a 340-person SaaS company actively hiring sales (15 roles, 23.4% of headcount), but the hiring pattern reveals an enterprise land-grab, not an emerging outbound motion. Only 1 SDR/BDR role against 14 AE positions spread across multiple regions and tiers (Enterprise, Mid-Market, SMB) signals an established GTM machine scaling accounts, not a team building phase where Vantage's outbound tooling would be mission-critical.",
+    "key_signals": [
+      "15 sales roles open (23.4% of 64 total) \u2014 meaningful GTM push",
+      "4 senior sales roles \u2014 leadership in place",
+      "Only 1 SDR/BDR role \u2014 NOT building early outbound motion",
+      "14 AE roles across Enterprise/Mid-Market/SMB tiers in multiple regions \u2014 mature, segmented sales org scaling",
+      "8 roles posted in last 30 days \u2014 active hiring but stale pipeline suggests backfill velocity, not launch velocity"
+    ],
+    "risks": [
+      "If the 1 SDR/BDR role signals a new EMEA outbound experiment, we'd be underestimating motion_fit; recommend checking Ashby posting date for that specific role",
+      "At 340 headcount, they could still be pre-Series C scaling with a less-mature stack than it appears; enterprise hiring patterns don't always map to platform maturity",
+      "GTM DevOps Engineer hire could indicate platform consolidation/integration work, possibly creating tool-evaluation windows"
+    ],
+    "suggested_angle": ""
+  },
+  "cognism": {
+    "size_fit": 18,
+    "industry_fit": 20,
+    "motion_fit": 24,
+    "timing": 12,
+    "score": 74,
     "verdict": "qualify",
-    "score": 78,
-    "reasoning": "Webflow is actively scaling outbound with 7 sales roles (25% of 28 total headcount) including 2 SDRs and 5 AEs across multiple regions and segments\u2014a clear GTM expansion, not backfilling. The mix of Growth and Corporate AE tracks plus SDR hiring signals they're building a tiered outbound motion and onboarding reps who need enablement tooling.",
+    "reasoning": "Cognism is actively scaling an outbound motion with 3 SDR/BDR roles and 6 total sales hires (54.5% of headcount), clear evidence of team-building rather than backfilling. B2B software fit is direct. Timing is the only drag: only 2 roles posted in last 30 days suggests these req's may be partially filled or stalled.",
     "key_signals": [
-      "2 SDR roles (EMEA + US) - strongest signal for new outbound team formation",
-      "5 Account Executive roles across segments (Growth + Corporate) and regions - scaling motion",
-      "7 sales roles = 25% of total hiring - meaningful GTM push, not business-as-usual",
-      "No senior sales hire - slightly weakens signal (less likely immediate stack re-evaluation)",
-      "B2B SaaS (no-code platform) - fits ICP perfectly"
+      "3 SDR/BDR roles \u2014 direct outbound motion signal",
+      "6 sales roles at 54.5% of total hiring \u2014 GTM push, not business-as-usual",
+      "Mix of SDR + AE (Enterprise & Mid-Market) \u2014 building layered team",
+      "461 employees \u2014 mid-market scale, established company evaluating stack",
+      "Multi-region expansion (Boston, NY, DC, London, Paris) \u2014 confidence in growth"
     ],
-    "suggested_angle": "Webflow is onboarding multiple new SDRs and AEs across regions\u2014they're at the inflection point where sales teams need sequencing, call coaching, and pipeline visibility to ramp new reps efficiently."
+    "risks": [
+      "Only 2 roles posted in last 30 days\u2014reqs may be old or partially filled; verify posting dates in Greenhouse",
+      "No senior sales hires visible\u2014if these SDRs/AEs are backfills rather than net-new, urgency drops",
+      "Enterprise/MM AEs suggest they may already have sales infrastructure in place; stack churn less likely"
+    ],
+    "suggested_angle": "Cognism is scaling SDR and AE teams across four regions\u2014timing to optimize sequencing, call coaching, and pipeline visibility before the next cohort ramps."
   },
-  "airtable": {
+  "cultureamp": {
+    "size_fit": 8,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 10,
+    "score": 50,
     "verdict": "reject",
-    "score": 28,
-    "reasoning": "Airtable is hiring 5 sales roles out of 40 total (12.5% ratio\u2014reasonable), but critically: zero SDR/BDR roles and zero senior sales leadership. All 5 openings are Account Executive backfills/specializations (SLED, Strategic, AI Native variants), indicating stack maintenance rather than outbound motion build. No signal of new team formation or re-evaluation trigger.",
+    "reasoning": "Culture Amp is an established HR-tech company (957 employees) hiring at baseline business-as-usual volumes, not scaling a new outbound motion. Only 1 SDR/BDR role against 4 total sales hires and 14.8% sales-to-total ratio signals maintenance hiring, not GTM acceleration. Recent activity (4 roles in 30d) is insufficient to overcome the low motion_fit.",
     "key_signals": [
-      "5 sales roles out of 40 total (meaningful ratio)",
-      "All AE-only hiring\u2014no SDR/BDR to staff outbound",
-      "No senior sales leadership hires",
-      "Titles suggest specialization/backfill, not expansion"
+      "957-employee company (mature scale)",
+      "Only 1 SDR/BDR vs. 4 total sales roles",
+      "14.8% sales-to-total is dilute",
+      "2 senior sales roles present but spread across 27 total hires",
+      "Roles posted in last 30d but portfolio suggests backfill/refresh"
+    ],
+    "risks": [
+      "If the 2 senior sales roles indicate a real GTM restructure (e.g., new Head of Sales driving stack changes), motion_fit could be 18-20 and verdict flips to qualify",
+      "If the Commercial + Enterprise + SDR mix reflects a deliberate new segment or channel push we can't see in the data, motion_fit understated"
     ],
     "suggested_angle": ""
   },
-  "anthropic": {
+  "drata": {
+    "size_fit": 5,
+    "industry_fit": 20,
+    "motion_fit": 22,
+    "timing": 18,
+    "score": 65,
+    "verdict": "qualify",
+    "reasoning": "Drata shows strong outbound motion signals: 4 SDR/BDR roles + 2 senior sales leaders (Director + Senior Manager) + 6 sales posts in 30d indicate active GTM scaling. However, at 717 employees with 54 total open roles, this is a maturing company optimizing enterprise coverage rather than a startup building from zero\u2014still legitimate for us, but enterprise-leaning.",
+    "key_signals": [
+      "4 SDR/BDR roles (APAC, EMEA, Emerging, Enterprise NYC) = outbound hiring",
+      "2 senior sales leads (Director Strategic Finance GTM, Senior Manager Enterprise Sales West)",
+      "6 sales roles posted in last 30 days = recent momentum",
+      "20.4% of hiring is sales = meaningful GTM focus",
+      "11 total sales roles with AE spread across 6 regions (Chicago, Dallas, Denver, LA, NYC, Southeast) = scaling, not backfilling",
+      "B2B SaaS (compliance/finance automation) = playbook fit"
+    ],
+    "risks": [
+      "717-employee company may have established vendor relationships and slower procurement cycles than our mid-market sweet spot",
+      "Heavy Enterprise AE hiring (5 roles) + Director title suggests they may build internal playbooks rather than adopt third-party tools",
+      "No explicit mention of current stack gaps\u2014may already have sales engagement platform in place"
+    ],
+    "suggested_angle": "With 4 new SDR/BDR hires across APAC and EMEA, your team is doubling down on outbound\u2014Vantage helps new reps hit quota faster through sequencing automation and call coaching, especially critical when scaling across time zones."
+  },
+  "greenhouse": {
+    "size_fit": 0,
+    "industry_fit": 20,
+    "motion_fit": 28,
+    "timing": 24,
+    "score": 72,
     "verdict": "reject",
-    "score": 15,
-    "reasoning": "Anthropic is an enterprise-scale AI lab with 400 total open roles and a sales-to-total ratio of 11% (44/400), indicating business-as-usual hiring rather than an outbound motion build. Zero SDR/BDR roles and a sales org focused on enterprise account executives and channel partnerships signals a procurement-heavy, long-cycle buying motion incompatible with our playbook.",
+    "reasoning": "Greenhouse is a 915-person enterprise-scale organization with 52% of their open roles in sales (11/21), including 7 SDR/BDR roles and 3 senior sales leaders\u2014all strong signals of a genuine outbound build. However, at this company size with this hiring velocity, they operate through enterprise procurement cycles with dedicated sales operations and vendor management teams; we are not a fit for their buying motion or decision-making process.",
+    "key_signals": [
+      "11 sales roles posted in 30 days (strong timing)",
+      "7 SDR/BDR roles (clear outbound motion)",
+      "3 senior sales roles (new leadership re-evaluating stack)",
+      "52% sales-to-total hiring ratio (meaningful GTM push)",
+      "B2B SaaS (Applicant Tracking System)"
+    ],
+    "risks": [
+      "Greenhouse may have decentralized procurement where individual leaders can greenlight tools without full enterprise review",
+      "New senior sales hires may fast-track tool evaluation in their first 90 days",
+      "Mid-Market segment hiring could operate faster than enterprise procurement"
+    ],
+    "suggested_angle": ""
+  },
+  "honeycomb": {
+    "size_fit": 20,
+    "industry_fit": 20,
+    "motion_fit": 18,
+    "timing": 12,
+    "score": 70,
+    "verdict": "qualify",
+    "reasoning": "Honeycomb is a B2B software company with confirmed outbound scaling signals: 2 SDR/BDR roles (including 'hiring multiple headcount') plus 1 Mid-Market AE, representing 22% of total hiring. The 302-person headcount is solidly in our wheelhouse. Only weak point is recency\u2014just 2 sales roles posted in the last 30 days\u2014but the pipeline signals are clear.",
+    "key_signals": [
+      "2 SDR/BDR roles explicitly open (strongest ICP signal)",
+      "Sales Development Rep posting says 'hiring multiple headcount' \u2014 indicates team build, not backfill",
+      "4 total sales roles out of 18 open (22% ratio) shows meaningful GTM push",
+      "Mid-Market AE + SDR/BDR mix = building layered outbound engine",
+      "B2B software development platform (dev tools) = ICP industry fit"
+    ],
+    "risks": [
+      "No senior sales hires listed\u2014no visibility into whether a new leader is re-evaluating stack",
+      "Only 2 sales roles posted in last 30 days; may indicate hiring slowdown or backlog filling",
+      "Senior Revenue Accountant listed as 'sales role'\u2014could indicate data classification noise"
+    ],
+    "suggested_angle": "Honeycomb is scaling its outbound motion with multiple SDR hires; Vantage's sequencing and call coaching would help ramp your new reps faster while your Mid-Market AEs build pipeline."
+  },
+  "iterable": {
+    "size_fit": 5,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 8,
+    "score": 45,
+    "verdict": "reject",
+    "reasoning": "Iterable is a large, established company (861 employees) executing enterprise land-grab hiring across many regions, not building a new outbound motion. Only 1 SDR/BDR role among 10 sales openings, and just 4 sales roles posted in 30 days\u2014insufficient velocity and structure for a scaling GTM motion. Motion doesn't fit our ICP despite strong industry and role mix.",
+    "key_signals": [
+      "38.5% sales-to-total ratio (10 of 26 roles) looks strong in isolation",
+      "2 senior sales roles (Director GTM AI, Senior MMA) suggest leadership",
+      "Only 1 SDR/BDR against 8+ AE/Solutions roles across 5+ regions",
+      "4 sales roles in last 30 days = low velocity for a 26-role hiring push",
+      "861 employees = mature company, not startup scaling outbound"
+    ],
+    "risks": [
+      "If the 'Director, GTM AI Enablement' role signals a genuine outbound stack refresh, motion_fit should be higher",
+      "Multi-region AE expansion *could* indicate new territory outbound plays, not just enterprise seat-filling"
+    ],
+    "suggested_angle": ""
+  },
+  "justworks": {
+    "size_fit": 18,
+    "industry_fit": 20,
+    "motion_fit": 22,
+    "timing": 20,
+    "score": 80,
+    "verdict": "qualify",
+    "reasoning": "Justworks is actively scaling an outbound motion with 3 SDR/BDR roles, a Manager of Sales Development hire, and 7 sales roles posted in the last 30 days. B2B HR/payroll SaaS with strong firmographics and a 10.2% sales-to-total hiring ratio indicating a deliberate GTM push, not enterprise sprawl.",
+    "key_signals": [
+      "3 SDR/BDR roles (direct outbound team building)",
+      "Manager, Sales Development (new leader in GTM function)",
+      "7 sales roles posted in last 30 days (active momentum)",
+      "Mix of SDRs + AEs across multiple geographies (team expansion, not backfill)",
+      "B2B SaaS (HR/payroll platform for SMBs and mid-market)"
+    ],
+    "risks": [
+      "Employee count unknown\u2014inferred from 88 total roles; if they're actually 2000+ headcount, this could be business-as-usual hiring rather than a new motion",
+      "High absolute role count (88 open) could mask that sales hiring is routine rather than a recent GTM reorg",
+      "GTM Engineer and Revenue Readiness Partner roles suggest a mature sales org, which may already have an established vendor stack"
+    ],
+    "suggested_angle": "You're ramping a sales development team across new territories\u2014Vantage's call coaching and sequencing help new SDRs ramp faster and help your Sales Manager track rep activity and pipeline contribution from day one."
+  },
+  "mercury": {
+    "size_fit": 5,
+    "industry_fit": 0,
+    "motion_fit": 18,
+    "timing": 20,
+    "score": 43,
+    "verdict": "reject",
+    "reasoning": "Mercury is a financial-services company, not B2B software\u2014our integrations and playbooks are built for SaaS sales cycles, not fintech ops. Despite solid outbound signals (2 SDR/BDR roles, 1 senior hire, 5 roles in 30 days), the industry mismatch is disqualifying.",
+    "key_signals": [
+      "2 SDR/BDR roles open (strong outbound motion signal)",
+      "1 senior sales role (Revenue Strategy) suggesting stack evaluation",
+      "5 sales roles posted in last 30 days (active hiring momentum)",
+      "8.8% sales-to-total ratio meaningful for a 1,550-person org"
+    ],
+    "risks": [
+      "Mercury may have fintech-friendly sales tools or custom integrations we're unaware of",
+      "Financial services B2B (e.g., API platform, SaaS for banks) could exist within Mercury's GTM, making the industry classification incomplete"
+    ],
+    "suggested_angle": ""
+  },
+  "outreach": {
+    "size_fit": 8,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 10,
+    "score": 50,
+    "verdict": "reject",
+    "reasoning": "Outreach is a direct competitor selling the same sales-engagement platform we do. Even setting that aside, the hiring mix (10/33 roles, only 1 SDR/BDR, heavy on Solutions Consultants and Customer Ops) suggests customer success / retention motion, not new outbound scaling. Only 4 sales roles posted in 30d signals mature, steady-state hiring rather than urgent GTM acceleration.",
+    "key_signals": [
+      "Only 1 SDR/BDR role despite 10 total sales roles",
+      "4 senior sales roles, but no new sales leader hires visible",
+      "Heavy weighting toward Solutions Consultant and Revenue Operations roles",
+      "4 roles posted in last 30 days (low velocity relative to 10 open)",
+      "30% sales-to-total ratio is healthy, but composition matters"
+    ],
+    "risks": [
+      "If Outreach is actually launching a new outbound subsidiary or entering a new segment, this data would miss it",
+      "Solutions Consultants can indicate GTM expansion; we may have misread intent",
+      "Competitor status makes qualification moot regardless of hiring signals"
+    ],
+    "suggested_angle": ""
+  },
+  "pleo": {
+    "size_fit": 0,
+    "industry_fit": 0,
+    "motion_fit": 8,
+    "timing": 5,
+    "score": 13,
+    "verdict": "reject",
+    "reasoning": "Pleo is a 952-person financial-services company, not B2B software\u2014our playbooks and integrations don't apply to their stack or sales cycle. Despite strong hiring signals (13 sales roles, 5 SDR/BDRs, 31% sales-to-total ratio), they fall outside the ICP on both industry and scale.",
+    "key_signals": [
+      "13 open sales roles with 5 SDR/BDR seats (outbound motion building)",
+      "4 senior sales hires (SDR Manager, multiple Account Managers)",
+      "31% sales-to-total hiring ratio (meaningful GTM push)",
+      "4 roles posted in last 30 days (recent, active recruitment)"
+    ],
+    "risks": [
+      "If Pleo operates a B2B fintech platform (embedded payments) rather than merchant/consumer financial services, industry_fit could be 12\u201315 and verdict flips to qualify",
+      "Multi-region AE spread (DACH, UK/I, Nordics, Lisbon) could signal enterprise land-grab or new market expansion\u2014if pure outbound-sales motion, motion_fit could reach 18\u201322"
+    ],
+    "suggested_angle": ""
+  },
+  "sanity": {
+    "size_fit": 18,
+    "industry_fit": 20,
+    "motion_fit": 22,
+    "timing": 16,
+    "score": 76,
+    "verdict": "qualify",
+    "reasoning": "Sanity is actively scaling an outbound motion with 2 SDR/BDR roles, 3 senior sales hires (Manager + 2 Senior Manager), and 10 sales roles representing 40% of total hiring\u2014a clear GTM expansion. Strong B2B SaaS fit with multi-region AE build across DACH, UK, and US suggests new territory launches, not backfill.",
+    "key_signals": [
+      "2 SDR/BDR roles (Manager, Sales Development + SDR - Outbound) = outbound team forming",
+      "3 senior sales hires (Sales Manager EMEA, Senior Sales Manager, Senior GTM Engineer) = leadership re-evaluating stack",
+      "10 sales roles out of 25 total (40%) = material GTM push, not incremental hiring",
+      "Multi-region AE expansion (DACH, UK, US/Canada) = new motion rollout",
+      "3 sales roles posted in last 30 days = active, ongoing recruitment"
+    ],
+    "risks": [
+      "Sanity is a content-platform/headless-CMS company (B2B but not pure SaaS sales-motion software); sales cycle and buyer profile may differ from typical outbound-first SaaS",
+      "If the 3 'Enterprise AE - Existing Customers' roles are net-negative churn mitigation rather than new revenue expansion, motion_fit is overstated",
+      "Senior GTM Engineer title is ambiguous; confirm whether this role supports or leads outbound plays"
+    ],
+    "suggested_angle": "You're scaling outbound across DACH, UK, and North America with a new SDR team\u2014Vantage's call coaching and pipeline analytics will help your reps hit quota faster and give your new Sales Manager visibility into rep activity from day one."
+  },
+  "tailscale": {
+    "size_fit": 18,
+    "industry_fit": 20,
+    "motion_fit": 20,
+    "timing": 24,
+    "score": 82,
+    "verdict": "qualify",
+    "reasoning": "Tailscale is a B2B SaaS company actively scaling outbound with 1 dedicated SDR/BDR hire plus 7 AE roles (including new business) posted entirely within 30 days\u2014clear GTM motion launch. The 14.5% sales-to-total hiring ratio confirms this is a meaningful revenue push, not background fill, and all signals are fresh.",
+    "key_signals": [
+      "1 Sales Development Representative (Outbound) role\u2014direct signal",
+      "Multiple AE tiers (New Business, Mid-Market, Senior) across US/Canada\u2014team build, not backfill",
+      "8 of 8 sales roles posted in last 30 days\u2014motion is hot right now",
+      "14.5% sales hiring ratio\u2014GTM prioritized relative to overall headcount",
+      "B2B SaaS (VPN/network security)\u2014our playbooks apply"
+    ],
+    "risks": [
+      "No Head of Sales or Sales Manager hire visible\u2014may indicate hiring for ICs only, not leadership-led overhaul",
+      "Unknown total employee count\u2014inferred ~350\u2013400 from 55 open roles; if they're actually 1000+ this flips to enterprise procurement motion",
+      "1 SDR/BDR for 7 AEs is a thin outbound function\u2014they may not yet have volume/maturity to need advanced engagement tooling"
+    ],
+    "suggested_angle": "Tailscale is hiring your first wave of outbound reps\u2014we help new SDR teams build repeatable sequences and coach for velocity before you hit month 3 ramp walls."
+  },
+  "advocate": {
+    "size_fit": 8,
+    "industry_fit": 0,
+    "motion_fit": 0,
+    "timing": 0,
+    "score": 8,
+    "verdict": "reject",
+    "reasoning": "Advocate Health Care is a healthcare organization with zero open sales roles and zero SDR/BDR positions\u2014no outbound motion is forming. This is a non-B2B business (healthcare provider/hospital system), making it outside our ICP entirely regardless of hiring volume.",
+    "key_signals": [
+      "0 sales roles open",
+      "0 SDR/BDR roles",
+      "0 sales roles posted in last 30 days",
+      "Healthcare/hospital system, not B2B software"
+    ],
+    "risks": [
+      "If Advocate is building a new digital health or SaaS product line with a separate GTM team, we would miss it\u2014but public signals show no evidence of that",
+      "Healthcare organizations sometimes acquire or partner with tech vendors; if this is a tech acquisition integrating sales, we'd have stale data"
+    ],
+    "suggested_angle": ""
+  },
+  "airwallex": {
+    "size_fit": 8,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 14,
+    "score": 54,
+    "verdict": "reject",
+    "reasoning": "Airwallex is a fintech/payments platform, not B2B SaaS\u2014our playbooks and integrations are built for software sales cycles, not merchant/enterprise finance sales. More critically, 622 total roles with 133 sales hires across 6 global regions signals enterprise-scale procurement buying (wrong motion for us), not a focused outbound motion: only 22 SDR/BDR roles and no senior sales leader hires visible despite massive hiring suggests they're scaling existing teams, not building new GTM motions.",
+    "key_signals": [
+      "622 total open roles (enterprise scale)",
+      "Only 22 SDR/BDR vs. 111 AE roles (backfilling/expanding, not building)",
+      "63 senior sales roles but no visible new Head of Sales or Sales VP hires",
+      "48 sales roles posted in last 30d (activity, but spread across enterprise footprint)",
+      "Fintech/payments company, not B2B software"
+    ],
+    "risks": [
+      "If Airwallex recently hired a new Head of Sales we can't see in public data, they may be re-evaluating stack in Q1",
+      "Could be building outbound motion within one region despite global scale\u2014would need to validate through conversations"
+    ],
+    "suggested_angle": ""
+  },
+  "calendly": {
+    "size_fit": 12,
+    "industry_fit": 20,
+    "motion_fit": 0,
+    "timing": 0,
+    "score": 32,
+    "verdict": "reject",
+    "reasoning": "Calendly has zero open sales roles and zero SDR/BDR positions, signaling no outbound motion being built. Despite strong industry fit as B2B SaaS, the complete absence of sales hiring means no team formation or stack evaluation underway.",
+    "key_signals": [
+      "0 sales roles open",
+      "0 SDR/BDR roles",
+      "0 sales roles posted in last 30 days",
+      "13 total open roles (likely product/eng focus)"
+    ],
+    "risks": [
+      "Calendly may be in quiet hiring mode for sales roles not yet posted to Greenhouse",
+      "Sales hiring could be happening through recruiters off-board",
+      "Company could be in planning phase before public job posting"
+    ],
+    "suggested_angle": ""
+  },
+  "community": {
+    "size_fit": 0,
+    "industry_fit": 0,
+    "motion_fit": 0,
+    "timing": 0,
+    "score": 0,
+    "verdict": "reject",
+    "reasoning": "Community Health Systems is a 24k-person healthcare provider with zero open sales roles and zero SDR/BDR activity\u2014they operate in hospitals/health care, not B2B software. This is a hard reject across all dimensions: wrong industry, no outbound motion, no hiring signal.",
+    "key_signals": [
+      "24,711 employees (enterprise healthcare org, not SaaS)",
+      "0 sales roles open",
+      "0 SDR/BDR roles",
+      "0 sales roles posted in last 30 days",
+      "Industry: hospitals and health care (not B2B tech)"
+    ],
+    "risks": [
+      "If they're quietly building a new revenue/partnerships team via internal transfer or recruiter-only channels, we'd miss it\u2014but public job boards rarely hide such efforts",
+      "If they've spun off a SaaS subsidiary or digital health arm, that entity might be our ICP (but no signal of that here)"
+    ],
+    "suggested_angle": ""
+  },
+  "filigran": {
+    "size_fit": 18,
+    "industry_fit": 18,
+    "motion_fit": 0,
+    "timing": 0,
+    "score": 36,
+    "verdict": "reject",
+    "reasoning": "Zero sales roles open despite 22 total headcount suggests no outbound motion being built or scaled. Security/infrastructure companies often use direct and channel models rather than outbound SDR sequences, and this company shows no signal of GTM hiring.",
     "key_signals": [
       "0 SDR/BDR roles",
-      "44 sales roles across 400 total = 11% ratio (diffused, not focused GTM push)",
-      "Enterprise-only AE focus (FSI, DOD, Federal, partnerships)",
-      "15 senior sales roles = mature org restructuring, not new team formation"
+      "0 total sales roles",
+      "0 sales roles posted in last 30 days",
+      "236 employees (established, post-motion-build stage)",
+      "Computer & network security (niche, often channel/direct heavy)"
+    ],
+    "risks": [
+      "Company could be quietly hiring sales via recruiter or internal transfers not reflected in job board",
+      "Security vendors sometimes hire hunters organically without posting; headcount data is stale",
+      "They may be ramping outbound in regions where job boards are less visible"
     ],
     "suggested_angle": ""
   },
-  "databricks": {
+  "fivetran": {
+    "size_fit": 5,
+    "industry_fit": 20,
+    "motion_fit": 8,
+    "timing": 15,
+    "score": 48,
     "verdict": "reject",
-    "score": 15,
-    "reasoning": "Databricks is enterprise-scale (803 total roles, 89 sales roles = 11% ratio) that matches the explicit rejection criterion: 'Obviously enterprise-scale sales orgs (hundreds of open roles across many regions) \u2014 they buy through procurement with 12-month cycles; wrong motion for us.' While they have meaningful sales hiring, the sheer volume and organizational maturity indicate they operate on procurement/enterprise motion, not the agile outbound motion Vantage targets.",
+    "reasoning": "Fivetran is an enterprise-scale sales org (1,831 employees, 200 total open roles) executing a global land-grab across multiple regions and segments, not building a new outbound motion. Only 1 SDR/BDR role among 48 sales hires signals mature stack replacement, not team scaling; the 15 senior directors are backfill/expansion in an already-sophisticated org.",
     "key_signals": [
-      "89 sales roles across multiple regions (enterprise-wide GTM)",
-      "11 senior sales roles (established, mature org)",
-      "Only 2 SDR/BDR roles (hiring at leadership/IC level, not building outbound foundations)",
-      "803 total open roles (massive company hiring across all functions)"
+      "1,831 employees \u2014 well-established enterprise company",
+      "200 total open roles \u2014 large-scale hiring across the org",
+      "Only 1 SDR/BDR role vs. 15 senior directors + many AEs \u2014 no sales-dev motion forming",
+      "Multi-region AE and director spread (DACH, MEA, PNW, Benelux) \u2014 procurement-style global expansion",
+      "48 sales roles posted in 30d \u2014 recent but at mature-org scale"
+    ],
+    "risks": [
+      "If Fivetran is actually spinning up a dedicated commercial segment (vs. enterprise-only), the SDR/BDR and Commercial Sales Director roles could signal a new motion we're discounting",
+      "Senior director hires *can* re-evaluate stacks; missing visibility into whether these are net-new GTM leaders or replacements"
     ],
     "suggested_angle": ""
   },
-  "samsara": {
+  "harvey": {
+    "size_fit": 22,
+    "industry_fit": 20,
+    "motion_fit": 12,
+    "timing": 18,
+    "score": 72,
     "verdict": "reject",
-    "score": 15,
-    "reasoning": "Samsara is an enterprise-scale sales org with 107 open sales roles across many regions\u2014this matches the rejection criterion of 'hundreds of open roles across many regions' that buy through procurement with long cycles. The 35% sales-to-total hiring ratio (107/308) masks that this is business-as-usual scaling for an established public company, not a GTM motion where Vantage would be evaluated.",
+    "reasoning": "Harvey is a large, mature enterprise sales org (1,314 headcount, 360 total roles, 34 senior sales roles) executing a land-grab across regions, not building a new outbound motion. Only 7 SDR/BDR roles among 65 sales openings signals backfill and AE expansion into new regions/segments, not a scaling outbound team that needs engagement tooling.",
     "key_signals": [
-      "107 sales roles (enterprise scale)",
-      "0 SDR/BDR roles (no new outbound team forming)",
-      "Multi-region AE hiring (mature, distributed org)",
-      "No senior sales leadership hires signaling stack re-evaluation"
+      "1,314 employees \u2014 enterprise-scale org",
+      "360 total open roles \u2014 high-volume hiring across functions",
+      "34 senior sales roles \u2014 suggests restructuring, not motion build",
+      "Only 7 SDR/BDR of 65 sales roles \u2014 AE-heavy, mostly enterprise/mid-market AEs across EMEA/Americas",
+      "18.1% of hiring is sales \u2014 meaningful but spread thin across an already large machine",
+      "32 sales roles posted in last 30 days \u2014 active but consistent with steady-state enterprise hiring"
+    ],
+    "risks": [
+      "If Harvey is actually restructuring its outbound org and those 7 SDR/BDR roles represent a *new* dedicated outbound team separate from AE coverage, motion_fit could be higher.",
+      "If this is a new GTM leader's rebuild (inferred from 34 senior sales roles), they may re-evaluate the entire stack within Q1, making timing more urgent than ICP suggests."
     ],
     "suggested_angle": ""
   },
-  "intercom": {
-    "verdict": "reject",
+  "maven": {
+    "size_fit": 10,
+    "industry_fit": 5,
+    "motion_fit": 0,
+    "timing": 0,
     "score": 15,
-    "reasoning": "Intercom is enterprise-scale with 126 total roles and 18 sales positions (14% ratio), indicating business-as-usual hiring rather than a focused GTM push. Their sales org spans 6 regions with mostly AE backfills and account management roles\u2014they're a mature, multinational company likely with established vendor relationships and procurement processes.",
+    "verdict": "reject",
+    "reasoning": "Maven Clinic shows zero sales hiring activity (0 sales roles, 0 SDR/BDR openings, nothing posted in 30d), which is disqualifying for an outbound-focused platform. The company appears to be healthcare/clinic-focused rather than B2B software, further reducing fit. No evidence of an emerging outbound motion.",
     "key_signals": [
-      "126 total open roles \u2014 enterprise scale",
-      "18 sales roles across 6 geographies \u2014 distributed hiring, not concentrated push",
-      "Only 1 SDR/BDR role \u2014 minimal outbound team scaling signal",
-      "Mix is AEs + account managers \u2014 backfill pattern, not greenfield team build",
-      "3 senior GTM roles (enablement, analytics) \u2014 operational scale, not new leadership re-evaluation"
+      "0 sales roles open",
+      "0 SDR/BDR roles",
+      "0 sales roles posted in last 30 days",
+      "Only 2 total open roles (suggests no GTM scaling)"
+    ],
+    "risks": [
+      "Maven Clinic may use a different job board or internal hiring for sales team (Ashby may not capture all postings)",
+      "Company could be in stealth mode ramping outbound without public job postings",
+      "If they are actually B2B SaaS (not healthcare services), they may be building outbound off-market"
+    ],
+    "suggested_angle": ""
+  },
+  "northside": {
+    "size_fit": 0,
+    "industry_fit": 0,
+    "motion_fit": 0,
+    "timing": 0,
+    "score": 0,
+    "verdict": "reject",
+    "reasoning": "Northside Hospital is a healthcare provider (not B2B software), has zero sales roles open across 4 total positions, and operates at enterprise scale (16.5K employees). None of our three core signals\u2014outbound motion, B2B tech context, or sales hiring\u2014are present.",
+    "key_signals": [
+      "0 sales roles open (0 SDR/BDR, 0 senior sales)",
+      "Healthcare/hospitals industry\u2014not B2B software",
+      "16,578 employees\u2014large incumbent org, not a scaling GTM team",
+      "0 sales roles posted in last 30 days"
+    ],
+    "risks": [
+      "If Northside is building a new business unit or subsidiary in SaaS, public job board might not reflect it yet",
+      "If they recently hired a Chief Revenue Officer, our data lag could miss an imminent stack re-eval"
+    ],
+    "suggested_angle": ""
+  },
+  "pearpop": {
+    "size_fit": 10,
+    "industry_fit": 0,
+    "motion_fit": 0,
+    "timing": 0,
+    "score": 10,
+    "verdict": "reject",
+    "reasoning": "Pearpop has zero open sales roles and zero SDR/BDR hiring, eliminating any signal of outbound motion building. Without firmographic data confirming B2B software positioning, and no recent sales hiring activity, this company does not match our ICP.",
+    "key_signals": [
+      "0 sales roles open",
+      "0 SDR/BDR roles",
+      "0 sales roles posted in last 30 days",
+      "No industry confirmation available"
+    ],
+    "risks": [
+      "Pearpop could be in heavy stealth hiring mode and not using public boards",
+      "Company may be B2B software but using internal recruitment only",
+      "Could be in growth phase but hiring through recruiters rather than job boards"
+    ],
+    "suggested_angle": ""
+  },
+  "tempo": {
+    "size_fit": 18,
+    "industry_fit": 20,
+    "motion_fit": 0,
+    "timing": 0,
+    "score": 38,
+    "verdict": "reject",
+    "reasoning": "Tempo has zero open sales roles and zero sales hires in the past 30 days, indicating no active outbound motion being built. Despite being appropriately sized B2B software, the complete absence of SDR/BDR/AE openings disqualifies them under our core ICP criterion.",
+    "key_signals": [
+      "0 sales roles open",
+      "0 SDR/BDR roles",
+      "0 senior sales roles",
+      "0 sales roles posted in 30d",
+      "365 employees (established, stable org)",
+      "B2B software industry (positive)"
+    ],
+    "risks": [
+      "They may be hiring sales roles on a different job board we're not monitoring",
+      "Sales hiring could spike in the next 2-4 weeks as a new GTM initiative launches",
+      "Internal mobility/promotion might be filling roles without external postings"
+    ],
+    "suggested_angle": ""
+  },
+  "verkada": {
+    "size_fit": 0,
+    "industry_fit": 20,
+    "motion_fit": 8,
+    "timing": 15,
+    "score": 43,
+    "verdict": "reject",
+    "reasoning": "Verkada is a 2,600+ person enterprise sales organization executing a global land-grab across 12+ regions, not building a new outbound motion. While they posted 92 sales roles in 30 days, the 33.5% sales-to-total ratio and massive headcount signal business-as-usual scaling, not GTM ramp\u2014they're consolidating presence and backfilling quota seats, not onboarding a nascent outbound team.",
+    "key_signals": [
+      "2,678 employees (enterprise-scale org)",
+      "275 total open roles (massive hiring, not focused)",
+      "92 sales roles but spread across 12+ geographies (land-grab, not motion build)",
+      "Only 6 SDR/BDR roles relative to 84+ AEs (mature org backfilling, not scaling SDR function)",
+      "38 senior sales roles (maintaining structure, not rebooting)"
+    ],
+    "risks": [
+      "Verkada may be entering new verticals or segments where they genuinely need outbound coaching\u2014but current data suggests regional consolidation",
+      "The 6 SDR/BDR roles could signal a new market entry, but are too few relative to total AE expansion"
+    ],
+    "suggested_angle": ""
+  },
+  "zeta": {
+    "size_fit": 12,
+    "industry_fit": 18,
+    "motion_fit": 0,
+    "timing": 0,
+    "score": 30,
+    "verdict": "reject",
+    "reasoning": "Zero sales roles open across all categories (SDR/BDR, AE, senior) means no outbound motion is being built or scaled right now. Despite being a B2B marketing-tech company with reasonable headcount signals, there's no hiring signal that justifies Vantage tooling.",
+    "key_signals": [
+      "0 sales roles open",
+      "0 SDR/BDR roles",
+      "0 senior sales hires",
+      "0 sales roles posted in last 30 days",
+      "24 total open roles (non-sales focus)"
+    ],
+    "risks": [
+      "Zeta Global is a large, established martech company\u2014they may have a mature outbound team already hired and stable, making this a timing miss rather than a fundamental reject",
+      "Data may be stale or incomplete; they could have posted sales roles on internal careers page or another board we're not tracking"
     ],
     "suggested_angle": ""
   }

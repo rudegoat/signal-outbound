@@ -1,27 +1,51 @@
-# Public job boards to watch. source: greenhouse | lever, slug = board id.
-# Missing/renamed boards are skipped and reported, never fatal.
-- {company: Stripe, source: greenhouse, slug: stripe}
-- {company: GitLab, source: greenhouse, slug: gitlab}
-- {company: Datadog, source: greenhouse, slug: datadog}
-- {company: Figma, source: greenhouse, slug: figma}
-- {company: Airbnb, source: greenhouse, slug: airbnb}
-- {company: DoorDash, source: greenhouse, slug: doordashusa}
-- {company: Coinbase, source: greenhouse, slug: coinbase}
-- {company: Brex, source: greenhouse, slug: brex}
-- {company: Robinhood, source: greenhouse, slug: robinhood}
-- {company: Vercel, source: greenhouse, slug: vercel}
-- {company: MongoDB, source: greenhouse, slug: mongodb}
-- {company: Cloudflare, source: greenhouse, slug: cloudflare}
-- {company: Elastic, source: greenhouse, slug: elastic}
-- {company: Plaid, source: lever, slug: plaid}
-- {company: Attentive, source: greenhouse, slug: attentive}
-- {company: Klaviyo, source: greenhouse, slug: klaviyo}
-- {company: Braze, source: greenhouse, slug: braze}
-- {company: Amplitude, source: greenhouse, slug: amplitude}
-- {company: Mixpanel, source: greenhouse, slug: mixpanel}
-- {company: Webflow, source: greenhouse, slug: webflow}
-- {company: Airtable, source: greenhouse, slug: airtable}
-- {company: Anthropic, source: greenhouse, slug: anthropic}
-- {company: Databricks, source: greenhouse, slug: databricks}
-- {company: Samsara, source: greenhouse, slug: samsara}
-- {company: Intercom, source: greenhouse, slug: intercom}
+# Watchlist of public ATS job boards (Greenhouse / Lever / Ashby).
+# Deliberately spans the ICP boundary so the eval set has real positives,
+# real negatives, and genuinely ambiguous cases. Firmographics come from
+# B2B data enrichment; blank employee_count means the vendor had no match
+# (the qualifier must reason without it, which is realistic).
+# expected_bucket is a sourcing hint only -- NOT a label. Labels live in
+# eval/eval_set.json and are set by a human.
+
+- {company: Abnormal Security, source: greenhouse, slug: abnormalsecurity, domain: abnormalsecurity.com, employee_count: 1514, industry: "computer and network security"}
+- {company: Airlock Digital, source: greenhouse, slug: airlockdigital, domain: airlockdigital.com}
+- {company: AlphaSense, source: greenhouse, slug: alphasense, domain: alpha-sense.com}
+- {company: Delinea, source: ashby, slug: delinea, domain: centrify.com, employee_count: 68, industry: "software development"}
+- {company: Flexport, source: greenhouse, slug: flexport, domain: flexport.com, employee_count: 2857, industry: "truck transportation"}
+- {company: Grafana Labs, source: greenhouse, slug: grafanalabs, domain: grafana.com, employee_count: 1824, industry: "software development"}
+- {company: Hightouch, source: greenhouse, slug: hightouch, domain: hightouch.com}
+- {company: Kong, source: ashby, slug: kong, domain: konghq.com, employee_count: 962, industry: "software development"}
+- {company: Pigment, source: lever, slug: pigment, domain: pigment.com, employee_count: 686, industry: "software development"}
+- {company: Plaid, source: ashby, slug: plaid, domain: plaid.com, employee_count: 1405, industry: "software development"}
+- {company: Postman, source: greenhouse, slug: postman, domain: postman.com}
+- {company: Profound, source: ashby, slug: profound, domain: tryprofound.com, employee_count: 225, industry: "software development"}
+- {company: Remote, source: greenhouse, slug: remotecom, domain: remote.com}
+- {company: Vanta, source: ashby, slug: vanta, domain: vanta.com, employee_count: 1843, industry: "software development"}
+- {company: Xometry, source: greenhouse, slug: xometry, domain: xometry.com}
+- {company: Amplitude, source: greenhouse, slug: amplitude, domain: amplitude.com}
+- {company: Carta, source: greenhouse, slug: carta, domain: carta.com, employee_count: 2046, industry: "software development"}
+- {company: ClickUp, source: ashby, slug: clickup, domain: bit.ly, employee_count: 340, industry: "software development"}
+- {company: Cognism, source: greenhouse, slug: cognism, domain: cognism.com, employee_count: 461, industry: "software development"}
+- {company: Culture Amp, source: greenhouse, slug: cultureamp, domain: cultureamp.com, employee_count: 957, industry: "software development"}
+- {company: Drata, source: ashby, slug: drata, domain: drata.com, employee_count: 717, industry: "software development"}
+- {company: Greenhouse, source: greenhouse, slug: greenhouse, domain: greenhouse.io, employee_count: 915, industry: "software development"}
+- {company: Honeycomb, source: greenhouse, slug: honeycomb, domain: honeycomb.io, employee_count: 302, industry: "software development"}
+- {company: Iterable, source: greenhouse, slug: iterable, domain: iterable.com, employee_count: 861, industry: "software development"}
+- {company: Justworks, source: greenhouse, slug: justworks, domain: justworks.com}
+- {company: Mercury, source: greenhouse, slug: mercury, domain: mercury.com, employee_count: 1550, industry: "financial services"}
+- {company: Outreach, source: lever, slug: outreach, domain: outreach.io}
+- {company: Pleo, source: ashby, slug: pleo, domain: pleo.io, employee_count: 952, industry: "financial services"}
+- {company: Sanity, source: ashby, slug: sanity, domain: sanity.io}
+- {company: Tailscale, source: greenhouse, slug: tailscale, domain: tailscale.com}
+- {company: Advocate Health Care, source: lever, slug: advocate, domain: advocatehealth.com}
+- {company: Airwallex, source: ashby, slug: airwallex, domain: airwallex.com}
+- {company: Calendly, source: greenhouse, slug: calendly, domain: calendly.com}
+- {company: Community Health Systems, source: greenhouse, slug: community, domain: chs.net, employee_count: 24711, industry: "hospitals and health care"}
+- {company: Filigran, source: ashby, slug: filigran, domain: filigran.io, employee_count: 236, industry: "computer and network security"}
+- {company: Fivetran, source: greenhouse, slug: fivetran, domain: fivetran.com, employee_count: 1831, industry: "software development"}
+- {company: Harvey, source: ashby, slug: harvey, domain: harvey.ai, employee_count: 1314, industry: "software development"}
+- {company: Maven Clinic, source: ashby, slug: maven, domain: mavenclinic.com}
+- {company: Northside Hospital, source: greenhouse, slug: northside, domain: northside.com, employee_count: 16578, industry: "hospitals and health care"}
+- {company: Pearpop, source: ashby, slug: pearpop, domain: pearpop.com}
+- {company: Tempo Software, source: greenhouse, slug: tempo, domain: tempo.io, employee_count: 365, industry: "software development"}
+- {company: Verkada, source: greenhouse, slug: verkada, domain: verkada.com, employee_count: 2678, industry: "software development"}
+- {company: Zeta Global, source: lever, slug: zeta, domain: zetaglobal.com}

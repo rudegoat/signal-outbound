@@ -1,157 +1,145 @@
 [
   {
-    "slug": "stripe",
-    "company": "Stripe",
+    "slug": "abnormalsecurity",
+    "company": "Abnormal Security",
     "signals": {
-      "sales_roles": 79,
-      "sdr_bdr_roles": 14,
-      "senior_sales_roles": 19,
-      "total_open_roles": 548
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "gitlab",
-    "company": "GitLab",
-    "signals": {
-      "sales_roles": 30,
-      "sdr_bdr_roles": 0,
-      "senior_sales_roles": 5,
-      "total_open_roles": 184
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "datadog",
-    "company": "Datadog",
-    "signals": {
-      "sales_roles": 153,
-      "sdr_bdr_roles": 15,
-      "senior_sales_roles": 20,
-      "total_open_roles": 429
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "figma",
-    "company": "Figma",
-    "signals": {
-      "sales_roles": 46,
-      "sdr_bdr_roles": 0,
-      "senior_sales_roles": 13,
-      "total_open_roles": 176
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "airbnb",
-    "company": "Airbnb",
-    "signals": {
-      "sales_roles": 2,
-      "sdr_bdr_roles": 0,
-      "senior_sales_roles": 0,
-      "total_open_roles": 180
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "doordashusa",
-    "company": "DoorDash",
-    "signals": {
-      "sales_roles": 44,
-      "sdr_bdr_roles": 1,
-      "senior_sales_roles": 25,
-      "total_open_roles": 472
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "coinbase",
-    "company": "Coinbase",
-    "signals": {
-      "sales_roles": 1,
-      "sdr_bdr_roles": 0,
-      "senior_sales_roles": 1,
-      "total_open_roles": 162
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "brex",
-    "company": "Brex",
-    "signals": {
-      "sales_roles": 54,
-      "sdr_bdr_roles": 14,
-      "senior_sales_roles": 35,
-      "total_open_roles": 302
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "robinhood",
-    "company": "Robinhood",
-    "signals": {
-      "sales_roles": 0,
-      "sdr_bdr_roles": 0,
-      "senior_sales_roles": 0,
-      "total_open_roles": 128
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "vercel",
-    "company": "Vercel",
-    "signals": {
-      "sales_roles": 14,
-      "sdr_bdr_roles": 1,
-      "senior_sales_roles": 3,
-      "total_open_roles": 81
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "mongodb",
-    "company": "MongoDB",
-    "signals": {
-      "sales_roles": 86,
-      "sdr_bdr_roles": 4,
-      "senior_sales_roles": 12,
-      "total_open_roles": 399
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "cloudflare",
-    "company": "Cloudflare",
-    "signals": {
-      "sales_roles": 90,
+      "employee_count": 1514,
+      "total_open_roles": 72,
+      "sales_roles": 22,
       "sdr_bdr_roles": 3,
-      "senior_sales_roles": 18,
-      "total_open_roles": 284
+      "senior_sales_roles": 3,
+      "sales_roles_posted_30d": 18,
+      "sales_to_total_pct": 30.6
     },
+    "model_said": "reject",
     "label": null,
     "note": ""
   },
   {
-    "slug": "elastic",
-    "company": "Elastic",
+    "slug": "airlockdigital",
+    "company": "Airlock Digital",
     "signals": {
-      "sales_roles": 48,
-      "sdr_bdr_roles": 4,
-      "senior_sales_roles": 6,
-      "total_open_roles": 232
+      "employee_count": null,
+      "total_open_roles": 27,
+      "sales_roles": 18,
+      "sdr_bdr_roles": 3,
+      "senior_sales_roles": 13,
+      "sales_roles_posted_30d": 18,
+      "sales_to_total_pct": 66.7
     },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "alphasense",
+    "company": "AlphaSense",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 210,
+      "sales_roles": 30,
+      "sdr_bdr_roles": 5,
+      "senior_sales_roles": 7,
+      "sales_roles_posted_30d": 30,
+      "sales_to_total_pct": 14.3
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "delinea",
+    "company": "Delinea",
+    "signals": {
+      "employee_count": 68,
+      "total_open_roles": 63,
+      "sales_roles": 16,
+      "sdr_bdr_roles": 1,
+      "senior_sales_roles": 13,
+      "sales_roles_posted_30d": 7,
+      "sales_to_total_pct": 25.4
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "flexport",
+    "company": "Flexport",
+    "signals": {
+      "employee_count": 2857,
+      "total_open_roles": 152,
+      "sales_roles": 40,
+      "sdr_bdr_roles": 13,
+      "senior_sales_roles": 13,
+      "sales_roles_posted_30d": 40,
+      "sales_to_total_pct": 26.3
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "grafanalabs",
+    "company": "Grafana Labs",
+    "signals": {
+      "employee_count": 1824,
+      "total_open_roles": 142,
+      "sales_roles": 17,
+      "sdr_bdr_roles": 3,
+      "senior_sales_roles": 2,
+      "sales_roles_posted_30d": 17,
+      "sales_to_total_pct": 12.0
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "hightouch",
+    "company": "Hightouch",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 68,
+      "sales_roles": 28,
+      "sdr_bdr_roles": 4,
+      "senior_sales_roles": 7,
+      "sales_roles_posted_30d": 12,
+      "sales_to_total_pct": 41.2
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "kong",
+    "company": "Kong",
+    "signals": {
+      "employee_count": 962,
+      "total_open_roles": 93,
+      "sales_roles": 23,
+      "sdr_bdr_roles": 1,
+      "senior_sales_roles": 7,
+      "sales_roles_posted_30d": 6,
+      "sales_to_total_pct": 24.7
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "pigment",
+    "company": "Pigment",
+    "signals": {
+      "employee_count": 686,
+      "total_open_roles": 97,
+      "sales_roles": 27,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 12,
+      "sales_roles_posted_30d": 5,
+      "sales_to_total_pct": 27.8
+    },
+    "model_said": "reject",
     "label": null,
     "note": ""
   },
@@ -159,47 +147,95 @@
     "slug": "plaid",
     "company": "Plaid",
     "signals": {
-      "sales_roles": 0,
+      "employee_count": 1405,
+      "total_open_roles": 113,
+      "sales_roles": 27,
+      "sdr_bdr_roles": 2,
+      "senior_sales_roles": 11,
+      "sales_roles_posted_30d": 10,
+      "sales_to_total_pct": 23.9
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "postman",
+    "company": "Postman",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 113,
+      "sales_roles": 17,
       "sdr_bdr_roles": 0,
-      "senior_sales_roles": 0,
-      "total_open_roles": 0
+      "senior_sales_roles": 5,
+      "sales_roles_posted_30d": 17,
+      "sales_to_total_pct": 15.0
     },
+    "model_said": "reject",
     "label": null,
     "note": ""
   },
   {
-    "slug": "attentive",
-    "company": "Attentive",
+    "slug": "profound",
+    "company": "Profound",
     "signals": {
-      "sales_roles": 8,
-      "sdr_bdr_roles": 3,
-      "senior_sales_roles": 1,
-      "total_open_roles": 44
+      "employee_count": 225,
+      "total_open_roles": 84,
+      "sales_roles": 16,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 7,
+      "sales_roles_posted_30d": 0,
+      "sales_to_total_pct": 19.0
     },
+    "model_said": "reject",
     "label": null,
     "note": ""
   },
   {
-    "slug": "klaviyo",
-    "company": "Klaviyo",
+    "slug": "remotecom",
+    "company": "Remote",
     "signals": {
-      "sales_roles": 41,
-      "sdr_bdr_roles": 3,
-      "senior_sales_roles": 19,
-      "total_open_roles": 152
+      "employee_count": null,
+      "total_open_roles": 215,
+      "sales_roles": 28,
+      "sdr_bdr_roles": 15,
+      "senior_sales_roles": 4,
+      "sales_roles_posted_30d": 17,
+      "sales_to_total_pct": 13.0
     },
+    "model_said": "reject",
     "label": null,
     "note": ""
   },
   {
-    "slug": "braze",
-    "company": "Braze",
+    "slug": "vanta",
+    "company": "Vanta",
     "signals": {
-      "sales_roles": 93,
-      "sdr_bdr_roles": 1,
-      "senior_sales_roles": 32,
-      "total_open_roles": 247
+      "employee_count": 1843,
+      "total_open_roles": 100,
+      "sales_roles": 22,
+      "sdr_bdr_roles": 6,
+      "senior_sales_roles": 6,
+      "sales_roles_posted_30d": 8,
+      "sales_to_total_pct": 22.0
     },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "xometry",
+    "company": "Xometry",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 227,
+      "sales_roles": 39,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 5,
+      "sales_roles_posted_30d": 39,
+      "sales_to_total_pct": 17.2
+    },
+    "model_said": "reject",
     "label": null,
     "note": ""
   },
@@ -207,95 +243,447 @@
     "slug": "amplitude",
     "company": "Amplitude",
     "signals": {
+      "employee_count": null,
+      "total_open_roles": 42,
       "sales_roles": 8,
       "sdr_bdr_roles": 2,
       "senior_sales_roles": 0,
-      "total_open_roles": 42
+      "sales_roles_posted_30d": 5,
+      "sales_to_total_pct": 19.0
     },
+    "model_said": "reject",
     "label": null,
     "note": ""
   },
   {
-    "slug": "mixpanel",
-    "company": "Mixpanel",
+    "slug": "carta",
+    "company": "Carta",
     "signals": {
-      "sales_roles": 16,
-      "sdr_bdr_roles": 0,
-      "senior_sales_roles": 9,
-      "total_open_roles": 43
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "webflow",
-    "company": "Webflow",
-    "signals": {
-      "sales_roles": 7,
-      "sdr_bdr_roles": 2,
-      "senior_sales_roles": 0,
-      "total_open_roles": 28
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "airtable",
-    "company": "Airtable",
-    "signals": {
-      "sales_roles": 5,
-      "sdr_bdr_roles": 0,
-      "senior_sales_roles": 0,
-      "total_open_roles": 40
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "anthropic",
-    "company": "Anthropic",
-    "signals": {
-      "sales_roles": 44,
-      "sdr_bdr_roles": 0,
-      "senior_sales_roles": 15,
-      "total_open_roles": 400
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "databricks",
-    "company": "Databricks",
-    "signals": {
-      "sales_roles": 89,
-      "sdr_bdr_roles": 2,
-      "senior_sales_roles": 11,
-      "total_open_roles": 803
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "samsara",
-    "company": "Samsara",
-    "signals": {
-      "sales_roles": 107,
-      "sdr_bdr_roles": 0,
-      "senior_sales_roles": 10,
-      "total_open_roles": 308
-    },
-    "label": null,
-    "note": ""
-  },
-  {
-    "slug": "intercom",
-    "company": "Intercom",
-    "signals": {
-      "sales_roles": 18,
+      "employee_count": 2046,
+      "total_open_roles": 59,
+      "sales_roles": 6,
       "sdr_bdr_roles": 1,
-      "senior_sales_roles": 3,
-      "total_open_roles": 126
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 2,
+      "sales_to_total_pct": 10.2
     },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "clickup",
+    "company": "ClickUp",
+    "signals": {
+      "employee_count": 340,
+      "total_open_roles": 64,
+      "sales_roles": 15,
+      "sdr_bdr_roles": 1,
+      "senior_sales_roles": 4,
+      "sales_roles_posted_30d": 8,
+      "sales_to_total_pct": 23.4
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "cognism",
+    "company": "Cognism",
+    "signals": {
+      "employee_count": 461,
+      "total_open_roles": 11,
+      "sales_roles": 6,
+      "sdr_bdr_roles": 3,
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 2,
+      "sales_to_total_pct": 54.5
+    },
+    "model_said": "qualify",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "cultureamp",
+    "company": "Culture Amp",
+    "signals": {
+      "employee_count": 957,
+      "total_open_roles": 27,
+      "sales_roles": 4,
+      "sdr_bdr_roles": 1,
+      "senior_sales_roles": 2,
+      "sales_roles_posted_30d": 4,
+      "sales_to_total_pct": 14.8
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "drata",
+    "company": "Drata",
+    "signals": {
+      "employee_count": 717,
+      "total_open_roles": 54,
+      "sales_roles": 11,
+      "sdr_bdr_roles": 4,
+      "senior_sales_roles": 2,
+      "sales_roles_posted_30d": 6,
+      "sales_to_total_pct": 20.4
+    },
+    "model_said": "qualify",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "greenhouse",
+    "company": "Greenhouse",
+    "signals": {
+      "employee_count": 915,
+      "total_open_roles": 21,
+      "sales_roles": 11,
+      "sdr_bdr_roles": 7,
+      "senior_sales_roles": 3,
+      "sales_roles_posted_30d": 11,
+      "sales_to_total_pct": 52.4
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "honeycomb",
+    "company": "Honeycomb",
+    "signals": {
+      "employee_count": 302,
+      "total_open_roles": 18,
+      "sales_roles": 4,
+      "sdr_bdr_roles": 2,
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 2,
+      "sales_to_total_pct": 22.2
+    },
+    "model_said": "qualify",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "iterable",
+    "company": "Iterable",
+    "signals": {
+      "employee_count": 861,
+      "total_open_roles": 26,
+      "sales_roles": 10,
+      "sdr_bdr_roles": 1,
+      "senior_sales_roles": 2,
+      "sales_roles_posted_30d": 4,
+      "sales_to_total_pct": 38.5
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "justworks",
+    "company": "Justworks",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 88,
+      "sales_roles": 9,
+      "sdr_bdr_roles": 3,
+      "senior_sales_roles": 1,
+      "sales_roles_posted_30d": 7,
+      "sales_to_total_pct": 10.2
+    },
+    "model_said": "qualify",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "mercury",
+    "company": "Mercury",
+    "signals": {
+      "employee_count": 1550,
+      "total_open_roles": 57,
+      "sales_roles": 5,
+      "sdr_bdr_roles": 2,
+      "senior_sales_roles": 1,
+      "sales_roles_posted_30d": 5,
+      "sales_to_total_pct": 8.8
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "outreach",
+    "company": "Outreach",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 33,
+      "sales_roles": 10,
+      "sdr_bdr_roles": 1,
+      "senior_sales_roles": 4,
+      "sales_roles_posted_30d": 4,
+      "sales_to_total_pct": 30.3
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "pleo",
+    "company": "Pleo",
+    "signals": {
+      "employee_count": 952,
+      "total_open_roles": 42,
+      "sales_roles": 13,
+      "sdr_bdr_roles": 5,
+      "senior_sales_roles": 4,
+      "sales_roles_posted_30d": 4,
+      "sales_to_total_pct": 31.0
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "sanity",
+    "company": "Sanity",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 25,
+      "sales_roles": 10,
+      "sdr_bdr_roles": 2,
+      "senior_sales_roles": 3,
+      "sales_roles_posted_30d": 3,
+      "sales_to_total_pct": 40.0
+    },
+    "model_said": "qualify",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "tailscale",
+    "company": "Tailscale",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 55,
+      "sales_roles": 8,
+      "sdr_bdr_roles": 1,
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 8,
+      "sales_to_total_pct": 14.5
+    },
+    "model_said": "qualify",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "advocate",
+    "company": "Advocate Health Care",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 6,
+      "sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 0,
+      "sales_to_total_pct": 0.0
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "airwallex",
+    "company": "Airwallex",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 622,
+      "sales_roles": 133,
+      "sdr_bdr_roles": 22,
+      "senior_sales_roles": 63,
+      "sales_roles_posted_30d": 48,
+      "sales_to_total_pct": 21.4
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "calendly",
+    "company": "Calendly",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 13,
+      "sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 0,
+      "sales_to_total_pct": 0.0
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "community",
+    "company": "Community Health Systems",
+    "signals": {
+      "employee_count": 24711,
+      "total_open_roles": 1,
+      "sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 0,
+      "sales_to_total_pct": 0.0
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "filigran",
+    "company": "Filigran",
+    "signals": {
+      "employee_count": 236,
+      "total_open_roles": 22,
+      "sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 0,
+      "sales_to_total_pct": 0.0
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "fivetran",
+    "company": "Fivetran",
+    "signals": {
+      "employee_count": 1831,
+      "total_open_roles": 200,
+      "sales_roles": 48,
+      "sdr_bdr_roles": 1,
+      "senior_sales_roles": 15,
+      "sales_roles_posted_30d": 48,
+      "sales_to_total_pct": 24.0
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "harvey",
+    "company": "Harvey",
+    "signals": {
+      "employee_count": 1314,
+      "total_open_roles": 360,
+      "sales_roles": 65,
+      "sdr_bdr_roles": 7,
+      "senior_sales_roles": 34,
+      "sales_roles_posted_30d": 32,
+      "sales_to_total_pct": 18.1
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "maven",
+    "company": "Maven Clinic",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 2,
+      "sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 0,
+      "sales_to_total_pct": 0.0
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "northside",
+    "company": "Northside Hospital",
+    "signals": {
+      "employee_count": 16578,
+      "total_open_roles": 4,
+      "sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 0,
+      "sales_to_total_pct": 0.0
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "pearpop",
+    "company": "Pearpop",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 6,
+      "sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 0,
+      "sales_to_total_pct": 0.0
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "tempo",
+    "company": "Tempo Software",
+    "signals": {
+      "employee_count": 365,
+      "total_open_roles": 3,
+      "sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 0,
+      "sales_to_total_pct": 0.0
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "verkada",
+    "company": "Verkada",
+    "signals": {
+      "employee_count": 2678,
+      "total_open_roles": 275,
+      "sales_roles": 92,
+      "sdr_bdr_roles": 6,
+      "senior_sales_roles": 38,
+      "sales_roles_posted_30d": 92,
+      "sales_to_total_pct": 33.5
+    },
+    "model_said": "reject",
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "zeta",
+    "company": "Zeta Global",
+    "signals": {
+      "employee_count": null,
+      "total_open_roles": 24,
+      "sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 0,
+      "sales_to_total_pct": 0.0
+    },
+    "model_said": "reject",
     "label": null,
     "note": ""
   }
