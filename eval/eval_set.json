@@ -1,0 +1,302 @@
+[
+  {
+    "slug": "stripe",
+    "company": "Stripe",
+    "signals": {
+      "sales_roles": 79,
+      "sdr_bdr_roles": 14,
+      "senior_sales_roles": 19,
+      "total_open_roles": 548
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "gitlab",
+    "company": "GitLab",
+    "signals": {
+      "sales_roles": 30,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 5,
+      "total_open_roles": 184
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "datadog",
+    "company": "Datadog",
+    "signals": {
+      "sales_roles": 153,
+      "sdr_bdr_roles": 15,
+      "senior_sales_roles": 20,
+      "total_open_roles": 429
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "figma",
+    "company": "Figma",
+    "signals": {
+      "sales_roles": 46,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 13,
+      "total_open_roles": 176
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "airbnb",
+    "company": "Airbnb",
+    "signals": {
+      "sales_roles": 2,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "total_open_roles": 180
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "doordashusa",
+    "company": "DoorDash",
+    "signals": {
+      "sales_roles": 44,
+      "sdr_bdr_roles": 1,
+      "senior_sales_roles": 25,
+      "total_open_roles": 472
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "coinbase",
+    "company": "Coinbase",
+    "signals": {
+      "sales_roles": 1,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 1,
+      "total_open_roles": 162
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "brex",
+    "company": "Brex",
+    "signals": {
+      "sales_roles": 54,
+      "sdr_bdr_roles": 14,
+      "senior_sales_roles": 35,
+      "total_open_roles": 302
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "robinhood",
+    "company": "Robinhood",
+    "signals": {
+      "sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "total_open_roles": 128
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "vercel",
+    "company": "Vercel",
+    "signals": {
+      "sales_roles": 14,
+      "sdr_bdr_roles": 1,
+      "senior_sales_roles": 3,
+      "total_open_roles": 81
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "mongodb",
+    "company": "MongoDB",
+    "signals": {
+      "sales_roles": 86,
+      "sdr_bdr_roles": 4,
+      "senior_sales_roles": 12,
+      "total_open_roles": 399
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "cloudflare",
+    "company": "Cloudflare",
+    "signals": {
+      "sales_roles": 90,
+      "sdr_bdr_roles": 3,
+      "senior_sales_roles": 18,
+      "total_open_roles": 284
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "elastic",
+    "company": "Elastic",
+    "signals": {
+      "sales_roles": 48,
+      "sdr_bdr_roles": 4,
+      "senior_sales_roles": 6,
+      "total_open_roles": 232
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "plaid",
+    "company": "Plaid",
+    "signals": {
+      "sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "total_open_roles": 0
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "attentive",
+    "company": "Attentive",
+    "signals": {
+      "sales_roles": 8,
+      "sdr_bdr_roles": 3,
+      "senior_sales_roles": 1,
+      "total_open_roles": 44
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "klaviyo",
+    "company": "Klaviyo",
+    "signals": {
+      "sales_roles": 41,
+      "sdr_bdr_roles": 3,
+      "senior_sales_roles": 19,
+      "total_open_roles": 152
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "braze",
+    "company": "Braze",
+    "signals": {
+      "sales_roles": 93,
+      "sdr_bdr_roles": 1,
+      "senior_sales_roles": 32,
+      "total_open_roles": 247
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "amplitude",
+    "company": "Amplitude",
+    "signals": {
+      "sales_roles": 8,
+      "sdr_bdr_roles": 2,
+      "senior_sales_roles": 0,
+      "total_open_roles": 42
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "mixpanel",
+    "company": "Mixpanel",
+    "signals": {
+      "sales_roles": 16,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 9,
+      "total_open_roles": 43
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "webflow",
+    "company": "Webflow",
+    "signals": {
+      "sales_roles": 7,
+      "sdr_bdr_roles": 2,
+      "senior_sales_roles": 0,
+      "total_open_roles": 28
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "airtable",
+    "company": "Airtable",
+    "signals": {
+      "sales_roles": 5,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "total_open_roles": 40
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "anthropic",
+    "company": "Anthropic",
+    "signals": {
+      "sales_roles": 44,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 15,
+      "total_open_roles": 400
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "databricks",
+    "company": "Databricks",
+    "signals": {
+      "sales_roles": 89,
+      "sdr_bdr_roles": 2,
+      "senior_sales_roles": 11,
+      "total_open_roles": 803
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "samsara",
+    "company": "Samsara",
+    "signals": {
+      "sales_roles": 107,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 10,
+      "total_open_roles": 308
+    },
+    "label": null,
+    "note": ""
+  },
+  {
+    "slug": "intercom",
+    "company": "Intercom",
+    "signals": {
+      "sales_roles": 18,
+      "sdr_bdr_roles": 1,
+      "senior_sales_roles": 3,
+      "total_open_roles": 126
+    },
+    "label": null,
+    "note": ""
+  }
+]

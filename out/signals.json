@@ -1,0 +1,685 @@
+{
+  "collected_at": "2026-08-02T12:36:07.108084+00:00",
+  "companies": [
+    {
+      "company": "Stripe",
+      "source": "greenhouse",
+      "slug": "stripe",
+      "total_open_roles": 548,
+      "sales_roles": 79,
+      "sales_titles": [
+        "Account Executive - Enterprise, Grower",
+        "Account Executive - Enterprise, Growth",
+        "Account Executive - Startups, Hunter ANZ",
+        "Account Executive, AI Sales (Grower)",
+        "Account Executive, Bridge",
+        "Account Executive, Bridge ",
+        "Account Executive, Commercial Grower (Japanese Fluency)",
+        "Account Executive, Commercial Hunter (Japanese Fluency)",
+        "Account Executive, Cross Border China",
+        "Account Executive, Enterprise - Grower",
+        "Account Executive, Enterprise - Hunter",
+        "Account Executive, Enterprise Hunter (DACH Market)  "
+      ],
+      "senior_sales_roles": 19,
+      "sdr_bdr_roles": 14,
+      "locations": [
+        "Bengaluru",
+        "CHI and DUB",
+        "Chicago",
+        "Chicago and NYC",
+        "Chicago, IL",
+        "Chicago, Illinois"
+      ]
+    },
+    {
+      "company": "GitLab",
+      "source": "greenhouse",
+      "slug": "gitlab",
+      "total_open_roles": 184,
+      "sales_roles": 30,
+      "sales_titles": [
+        "Account Executive - Italy",
+        "Commercial Account Executive - Australia",
+        "Commercial Account Executive - Balkans",
+        "Commercial Account Executive - Greece/Malta ",
+        "Commercial Account Executive - MENA",
+        "Commercial Account Executive - Mid-Market, Canada",
+        "Ecosystem Sales Manager, Carahsoft (Washington DC)",
+        "Ecosystem Sales Manager: Scale",
+        "Enterprise Account Executive - DACH",
+        "Enterprise Account Executive - Singapore ",
+        "Major Account Executive, Germany",
+        "New Business Account Executive - Nordics"
+      ],
+      "senior_sales_roles": 5,
+      "sdr_bdr_roles": 0,
+      "locations": [
+        "Remote",
+        "Remote Ireland; Remote, France; Remote, Germany; Remote, Italy; Remote, Spain; Remote, United Kingdom",
+        "Remote, Australia",
+        "Remote, Canada",
+        "Remote, Canada; Remote, US",
+        "Remote, France"
+      ]
+    },
+    {
+      "company": "Datadog",
+      "source": "greenhouse",
+      "slug": "datadog",
+      "total_open_roles": 429,
+      "sales_roles": 153,
+      "sales_titles": [
+        "Commercial Account Executive",
+        "Commercial Account Executive (DACH)",
+        "Commercial Account Executive (France)",
+        "Commercial Account Executive (Hong Kong Market)",
+        "Commercial Account Executive (Indonesia Market)",
+        "Commercial Account Executive (Portugal)",
+        "Commercial Account Executive (Saudi Arabia)",
+        "Commercial Account Executive (Spanish Speaking) - Mexico City",
+        "Commercial Account Executive - Boston",
+        "Commercial Account Executive - LATAM (Portuguese Speaking) - Denver",
+        "Commercial Account Executive - LATAM (Spanish Speaking) - Boston",
+        "Commercial Account Executive - Sao Paulo (Portuguese Speaking)"
+      ],
+      "senior_sales_roles": 20,
+      "sdr_bdr_roles": 15,
+      "locations": [
+        "Amsterdam, The Netherlands",
+        "Amsterdam, The Netherlands; Dublin, Ireland",
+        "Amsterdam, The Netherlands; Dublin, Ireland; London, United Kingdom",
+        "Bangalore, India",
+        "Boston, Massachusetts, USA",
+        "Boston, Massachusetts, USA; New York, New York, USA"
+      ]
+    },
+    {
+      "company": "Figma",
+      "source": "greenhouse",
+      "slug": "figma",
+      "total_open_roles": 176,
+      "sales_roles": 46,
+      "sales_titles": [
+        "Account Executive, Emerging Enterprise (Berlin, Germany)",
+        "Account Executive, Enterprise",
+        "Account Executive, Enterprise (Bengaluru, India)",
+        "Account Executive, Enterprise (Berlin, Germany)",
+        "Account Executive, Enterprise (Paris, France) ",
+        "Account Executive, Enterprise (Singapore)",
+        "Account Executive, Enterprise (Sydney or Melbourne, Australia)",
+        "Account Executive, Enterprise (Tokyo, Japan) ",
+        "Account Executive, Mid-Market",
+        "Account Executive, Mid-Market (London, United Kingdom)",
+        "Account Executive, Mid-Market (Paris, France)",
+        "Account Executive, Mid-Market (Sydney, Australia)"
+      ],
+      "senior_sales_roles": 13,
+      "sdr_bdr_roles": 0,
+      "locations": [
+        "Bengaluru, India",
+        "Berlin, Germany",
+        "Dublin, Ireland",
+        "London, England",
+        "New York, NY; San Francisco, CA \u2022 New York, NY \u2022 United States",
+        "New York, NY; Washington, DC"
+      ]
+    },
+    {
+      "company": "Airbnb",
+      "source": "greenhouse",
+      "slug": "airbnb",
+      "total_open_roles": 180,
+      "sales_roles": 2,
+      "sales_titles": [
+        "Senior Account Executive, Hotels (London-based)",
+        "Senior Account Executive, Hotels (Milan-based)"
+      ],
+      "senior_sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "locations": [
+        "London, United Kingdom",
+        "Milan, Italy"
+      ]
+    },
+    {
+      "company": "DoorDash",
+      "source": "greenhouse",
+      "slug": "doordashusa",
+      "total_open_roles": 472,
+      "sales_roles": 44,
+      "sales_titles": [
+        " Enterprise Account Executive, DoorDash for Business",
+        "AI & Automation Partner, GTM",
+        "Account Executive",
+        "Account Executive - New Verticals, Enterprise Ad Sales",
+        "Account Executive Enterprise - Ad Sales",
+        "Account Executive, Emerging Markets",
+        "Account Manager, CPG",
+        "Account Manager, Enterprise Ad Sales",
+        "Account Manager, Enterprise Ad Sales - Restaurants",
+        "Account Manager, Mid Market CPG Partnerships",
+        "Account Manager, Platform Innovation",
+        "Account Manager, Restaurants (Bilingual Spanish)"
+      ],
+      "senior_sales_roles": 25,
+      "sdr_bdr_roles": 1,
+      "locations": [
+        "Atlanta, GA; Chicago, IL",
+        "Atlanta, GA; Tempe, AZ; Tampa, FL; Raleigh, NC; Nashville, TN; Las Vegas, NV; Dallas, TX; Houston, TX",
+        "Austin, TX; Dallas, TX; Houston, TX",
+        "Boston, MA",
+        "Boston, MA; Washington, DC; Atlanta, GA; Austin, TX; Baltimore, MD; Hartford, CT; New Haven, CT; Philadelphia, PA; Miami, FL; Chicago, IL; Charlotte, NC; Raleigh-Durham, NC; Tampa, FL; Orlando, FL; Pittsburgh, PA; Richmond, VA; Jacksonville, FL; Columbus, OH; Dallas, TX; Houston, TX; Minneapolis, MN; Nashville, TN; Kansas City, MO; St. Louis, MO",
+        "Charlotte, NC; Raleigh, NC; Tampa, FL; Orlando, FL; Pittsburgh, PA; Richmond, VA; Jacksonville, FL; Columbus, OH; Dallas, TX; Houston, TX; Minneapolis, MN; Nashville, TN; Kansas City, MO; St. Louis, MO; Tempe, AZ; Indianapolis, IN; Oklahoma City, OK; New Orleans, LA; Charleston, SC; Atlanta, GA"
+      ]
+    },
+    {
+      "company": "Coinbase",
+      "source": "greenhouse",
+      "slug": "coinbase",
+      "total_open_roles": 162,
+      "sales_roles": 1,
+      "sales_titles": [
+        "Senior Account Manager"
+      ],
+      "senior_sales_roles": 1,
+      "sdr_bdr_roles": 0,
+      "locations": [
+        "Remote - Singapore"
+      ]
+    },
+    {
+      "company": "Brex",
+      "source": "greenhouse",
+      "slug": "brex",
+      "total_open_roles": 302,
+      "sales_roles": 54,
+      "sales_titles": [
+        "Account Executive, Mid Market",
+        "Account Manager",
+        "Commercial Account Executive",
+        "Engineering Manager, GTM Engineering ",
+        "Enterprise Account Executive II",
+        "Enterprise Account Executive, Embedded Finance",
+        "Enterprise Account Manager",
+        "GTM AI Revenue Enablement, Senior Manager",
+        "Manager, GTM Recruiting",
+        "Manager, Sales Development",
+        "Outbound Sales Development Representative",
+        "Revenue Operations Manager"
+      ],
+      "senior_sales_roles": 35,
+      "sdr_bdr_roles": 14,
+      "locations": [
+        "New York, New York, United States",
+        "Salt Lake City, Utah, United States",
+        "San Francisco, California, United States",
+        "Seattle, Washington, United States",
+        "S\u00e3o Paulo, S\u00e3o Paulo, Brazil",
+        "Vancouver, British Columbia, Canada"
+      ]
+    },
+    {
+      "company": "Robinhood",
+      "source": "greenhouse",
+      "slug": "robinhood",
+      "total_open_roles": 128,
+      "sales_roles": 0,
+      "sales_titles": [],
+      "senior_sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "locations": []
+    },
+    {
+      "company": "Vercel",
+      "source": "greenhouse",
+      "slug": "vercel",
+      "total_open_roles": 81,
+      "sales_roles": 14,
+      "sales_titles": [
+        "Account Executive, Majors",
+        "Account Executive, Majors (APAC)",
+        "Account Executive, Majors- Install Base (APAC)",
+        "Account Executive- Startups, Greenfield",
+        "Account Executive-Startups, Greenfield (EMEA)",
+        "Commercial Account Executive, Greenfield ",
+        "Commercial Account Executive, Install Base",
+        "Enterprise Account Executive",
+        "Enterprise Account Executive, Retail",
+        "GTM Acceleration Lead, Value Selling",
+        "GTM Acceleration, Technical Solutions",
+        "Sales Development Representative, Enterprise, UK&I"
+      ],
+      "senior_sales_roles": 3,
+      "sdr_bdr_roles": 1,
+      "locations": [
+        "Hybrid - London",
+        "Hybrid - London, Berlin",
+        "Hybrid - San Francisco, New York City, Austin",
+        "Hybrid - Sydney"
+      ]
+    },
+    {
+      "company": "MongoDB",
+      "source": "greenhouse",
+      "slug": "mongodb",
+      "total_open_roles": 399,
+      "sales_roles": 86,
+      "sales_titles": [
+        "Account Executive ( Bahasa, Thai or Vietnamese Speaker)",
+        "Account Executive, Acquisition",
+        "Account Executive, Acquisition/Growth",
+        "Account Executive, Growth",
+        "Associate Account Executive (Abu Dhabi Public Sector)",
+        "Associate Commercial Growth Account Executive",
+        "Commercial Growth Account Executive (Arabic Speaker)",
+        "Commercial Growth Account Executive (German Speaker)",
+        "Commercial Growth Account Executive - Turkish Speaker",
+        "Engineer 3 - GTM Tech",
+        "Enterprise Account Executive",
+        "Enterprise Account Executive\t"
+      ],
+      "senior_sales_roles": 12,
+      "sdr_bdr_roles": 4,
+      "locations": [
+        "Amsterdam",
+        "Auckland; Melbourne",
+        "Austin",
+        "Austin; Boston; New York City",
+        "Austin; Dallas; Houston",
+        "Austin; New York City; Palo Alto"
+      ]
+    },
+    {
+      "company": "Cloudflare",
+      "source": "greenhouse",
+      "slug": "cloudflare",
+      "total_open_roles": 284,
+      "sales_roles": 90,
+      "sales_titles": [
+        " Business Development Representative (BDR) ",
+        " Business Development Representative (BDR), LATAM Spanish Speaking",
+        "Commercial Account Executive (German speaking)",
+        "Commercial Account Executive, Saudi Arabia",
+        "Commercial Account Executive, UAE & Oman",
+        "Director, Developer GTM Finance",
+        "Director, Enterprise Sales (AI & Digital Natives)",
+        "Director, Enterprise Sales, Japan   ",
+        "GTM Engineer",
+        "Head of GTM, AI Inference",
+        "Major Account Executive, France",
+        "Manager, BDR - SAARC"
+      ],
+      "senior_sales_roles": 18,
+      "sdr_bdr_roles": 3,
+      "locations": [
+        "Distributed",
+        "Distributed; Hybrid",
+        "Hybrid"
+      ]
+    },
+    {
+      "company": "Elastic",
+      "source": "greenhouse",
+      "slug": "elastic",
+      "total_open_roles": 232,
+      "sales_roles": 48,
+      "sales_titles": [
+        "Account Executive (Czech Republic)",
+        "Account Executive Public Sector",
+        "Enterprise Account Executive",
+        "Enterprise Account Executive (FSI) - Mumbai",
+        "Enterprise Account Executive - FSI Strategic Accounts",
+        "Enterprise Account Executive - Midwest",
+        "Enterprise Account Executive Retail Market",
+        "Enterprise Account Executive, Malaysia",
+        "FedCiv Account Executive - Dept of Treasury ",
+        "FedCiv Account Executive - Financial Regulatory & SSA",
+        "Federal Account Executive -  Dept of Commerce",
+        "Federal Account Executive - NIH / CDC"
+      ],
+      "senior_sales_roles": 6,
+      "sdr_bdr_roles": 4,
+      "locations": [
+        "Arlington, VA",
+        "Austin, TX",
+        "Bangalore, India",
+        "Barcelona, Spain",
+        "Belgium",
+        "Brazil"
+      ]
+    },
+    {
+      "company": "Plaid",
+      "source": "lever",
+      "slug": "plaid",
+      "total_open_roles": 0,
+      "sales_roles": 0,
+      "sales_titles": [],
+      "senior_sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "locations": []
+    },
+    {
+      "company": "Attentive",
+      "source": "greenhouse",
+      "slug": "attentive",
+      "total_open_roles": 44,
+      "sales_roles": 8,
+      "sales_titles": [
+        "Account Executive I, Mid-Market",
+        "Account Executive I, Mid-Market UK (Hybrid)",
+        "Enterprise Account Executive, UK (Hybrid)",
+        "Finance Manager, Revenue",
+        "GTM Engineer",
+        "Sales Development Representative",
+        "Sales Development Representative, AUS (Hybrid)",
+        "Sales Development Representative, UK (Hybrid)"
+      ],
+      "senior_sales_roles": 1,
+      "sdr_bdr_roles": 3,
+      "locations": [
+        "London",
+        "Sydney",
+        "United States"
+      ]
+    },
+    {
+      "company": "Klaviyo",
+      "source": "greenhouse",
+      "slug": "klaviyo",
+      "total_open_roles": 152,
+      "sales_roles": 41,
+      "sales_titles": [
+        " Account Executive, Large Enterprise ",
+        " Lead GTM Data Operations Analyst, AI Workflows",
+        " Sr. Manager of GTM Incentive Compensation",
+        "Account Executive Commercial, Italian Speaker",
+        "Account Executive Commercial, Spanish Speaker",
+        "Account Executive, Commercial - Northern Europe",
+        "Account Executive, Mid-Enterprise",
+        "Commercial Account Executive",
+        "Commercial Account Executive (Spanish and/or Portuguese Speaking)",
+        "Commercial Account Executive - Greater China Region",
+        "Hospitality Partner Account Manager, Mid-Enterprise",
+        "Lead Data Science Analyst, GTM Strategic Analytics and Insights"
+      ],
+      "senior_sales_roles": 19,
+      "sdr_bdr_roles": 3,
+      "locations": [
+        "Austin, TX",
+        "Boston, MA",
+        "Boston, MA; Denver, CO",
+        "Denver, CO",
+        "Dublin, IE",
+        "London, UK"
+      ]
+    },
+    {
+      "company": "Braze",
+      "source": "greenhouse",
+      "slug": "braze",
+      "total_open_roles": 247,
+      "sales_roles": 93,
+      "sales_titles": [
+        " Account Executive, Retail Scale",
+        "Account Executive - Open Application",
+        "Account Executive Enterprise",
+        "Account Executive, Central America LATAM",
+        "Account Executive, Commercial",
+        "Account Executive, Emerging Enterprise, Financial Services",
+        "Account Executive, Enterprise",
+        "Account Executive, Retail Scale",
+        "Account Executive, Scale",
+        "Account Executive, Scale (Thailand, Vietnam)",
+        "Account Manager, Commercial",
+        "Account Manager, Enterprise"
+      ],
+      "senior_sales_roles": 32,
+      "sdr_bdr_roles": 1,
+      "locations": [
+        "Austin",
+        "Berlin",
+        "Chicago",
+        "London",
+        "Mexico City",
+        "New York City"
+      ]
+    },
+    {
+      "company": "Amplitude",
+      "source": "greenhouse",
+      "slug": "amplitude",
+      "total_open_roles": 42,
+      "sales_roles": 8,
+      "sales_titles": [
+        "Emerging Account Executive (India)",
+        "Enterprise Account Executive",
+        "Sales Development Representative",
+        "Senior Enterprise Account Executive",
+        "Senior Sales Engineer - Enterprise",
+        "Strategic Account Executive"
+      ],
+      "senior_sales_roles": 0,
+      "sdr_bdr_roles": 2,
+      "locations": [
+        "Arlington, VA; Boston, MA; Charlotte, NC; Hartford, CT; New Haven, CT; New York, NY; Philadelphia, PA; Raleigh, NC",
+        "Bangalore, India",
+        "London, UK",
+        "New York, NY",
+        "Remote - Northeast",
+        "Remote - Saudi Arabia"
+      ]
+    },
+    {
+      "company": "Mixpanel",
+      "source": "greenhouse",
+      "slug": "mixpanel",
+      "total_open_roles": 43,
+      "sales_roles": 16,
+      "sales_titles": [
+        "Account Executive",
+        "Account Manager (German Speaker - Offering Relocation Support to London)",
+        "Account Manager (German Speaker)",
+        "Channel Sales Manager, EMEA",
+        "Enterprise Account Executive, Malaysia & Indonesia",
+        "Revenue Strategy & Operations Manager",
+        "Senior Account Executive - ANZ",
+        "Senior Enterprise Account Executive, Japan",
+        "Senior Partner Sales Manager - ANZ",
+        "Senior Partner Sales Manager - Asia and India",
+        "Senior Partner Sales Manager - Japan and Korea",
+        "Senior Strategic Finance Associate - GTM"
+      ],
+      "senior_sales_roles": 9,
+      "sdr_bdr_roles": 0,
+      "locations": [
+        "Barcelona, Spain (Hybrid)",
+        "Berlin, Germany (Hybrid)",
+        "London, UK (Hybrid)",
+        "New York City, US (Remote)",
+        "New York City, US (hyrbid)",
+        "San Francisco, US (Hybrid)"
+      ]
+    },
+    {
+      "company": "Webflow",
+      "source": "greenhouse",
+      "slug": "webflow",
+      "total_open_roles": 28,
+      "sales_roles": 7,
+      "sales_titles": [
+        "Account Executive, EMEA",
+        "Corporate Account Executive - East",
+        "Corporate Account Executive - West",
+        "Growth Account Executive - East",
+        "Growth Account Executive - Washington D.C. ",
+        "Sales Development Representative (SDR)",
+        "Sales Development Representative (SDR), EMEA"
+      ],
+      "senior_sales_roles": 0,
+      "sdr_bdr_roles": 2,
+      "locations": [
+        "CA Remote (BC & ON only); U.S. Remote",
+        "Chicago, U.S. (Hybrid)",
+        "London, U.K. (Hybrid)",
+        "U.S. Remote",
+        "Washington D.C. (Hybrid)"
+      ]
+    },
+    {
+      "company": "Airtable",
+      "source": "greenhouse",
+      "slug": "airtable",
+      "total_open_roles": 40,
+      "sales_roles": 5,
+      "sales_titles": [
+        "Account Executive, SLED",
+        "Account Executive, Strategic Accounts",
+        "Account Executive, Strategic Accounts | Southern Europe",
+        "Senior Mid Market Account Executive, AI Native",
+        "Strategic Account Executive, AI Native"
+      ],
+      "senior_sales_roles": 0,
+      "sdr_bdr_roles": 0,
+      "locations": [
+        "Austin, TX",
+        "Austin, TX; Remote - US",
+        "Paris, France",
+        "Remote - US",
+        "San Francisco, CA"
+      ]
+    },
+    {
+      "company": "Anthropic",
+      "source": "greenhouse",
+      "slug": "anthropic",
+      "total_open_roles": 400,
+      "sales_roles": 44,
+      "sales_titles": [
+        "Account Executive, Public Sector",
+        "Amazon GTM Partnership, Startups",
+        "Channel Account Manager",
+        "Channel Account Manager, SI & Reseller",
+        "Commercial Counsel, GTM",
+        "Data Scientist, GTM",
+        "Director, Revenue Accounting",
+        "Enterprise Account Executive - FSI",
+        "Enterprise Account Executive, Conglomerate",
+        "Enterprise Account Executive, DOD/IC",
+        "Enterprise Account Executive, Federal Civilian Sales",
+        "Enterprise Account Executive, Federal Civilian Sales - Commerce & Interior"
+      ],
+      "senior_sales_roles": 15,
+      "sdr_bdr_roles": 0,
+      "locations": [
+        "London, UK",
+        "New York City, NY; San Francisco, CA",
+        "New York City, NY; San Francisco, CA | New York City, NY",
+        "Remote-Friendly (Travel-Required) | San Francisco, CA | New York City, NY",
+        "San Francisco, CA",
+        "San Francisco, CA | New York City, NY"
+      ]
+    },
+    {
+      "company": "Databricks",
+      "source": "greenhouse",
+      "slug": "databricks",
+      "total_open_roles": 803,
+      "sales_roles": 89,
+      "sales_titles": [
+        "AI Engineer \u2014 GTM Analytics",
+        "APJ Manufacturing & Automotive Industry GTM Leader",
+        "Account Executive ",
+        "Account Executive - Federal",
+        "Account Executive, Singapore",
+        "Core Account Executive - Public Sector",
+        "Core Account Executive, Nordics (Digital Natives)",
+        "Cyber Security GTM Leader",
+        "Director, Enterprise Sales, Public Sector",
+        "EMEA Energy Industry Go-To-Market (GTM) Leader",
+        "Emerging Enterprise Account Executive",
+        "Emerging Enterprise Core Account Executive"
+      ],
+      "senior_sales_roles": 11,
+      "sdr_bdr_roles": 2,
+      "locations": [
+        "Amsterdam, Netherlands",
+        "Atlanta, Georgia; Denver, Colorado",
+        "Australian Capital Territory, Australia",
+        "Bengaluru, India",
+        "Bengaluru, India; Mumbai, India",
+        "Boston, Massachusetts; New Jersey; New York City, New York"
+      ]
+    },
+    {
+      "company": "Samsara",
+      "source": "greenhouse",
+      "slug": "samsara",
+      "total_open_roles": 308,
+      "sales_roles": 107,
+      "sales_titles": [
+        " Select Major Account Executive (CST)",
+        "Account Executive, Commercial",
+        "Account Executive, Commercial - Mexico",
+        "Account Executive, Majors (Select) - UK&I",
+        "Account Executive, Mid Market (Midwest)",
+        "Account Executive, Mid Market (Northeast)",
+        "Account Executive, Mid Market (Southeast)",
+        "Account Executive, Mid Market (TOLA)",
+        "Account Executive, Mid Market (West)",
+        "Associate Sales Engineer, UK&I ",
+        "Commercial Account Executive ",
+        "Core Enterprise Account Executive Midwest"
+      ],
+      "senior_sales_roles": 10,
+      "sdr_bdr_roles": 0,
+      "locations": [
+        "Atlanta, GA",
+        "Atlanta, Georgia, United States",
+        "Boston, MA",
+        "Calgary, Canada",
+        "Columbus, OH",
+        "Denver, CO"
+      ]
+    },
+    {
+      "company": "Intercom",
+      "source": "greenhouse",
+      "slug": "intercom",
+      "total_open_roles": 126,
+      "sales_roles": 18,
+      "sales_titles": [
+        "Account Executive, Commercial",
+        "Account Executive, MidMarket",
+        "Account Executive, MidMarket (LATAM) ",
+        "Account Executive, MidMarket - French Speaking",
+        "Account Executive, MidMarket - German Speaking",
+        "Account Executive, Scale",
+        "Account Executive, Senior MidMarket",
+        "Account Executive, Small Business 2",
+        "Account Manager (Commercial)",
+        "Sales Development Representative",
+        "Senior GTM Data Analyst",
+        "Senior GTM Enablement Manager, Operations"
+      ],
+      "senior_sales_roles": 3,
+      "sdr_bdr_roles": 1,
+      "locations": [
+        "Chicago, Illinois",
+        "Dublin, Ireland",
+        "Dublin, Ireland; London, England",
+        "San Francisco, California",
+        "San Francisco, California; USA, Remote",
+        "Sydney, Australia"
+      ]
+    }
+  ],
+  "missing_boards": [
+    "retool",
+    "hashicorp",
+    "notion",
+    "gong",
+    "segment"
+  ]
+}

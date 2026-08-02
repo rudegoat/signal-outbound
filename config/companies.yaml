@@ -1,0 +1,27 @@
+# Public job boards to watch. source: greenhouse | lever, slug = board id.
+# Missing/renamed boards are skipped and reported, never fatal.
+- {company: Stripe, source: greenhouse, slug: stripe}
+- {company: GitLab, source: greenhouse, slug: gitlab}
+- {company: Datadog, source: greenhouse, slug: datadog}
+- {company: Figma, source: greenhouse, slug: figma}
+- {company: Airbnb, source: greenhouse, slug: airbnb}
+- {company: DoorDash, source: greenhouse, slug: doordashusa}
+- {company: Coinbase, source: greenhouse, slug: coinbase}
+- {company: Brex, source: greenhouse, slug: brex}
+- {company: Robinhood, source: greenhouse, slug: robinhood}
+- {company: Vercel, source: greenhouse, slug: vercel}
+- {company: MongoDB, source: greenhouse, slug: mongodb}
+- {company: Cloudflare, source: greenhouse, slug: cloudflare}
+- {company: Elastic, source: greenhouse, slug: elastic}
+- {company: Plaid, source: lever, slug: plaid}
+- {company: Attentive, source: greenhouse, slug: attentive}
+- {company: Klaviyo, source: greenhouse, slug: klaviyo}
+- {company: Braze, source: greenhouse, slug: braze}
+- {company: Amplitude, source: greenhouse, slug: amplitude}
+- {company: Mixpanel, source: greenhouse, slug: mixpanel}
+- {company: Webflow, source: greenhouse, slug: webflow}
+- {company: Airtable, source: greenhouse, slug: airtable}
+- {company: Anthropic, source: greenhouse, slug: anthropic}
+- {company: Databricks, source: greenhouse, slug: databricks}
+- {company: Samsara, source: greenhouse, slug: samsara}
+- {company: Intercom, source: greenhouse, slug: intercom}

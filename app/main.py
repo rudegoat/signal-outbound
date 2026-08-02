@@ -1,0 +1,133 @@
+"""Web demo: live hiring signals -> ICP verdicts -> guardrailed openers."""
+import json
+import logging
+
+from fastapi import FastAPI, Header, HTTPException
+from fastapi.responses import HTMLResponse
+
+from app import config
+from app.collector import collect
+from app.openers import generate_opener
+from app.qualifier import qualify
+
+logging.basicConfig(level=logging.INFO)
+app = FastAPI(title="signal-outbound", version="1.0.0")
+
+
+def _gate(secret: str) -> None:
+    if config.WEBHOOK_SECRET and secret != config.WEBHOOK_SECRET:
+        raise HTTPException(status_code=401, detail="invalid access key")
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "mock": config.MOCK}
+
+
+@app.get("/signals")
+def signals():
+    # served from the committed snapshot for instant page load; /collect refreshes live
+    return json.loads((config.FIXTURES_DIR / "signals.json").read_text(encoding="utf-8"))
+
+
+@app.post("/collect")
+def collect_live(x_webhook_secret: str = Header(default="")):
+    _gate(x_webhook_secret)
+    return collect()
+
+
+@app.post("/qualify")
+def qualify_endpoint(payload: dict, x_webhook_secret: str = Header(default="")):
+    _gate(x_webhook_secret)
+    company = payload.get("signals") or {}
+    verdict = qualify(company)
+    result = {"verdict": verdict.model_dump()}
+    if verdict.verdict == "qualify":
+        result["opener"] = generate_opener(company, verdict.suggested_angle)
+    return result
+
+
+PAGE = """<!doctype html>
+<html><head><title>Signal Outbound — live demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ :root{--ink:#16232e;--mut:#5c6b78;--line:#dde4ea;--brand:#1f4e5f;--ok:#1a7f4e;--bad:#b3392e}
+ *{box-sizing:border-box}
+ body{font-family:system-ui,sans-serif;background:#f2f5f7;color:var(--ink);margin:0;
+      padding:2.5rem 1rem;display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+ .card{background:#fff;border:1px solid var(--line);border-radius:12px;
+       box-shadow:0 2px 10px rgba(22,35,46,.06);padding:1.75rem;width:100%;max-width:880px}
+ h1{font-size:1.25rem;margin:0 0 .25rem}
+ .sub{color:var(--mut);font-size:.85rem;margin:0 0 1rem}
+ table{width:100%;border-collapse:collapse}
+ td,th{padding:.5rem .45rem;border-bottom:1px solid var(--line);text-align:left;font-size:.86rem}
+ th{color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+ td.num{text-align:right;font-variant-numeric:tabular-nums}
+ button{padding:.45rem .8rem;border:0;border-radius:8px;background:var(--brand);color:#fff;
+        font:inherit;font-weight:600;cursor:pointer;font-size:.8rem}
+ button:disabled{opacity:.5;cursor:wait}
+ .chip{display:inline-block;border-radius:99px;padding:.15rem .6rem;font-size:.75rem;font-weight:600}
+ .q{background:#e7f5ed;color:var(--ok)} .r{background:#fbeae8;color:var(--bad)}
+ .opener{background:#f7f9fa;border-left:4px solid var(--brand);border-radius:8px;
+         padding:.9rem 1rem;font-size:.95rem;margin:.75rem 0}
+ .err{color:var(--bad);font-weight:600}
+</style></head><body>
+<div class="card">
+ <h1>Signal-Based Outbound</h1>
+ <p class="sub">Buying signal: companies actively hiring sales teams (public Greenhouse/Lever
+ job boards — real, live data). Each company is qualified against a written ICP by an LLM whose
+ accuracy is tracked with a hand-labeled eval set; qualified accounts get a guardrailed opener.
+ Nothing here sends email.</p>
+ <table id="t"><tr><th>Company</th><th class="num">Sales roles</th><th class="num">SDR/BDR</th>
+ <th class="num">Senior</th><th class="num">Total open</th><th></th></tr></table>
+</div>
+<div class="card" id="result" style="display:none"></div>
+<script>
+const out=document.getElementById('result');let DATA={};
+async function load(){
+ const d=await (await fetch('/signals')).json();
+ const t=document.getElementById('t');
+ d.companies.sort((a,b)=>b.sales_roles-a.sales_roles);
+ for(const c of d.companies){DATA[c.slug]=c;
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td>'+c.company+'</td><td class="num">'+c.sales_roles+'</td>'+
+   '<td class="num">'+c.sdr_bdr_roles+'</td><td class="num">'+c.senior_sales_roles+'</td>'+
+   '<td class="num">'+c.total_open_roles+'</td>'+
+   '<td><button onclick="go(\\''+c.slug+'\\',this)">Qualify</button></td>';
+  t.appendChild(tr);}
+}
+async function go(slug,btn){
+ btn.disabled=true;btn.textContent='Judging…';
+ out.style.display='block';
+ out.innerHTML='<p class="sub">Scoring against the ICP, drafting opener if qualified…</p>';
+ try{
+  const key=new URLSearchParams(location.search).get('key')||'';
+  const res=await fetch('/qualify',{method:'POST',
+   headers:{'Content-Type':'application/json','X-Webhook-Secret':key},
+   body:JSON.stringify({signals:DATA[slug]})});
+  const d=await res.json();
+  if(!res.ok){out.innerHTML='<p class="err">'+(res.status===401?'Access key missing or invalid.':JSON.stringify(d.detail))+'</p>';}
+  else{
+   const v=d.verdict;
+   out.innerHTML='<h1>'+DATA[slug].company+' <span class="chip '+(v.verdict==='qualify'?'q':'r')+'">'+
+    v.verdict+' · '+v.score+'/100</span></h1>'+
+    '<p class="sub">'+v.reasoning+'</p>'+
+    (v.key_signals.length?'<b>Key signals</b><ul>'+v.key_signals.map(s=>'<li>'+s+'</li>').join('')+'</ul>':'')+
+    (d.opener?'<b>Draft opener'+(d.opener.flagged?' — ⚠ flagged for review':'')+'</b>'+
+      '<div class="opener">'+d.opener.opener+'</div>':'');
+  }
+ }catch(e){out.innerHTML='<p class="err">'+e+'</p>';}
+ btn.disabled=false;btn.textContent='Qualify';
+}
+load();
+</script></body></html>"""
+
+
+@app.get("/", response_class=HTMLResponse)
+def page():
+    return PAGE
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="127.0.0.1", port=8003)

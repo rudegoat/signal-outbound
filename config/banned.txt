@@ -1,0 +1,12 @@
+# Phrases that mark an opener as template spam. One per line, case-insensitive.
+i hope this finds you well
+quick question
+i'll keep this short
+sorry to bother
+touching base
+just checking in
+i came across your profile
+congrats on the growth
+i know you're busy
+reaching out because
+hope you're doing well
