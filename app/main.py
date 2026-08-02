@@ -2,21 +2,29 @@
 import json
 import logging
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
 from app import config
 from app.collector import collect
 from app.openers import generate_opener
 from app.qualifier import qualify
+from app.ratelimit import RateLimited, check, client_id_from
 
 logging.basicConfig(level=logging.INFO)
 app = FastAPI(title="signal-outbound", version="1.0.0")
 
 
-def _gate(secret: str) -> None:
+def _gate(request: Request, secret: str) -> None:
+    """Auth plus rate limiting -- qualification spends Claude tokens and
+    /collect hammers third-party job boards we don't own."""
     if config.WEBHOOK_SECRET and secret != config.WEBHOOK_SECRET:
         raise HTTPException(status_code=401, detail="invalid access key")
+    try:
+        check(client_id_from(request))
+    except RateLimited as limited:
+        raise HTTPException(status_code=429, detail=str(limited),
+                            headers={"Retry-After": str(limited.retry_after)})
 
 
 @app.get("/health")
@@ -31,14 +39,15 @@ def signals():
 
 
 @app.post("/collect")
-def collect_live(x_webhook_secret: str = Header(default="")):
-    _gate(x_webhook_secret)
+def collect_live(request: Request, x_webhook_secret: str = Header(default="")):
+    _gate(request, x_webhook_secret)
     return collect()
 
 
 @app.post("/qualify")
-def qualify_endpoint(payload: dict, x_webhook_secret: str = Header(default="")):
-    _gate(x_webhook_secret)
+def qualify_endpoint(payload: dict, request: Request,
+                     x_webhook_secret: str = Header(default="")):
+    _gate(request, x_webhook_secret)
     company = payload.get("signals") or {}
     verdict = qualify(company)
     result = {"verdict": verdict.model_dump()}
