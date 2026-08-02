@@ -4,7 +4,7 @@
 
 Signal-based outbound qualification: live hiring signals from public job boards → LLM verdicts against a written ICP → **measured** with a hand-labeled eval harness → guardrailed openers. No email is ever sent by this repo.
 
-> 🌐 **Live demo:** _URL after deploy_ · 🎥 **Demo video:** _Loom coming soon_
+> 🌐 **Live demo:** [signal-outbound.vercel.app](https://signal-outbound.vercel.app) · 🎥 **Demo video:** _Loom coming soon_
 
 ## The idea
 
