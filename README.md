@@ -29,6 +29,18 @@ flowchart LR
 - **ICP is config, not code.** Swap `config/icp.md` and `config/companies.yaml` for your product and market; nothing else changes.
 - **Live data, honest failure modes.** Dead board slugs are reported, not fatal; schema-violating LLM output retries with the validation error fed back.
 
+## Observed metrics
+
+| Metric | Value |
+|---|---|
+| Companies on the watchlist | 43, all verified against live public boards |
+| ATS sources | Greenhouse, Lever, Ashby (Ashby ~doubled mid-market coverage) |
+| Score dispersion | 29 distinct scores across 43 companies, range 0–82 |
+| Before the rubric | 12 companies shared the identical score of 15 |
+| Qualified by the current ICP | 6 of 43 |
+| Rubric enforcement | verdicts whose four dimensions don't sum to the reported score are rejected and retried |
+| Qualification cost | ~$0.01 per company on Haiku |
+
 ## Quickstart (mock mode — zero keys)
 
 ```bash
