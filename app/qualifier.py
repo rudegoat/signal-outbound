@@ -1,42 +1,82 @@
-"""ICP qualification: Claude judges each company's hiring signals against
-config/icp.md. Structured verdicts, validated; prompt is versioned so eval
-history tracks which prompt produced which score."""
+"""ICP qualification: Claude judges each company's signals against config/icp.md.
+
+Scoring is rubric-based on purpose. A single holistic 0-100 collapses --
+early versions returned the identical score of 15 for a dozen different
+companies, which makes ranking and eval meaningless. Forcing four scored
+dimensions that must sum to the total produces real dispersion and makes
+every verdict auditable: you can see *which* dimension failed.
+
+Prompt is versioned so eval/history.md ties each score to a prompt.
+"""
 import json
 import logging
 
 import httpx
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from app import config
 
 log = logging.getLogger(__name__)
 
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4-rubric"
 
-PROMPT = """You qualify companies for outbound based on hiring signals.
+PROMPT = """You qualify companies for outbound based on hiring signals and firmographics.
 
 Our ICP definition:
 <icp>
 {icp}
 </icp>
 
-Company hiring signals (from their public job board today):
+Company data (public job board today + B2B firmographics; a blank
+employee_count means the data vendor had no match -- reason without it,
+do not assume a size):
 <signals>
 {signals}
 </signals>
 
-Judge STRICTLY against the ICP. Pay attention to the rejection rules and the
-sales-to-total hiring ratio nuance. Return ONLY JSON:
-{{"verdict": "qualify" | "reject", "score": 0-100, "reasoning": "2-3 sentences",
- "key_signals": ["..."], "suggested_angle": "one sentence on the outreach angle, empty if reject"}}"""
+Score FOUR dimensions independently, then sum them for `score`:
+
+- size_fit (0-25): headcount inside the ICP band. Unknown headcount -> infer
+  cautiously from total_open_roles and award at most 12.
+- industry_fit (0-20): B2B software/tech where our playbooks apply.
+- motion_fit (0-30): is an OUTBOUND motion being built? SDR/BDR openings are
+  the strongest evidence; a wide AE-only spread across many regions is an
+  enterprise land-grab, not a new motion.
+- timing (0-25): sales_roles_posted_30d and senior sales hires. Stale reqs
+  score low even when counts look good.
+
+Then set verdict: "qualify" only if the total clears 55 AND motion_fit >= 15.
+Be discriminating -- scores should differ between companies that fail for
+different reasons.
+
+Return ONLY JSON:
+{{"size_fit": int, "industry_fit": int, "motion_fit": int, "timing": int,
+  "score": int, "verdict": "qualify"|"reject",
+  "reasoning": "2-3 sentences naming the deciding dimension",
+  "key_signals": ["..."], "risks": ["what would make this judgement wrong"],
+  "suggested_angle": "one sentence outreach angle, empty if reject"}}"""
 
 
 class Verdict(BaseModel):
-    verdict: str = Field(pattern="^(qualify|reject)$")
+    size_fit: int = Field(ge=0, le=25)
+    industry_fit: int = Field(ge=0, le=20)
+    motion_fit: int = Field(ge=0, le=30)
+    timing: int = Field(ge=0, le=25)
     score: int = Field(ge=0, le=100)
+    verdict: str = Field(pattern="^(qualify|reject)$")
     reasoning: str
     key_signals: list[str] = []
+    risks: list[str] = []
     suggested_angle: str = ""
+
+    @model_validator(mode="after")
+    def _dimensions_must_sum(self):
+        total = self.size_fit + self.industry_fit + self.motion_fit + self.timing
+        if abs(total - self.score) > 2:      # the model must show its work
+            raise ValueError(
+                f"score {self.score} != sum of dimensions {total} "
+                "(size_fit+industry_fit+motion_fit+timing)")
+        return self
 
 
 class RealModel:
@@ -46,7 +86,7 @@ class RealModel:
             headers={"x-api-key": config.ANTHROPIC_API_KEY,
                      "anthropic-version": "2023-06-01",
                      "content-type": "application/json"},
-            json={"model": config.MODEL, "max_tokens": 500,
+            json={"model": config.MODEL, "max_tokens": 800,
                   "messages": [{"role": "user", "content": prompt}]},
             timeout=60)
         resp.raise_for_status()
@@ -69,11 +109,13 @@ def qualify(company_signals: dict, model=None) -> Verdict:
     icp = (config.CONFIG_DIR / "icp.md").read_text(encoding="utf-8")
     prompt = PROMPT.format(icp=icp, signals=json.dumps(company_signals, indent=1))
     last_error = ""
-    for attempt in range(3):
+    for _ in range(3):
         raw = model.complete(prompt if not last_error else
-                             prompt + f"\n\nPrevious output was invalid: {last_error}\nReturn corrected JSON only.")
+                             prompt + f"\n\nPrevious output was invalid: {last_error}\n"
+                                      "Return corrected JSON only.")
         try:
             return _parse(raw)
         except (json.JSONDecodeError, ValidationError) as exc:
             last_error = str(exc)[:400]
-    raise RuntimeError(f"qualifier failed validation 3x for {company_signals['slug']}")
+            log.warning("qualifier output invalid: %s", last_error[:120])
+    raise RuntimeError(f"qualifier failed validation 3x for {company_signals.get('slug')}")
