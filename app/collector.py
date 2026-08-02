@@ -1,14 +1,20 @@
-"""Signal collector: public job-board APIs, no auth, no scraping.
+"""Signal collector: public ATS job boards, no auth, no scraping.
 
-Buying signal for a sales-engagement vendor: companies actively hiring
-sales roles. Greenhouse and Lever both expose public JSON for any company
-that uses them -- config/companies.yaml lists board slugs to watch.
-Dead/missing boards are recorded, not fatal.
+Buying signal for a sales-engagement vendor: companies actively building an
+outbound motion. Three ATS sources cover the market -- Greenhouse and Lever
+skew enterprise/scale-up, Ashby skews mid-market startups, which is exactly
+our ICP band. config/companies.yaml lists boards to watch; dead or renamed
+boards are reported, never fatal.
+
+Beyond raw counts we compute the fields the ICP actually reasons about:
+sales-to-total hiring ratio, seniority mix, and how much of the sales
+hiring was posted in the last 30 days (a stale req is a much weaker signal
+than one opened last week).
 """
 import json
 import logging
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import httpx
 import yaml
@@ -22,8 +28,22 @@ SALES_ROLE_RE = re.compile(
     r"|account manager|sales manager|sales director|revenue|gtm|go.to.market"
     r"|inside sales|enterprise sales|mid.market|sales engineer|solutions? consultant)\b",
     re.IGNORECASE)
-SENIOR_RE = re.compile(r"\b(head|director|vp|vice president|lead|principal|manager)\b",
+SENIOR_RE = re.compile(r"\b(head|director|vp|vice president|chief|lead|principal|manager)\b",
                        re.IGNORECASE)
+SDR_RE = re.compile(r"\b(sdr|bdr|sales development|business development rep)\b", re.IGNORECASE)
+RECENT_DAYS = 30
+
+
+def _parse_ts(value) -> datetime | None:
+    """ATS vendors each date differently: ISO strings, epoch millis, or nothing."""
+    if value in (None, ""):
+        return None
+    if isinstance(value, (int, float)):
+        return datetime.fromtimestamp(value / 1000, tz=timezone.utc)
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
 
 
 def fetch_greenhouse(slug: str) -> list[dict] | None:
@@ -32,8 +52,9 @@ def fetch_greenhouse(slug: str) -> list[dict] | None:
     if r.status_code == 404:
         return None
     r.raise_for_status()
-    return [{"title": j["title"],
-             "location": (j.get("location") or {}).get("name", "")}
+    return [{"title": j.get("title", ""),
+             "location": (j.get("location") or {}).get("name", ""),
+             "posted": _parse_ts(j.get("updated_at"))}
             for j in r.json().get("jobs", [])]
 
 
@@ -47,21 +68,43 @@ def fetch_lever(slug: str) -> list[dict] | None:
     if not isinstance(data, list):
         return None
     return [{"title": j.get("text", ""),
-             "location": (j.get("categories") or {}).get("location", "") or ""}
+             "location": (j.get("categories") or {}).get("location", "") or "",
+             "posted": _parse_ts(j.get("createdAt"))}
             for j in data]
+
+
+def fetch_ashby(slug: str) -> list[dict] | None:
+    r = httpx.get(f"https://api.ashbyhq.com/posting-api/job-board/{slug}",
+                  timeout=config.HTTP_TIMEOUT)
+    if r.status_code == 404:
+        return None
+    r.raise_for_status()
+    jobs = r.json().get("jobs")
+    if not isinstance(jobs, list):
+        return None
+    return [{"title": j.get("title", ""),
+             "location": j.get("location", "") or "",
+             "posted": _parse_ts(j.get("publishedAt"))}
+            for j in jobs]
+
+
+FETCHERS = {"greenhouse": fetch_greenhouse, "lever": fetch_lever, "ashby": fetch_ashby}
 
 
 def summarize(company: str, source: str, slug: str, jobs: list[dict]) -> dict:
     sales = [j for j in jobs if SALES_ROLE_RE.search(j["title"])]
+    cutoff = datetime.now(timezone.utc) - timedelta(days=RECENT_DAYS)
+    recent_sales = [j for j in sales if j["posted"] and j["posted"] >= cutoff]
+    total = len(jobs)
     return {
         "company": company, "source": source, "slug": slug,
-        "total_open_roles": len(jobs),
+        "total_open_roles": total,
         "sales_roles": len(sales),
-        "sales_titles": sorted({j["title"] for j in sales})[:12],
+        "sales_to_total_pct": round(100 * len(sales) / total, 1) if total else 0.0,
+        "sdr_bdr_roles": sum(1 for j in sales if SDR_RE.search(j["title"])),
         "senior_sales_roles": sum(1 for j in sales if SENIOR_RE.search(j["title"])),
-        "sdr_bdr_roles": sum(1 for j in sales
-                             if re.search(r"\b(sdr|bdr|sales development)\b",
-                                          j["title"], re.IGNORECASE)),
+        "sales_roles_posted_30d": len(recent_sales),
+        "sales_titles": sorted({j["title"].strip() for j in sales})[:12],
         "locations": sorted({j["location"] for j in sales if j["location"]})[:6],
     }
 
@@ -72,8 +115,11 @@ def collect(limit: int | None = None) -> dict:
 
     boards = yaml.safe_load((config.CONFIG_DIR / "companies.yaml").read_text(encoding="utf-8"))
     companies, missing = [], []
-    for board in boards[:limit] if limit else boards:
-        fetcher = fetch_greenhouse if board["source"] == "greenhouse" else fetch_lever
+    for board in (boards[:limit] if limit else boards):
+        fetcher = FETCHERS.get(board["source"])
+        if fetcher is None:
+            missing.append(board["slug"])
+            continue
         try:
             jobs = fetcher(board["slug"])
         except httpx.HTTPError as exc:
@@ -83,7 +129,13 @@ def collect(limit: int | None = None) -> dict:
         if jobs is None:
             missing.append(board["slug"])
             continue
-        companies.append(summarize(board["company"], board["source"], board["slug"], jobs))
+        summary = summarize(board["company"], board["source"], board["slug"], jobs)
+        # firmographics the ICP explicitly reasons about (size band, industry)
+        for key in ("employee_count", "industry", "hq"):
+            if board.get(key):
+                summary[key] = board[key]
+        companies.append(summary)
+
     result = {"collected_at": datetime.now(timezone.utc).isoformat(),
               "companies": companies, "missing_boards": missing}
     config.OUT_DIR.mkdir(parents=True, exist_ok=True)
