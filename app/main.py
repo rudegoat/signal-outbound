@@ -80,6 +80,19 @@ PAGE = """<!doctype html>
  .opener{background:#f7f9fa;border-left:4px solid var(--brand);border-radius:8px;
          padding:.9rem 1rem;font-size:.95rem;margin:.75rem 0}
  .err{color:var(--bad);font-weight:600}
+
+ .stack{margin-top:.2rem}
+ .stack h2{font-size:.95rem;margin:0 0 .15rem}
+ .stack .grp{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.55rem 0}
+ .stack .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;
+             color:var(--mut);min-width:96px}
+ .tag{display:inline-block;border-radius:6px;padding:.2rem .55rem;font-size:.75rem;
+      font-weight:600;border:1px solid var(--line);background:#fbfcfd;color:var(--ink)}
+ .tag.api{background:#eaf1f4;border-color:#cfe0e6;color:var(--brand)}
+ .tag.ai{background:#f3ecfa;border-color:#e0d0f0;color:#5b3d8a}
+ .tag.py{background:#eef5ee;border-color:#d3e6d3;color:#2c6b3f}
+ .stack .note{font-size:.78rem;color:var(--mut);margin:.7rem 0 0;line-height:1.5}
+ .stack a{color:var(--brand)}
 </style></head><body>
 <div class="card">
  <h1>Signal-Based Outbound</h1>
@@ -91,6 +104,13 @@ PAGE = """<!doctype html>
  <th class="num">Senior</th><th class="num">Total open</th><th></th></tr></table>
 </div>
 <div class="card" id="result" style="display:none"></div>
+<div class="card stack">
+ <h2>Built with</h2>
+ <div class="grp"><span class="lbl">Runtime</span><span class="tag py">Python 3.12</span><span class="tag py">FastAPI</span><span class="tag py">Vercel serverless</span></div><div class="grp"><span class="lbl">Signals</span><span class="tag api">Greenhouse API</span><span class="tag api">Lever API</span><span class="tag api">Ashby API</span></div><div class="grp"><span class="lbl">Firmographics</span><span class="tag api">AI-Ark company search</span></div><div class="grp"><span class="lbl">LLM</span><span class="tag ai">Claude API (Messages)</span><span class="tag ai">claude-haiku-4-5</span></div><div class="grp"><span class="lbl">Validation</span><span class="tag py">pydantic</span><span class="tag py">rubric dimensions must sum</span><span class="tag py">eval harness</span></div><div class="grp"><span class="lbl">Config</span><span class="tag py">YAML watchlist</span><span class="tag py">Markdown ICP</span></div>
+ <p class="note">All three job-board APIs are public - no auth, no scraping. Nothing in this service sends email &middot;
+ <a href="https://github.com/rudegoat/signal-outbound" target="_blank" rel="noopener">Source on GitHub</a></p>
+</div>
+
 <script>
 /* Access key handling.
    Accept ?key=... once, remember it in localStorage, then strip it from the
