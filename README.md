@@ -13,14 +13,27 @@ Scenario: we sell a (fictional) sales-engagement platform. The strongest buying 
 Ashby matters more than it sounds: Greenhouse and Lever skew enterprise, while mid-market startups — exactly the ICP band — post on Ashby. Adding it roughly doubled board coverage when probing candidates.
 
 ```mermaid
-flowchart LR
-    A[Greenhouse/Lever\npublic APIs] --> B[Collector\nsales-role aggregation]
-    B --> C[LLM qualifier\nvs config/icp.md]
-    C --> D{Eval harness\nhand-labeled ground truth}
-    D -->|precision / recall\nper prompt version| C
-    C -->|qualify| E[Guardrailed opener\nregenerate on violation]
-    C -->|reject| F[Logged with reasoning]
-    E --> G[qualified.csv + openers.csv]
+flowchart TD
+    GH["Greenhouse"] --> COL
+    LV["Lever"] --> COL
+    AS["Ashby<br/>mid-market coverage"] --> COL
+    FIRM["Firmographics<br/>headcount, industry"] --> COL
+
+    COL["Collector<br/>sales roles, SDR share, seniority mix,<br/>postings in last 30 days, hiring ratio"] --> Q
+
+    Q["LLM qualifier<br/>scores 4 dimensions against config/icp.md"] --> SUM{"Do the dimensions<br/>sum to the total?"}
+    SUM -->|"no - retry"| Q
+    SUM -->|yes| VERDICT{"Qualified?"}
+
+    VERDICT -->|no| REJ["Logged with reasoning"]
+    VERDICT -->|yes| OP["Opener generation"]
+    OP --> GUARD{"Guardrails<br/>40 words, cites the signal,<br/>no banned phrases"}
+    GUARD -->|"violation - regenerate"| OP
+    GUARD -->|pass| CSV["qualified.csv + openers.csv"]
+
+    HUMAN["Human labels<br/>eval/eval_set.json"] --> EVAL
+    Q -.->|verdicts| EVAL["Eval harness<br/>accuracy, precision, recall"]
+    EVAL --> HIST[("eval/history.md<br/>score per prompt version")]
 ```
 
 ## What makes this not a toy
@@ -75,6 +88,24 @@ python -m eval.eval       # score the qualifier against your labels
 `r` (reject) or `s` (skip), saving after every answer so it can be resumed.
 The labels are a human's judgement of the ICP — the model is then scored
 against them, per prompt version, in `eval/history.md`.
+
+## Tools and APIs used
+
+| Layer | What |
+|---|---|
+| Signal sources | Greenhouse Job Board API, Lever Postings API, Ashby Job Board API — all public, no auth, no scraping |
+| LLM | Anthropic Claude API (Messages) — `claude-haiku-4-5` by default |
+| Schema enforcement | pydantic, including a validator that rejects verdicts whose dimensions don't sum to the reported score |
+| Firmographics | AI-Ark company search (headcount, industry) |
+| Config | YAML watchlist and a Markdown ICP the revenue team can edit |
+| Key libraries | httpx, pydantic, PyYAML, python-dotenv |
+| Language / runtime | Python 3.11+, FastAPI, Uvicorn |
+| Hosting | Vercel serverless functions |
+| CI | GitHub Actions (tests on push, scheduled health check) |
+| Testing | pytest — full suite runs offline with no API keys |
+
+Qualification costs about $0.01 per company. No email is ever sent — output is
+CSV and a web view.
 
 ## License
 
