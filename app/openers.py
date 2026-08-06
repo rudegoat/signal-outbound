@@ -8,7 +8,7 @@ import logging
 import re
 
 from app import config
-from app.qualifier import RealModel
+from app.qualifier import RealModel, plain_punctuation
 
 log = logging.getLogger(__name__)
 
@@ -24,7 +24,8 @@ Hard rules:
 - 40 words maximum, one or two sentences.
 - MUST reference their actual hiring signal concretely (roles/numbers).
 - No flattery cliches, no exclamation marks, no questions as openers.
-- Plain text only. Confident, peer-to-peer tone.
+- Plain text only, plain hyphens only (never em or en dashes).
+- Confident, peer-to-peer tone.
 {feedback}"""
 
 
@@ -67,6 +68,7 @@ def generate_opener(signals: dict, angle: str, model=None) -> dict:
         opener = model.complete(PROMPT.format(
             company=signals["company"], signals=signals, angle=angle,
             feedback=feedback)).strip().strip('"')
+        opener = plain_punctuation(opener)
         violations = check_guardrails(opener, signals)
         if not violations:
             return {"opener": opener, "violations": [], "flagged": False}
