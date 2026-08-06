@@ -2,13 +2,15 @@
 
 [![ci](https://github.com/rudegoat/signal-outbound/actions/workflows/ci.yml/badge.svg)](https://github.com/rudegoat/signal-outbound/actions/workflows/ci.yml)
 
-Signal-based outbound qualification: live hiring signals from public job boards → LLM verdicts against a written ICP → **measured** with a hand-labeled eval harness → guardrailed openers. No email is ever sent by this repo.
+Signal-based outbound qualification: live hiring signals from three public ATS platforms → rubric-scored LLM verdicts against a written ICP → **measured** with a hand-labelled eval harness → guardrailed openers. No email is ever sent by this repo.
 
 > 🌐 **Live demo:** [signal-outbound.vercel.app](https://signal-outbound.vercel.app) · 🎥 **Demo video:** _Loom coming soon_
 
 ## The idea
 
-Scenario: we sell a (fictional) sales-engagement platform. The strongest buying signal is public: **companies hiring SDR/BDR teams are about to buy sales tooling.** Greenhouse and Lever expose every customer's job board as free JSON — no scraping, no vendor.
+Scenario: we sell a (fictional) sales-engagement platform. The strongest buying signal is public: **companies hiring SDR/BDR teams are about to buy sales tooling.** Greenhouse, Lever and Ashby expose every customer's job board as free JSON — no scraping, no vendor, no auth.
+
+Ashby matters more than it sounds: Greenhouse and Lever skew enterprise, while mid-market startups — exactly the ICP band — post on Ashby. Adding it roughly doubled board coverage when probing candidates.
 
 ```mermaid
 flowchart LR
@@ -24,7 +26,9 @@ flowchart LR
 ## What makes this not a toy
 
 - **The eval harness is the point.** `eval/eval_set.json` holds human labels; `python -m eval.eval` scores the qualifier (accuracy/precision/recall + confusion matrix + per-miss reasoning) and appends to a scoreboard tied to `PROMPT_VERSION`. Prompt changes are measured, not vibed.
-- **The qualifier discriminates.** Against the current ICP it *rejects* giants like Datadog (153 open sales roles — enterprise procurement motion, wrong fit per the ICP's own rules) and qualifies focused GTM pushes. Judgment, not keyword matching.
+- **The qualifier discriminates.** Tailscale scores 84 (dedicated SDR hiring, recent postings); Community Health Systems scores a flat 0 — *"24.7k employees, zero open sales roles, a healthcare operations organization, not a B2B SaaS company."* Judgement, not keyword matching.
+- **Rubric scoring, because a single number collapses.** The first prompt returned the identical score of 15 for twelve different companies, which makes ranking and eval meaningless. The model now scores four dimensions separately and a validator rejects output where they don't sum to the reported total — it has to show its work. Result: 29 distinct scores across 43 companies.
+- **Recency is part of the signal.** A six-month-old open req is much weaker evidence than one posted last week, so `sales_roles_posted_30d` is computed explicitly rather than left for the model to infer.
 - **Openers have hard guardrails:** ≤40 words, must concretely reference the hiring signal, banned-phrase list (`config/banned.txt`), no exclamation marks. Violations regenerate with the violation named; persistent failures are flagged for human review, never silently shipped.
 - **ICP is config, not code.** Swap `config/icp.md` and `config/companies.yaml` for your product and market; nothing else changes.
 - **Live data, honest failure modes.** Dead board slugs are reported, not fatal; schema-violating LLM output retries with the validation error fed back.
