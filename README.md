@@ -60,7 +60,17 @@ python -m eval.eval                   # score the qualifier against your labels
 python -m app.main                    # web demo (gated)
 ```
 
-**Labeling:** open `eval/eval_set.json`, set `label` to `qualify`/`reject` for each company using the signal snapshot (and your own judgment of the ICP). Then run the eval — and improve the prompt against a number.
+### Labelling the eval set
+
+```bash
+python -m eval.label      # walk the companies one at a time, one keypress each
+python -m eval.eval       # score the qualifier against your labels
+```
+
+`eval.label` shows each company's real hiring signals and takes `q` (qualify),
+`r` (reject) or `s` (skip), saving after every answer so it can be resumed.
+The labels are a human's judgement of the ICP — the model is then scored
+against them, per prompt version, in `eval/history.md`.
 
 ## License
 
