@@ -37,6 +37,14 @@ def test_homepage_states_the_demo_result_and_drops_the_prompt():
     assert "production" not in page.lower()
     assert "real, live data" not in page.lower()
     assert "gtm_demo_key" in page
+    assert "Labels hand-assigned against the written ICP by a reviewer, n=43, demo data." in page
+    assert "accuracy 23/43" in page
+    assert "precision 6/6" in page
+    assert "recall 6/26" in page
+    assert "false negative 20" in page
+    assert "still empty" not in page
+    for company in ("Greenhouse", "Vanta", "Abnormal Security", "Pleo"):
+        assert company in page
 
 
 def test_known_routes_stay_json_for_browsers():

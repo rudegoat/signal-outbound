@@ -80,6 +80,7 @@ def main() -> None:
                 note = input("  one-line reason (optional) > ").strip()
                 if note:
                     row["note"] = note
+                    row["label_reason"] = note
                 _save(rows)          # save every answer: resumable, crash-safe
                 break
             print("  ! press q, r, s, i or x")

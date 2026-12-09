@@ -167,9 +167,13 @@ PAGE = """<!doctype html>
  <h2>Built with</h2>
  <div class="grp"><span class="lbl">Runtime</span><span class="tag py">Python 3.12</span><span class="tag py">FastAPI</span><span class="tag py">Vercel serverless</span></div><div class="grp"><span class="lbl">Signals</span><span class="tag api">Greenhouse API</span><span class="tag api">Lever API</span><span class="tag api">Ashby API</span></div><div class="grp"><span class="lbl">Firmographics</span><span class="tag api">AI-Ark company search</span></div><div class="grp"><span class="lbl">LLM</span><span class="tag ai">Claude API (Messages)</span><span class="tag ai">claude-haiku-4-5</span></div><div class="grp"><span class="lbl">Validation</span><span class="tag py">pydantic</span><span class="tag py">rubric dimensions must sum</span><span class="tag py">eval harness</span></div><div class="grp"><span class="lbl">Config</span><span class="tag py">YAML watchlist</span><span class="tag py">Markdown ICP</span></div>
  <p class="note">All three job-board APIs are public - no auth, no scraping. Nothing in this service sends email.
- The eval harness is in the repo; every human label in the committed set is still empty, so this page has no accuracy score
- (<a href="https://github.com/rudegoat/signal-outbound/blob/main/eval/eval_set.json" target="_blank" rel="noopener">eval set</a>).
+ Labels hand-assigned against the written ICP by a reviewer, n=43, demo data.
+ Against the committed verdicts: accuracy 23/43, precision 6/6, recall 6/26.
+ Confusion matrix: true positive 6, false positive 0, false negative 20, true negative 17.
+ Counts are exact, not rounded.
+ <a href="https://github.com/rudegoat/signal-outbound/blob/main/eval/history.md" target="_blank" rel="noopener">Eval history</a>
  &middot; <a href="https://github.com/rudegoat/signal-outbound" target="_blank" rel="noopener">Source on GitHub</a></p>
+ <p class="note">Misses (reviewer qualify, committed verdict reject): Abnormal Security, Airlock Digital, Amplitude, Carta, ClickUp, Culture Amp, Delinea, Grafana Labs, Greenhouse, Hightouch, Iterable, Kong, Mercury, Outreach, Pigment, Plaid, Pleo, Postman, Profound, Vanta.</p>
 </div>
 
 <script>
