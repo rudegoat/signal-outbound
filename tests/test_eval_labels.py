@@ -39,3 +39,18 @@ def test_committed_verdicts_score_exactly():
     assert "Greenhouse" in misses
     assert "Tailscale" not in misses
     assert "Community Health Systems" not in misses
+
+
+def test_history_and_readme_quote_the_exact_counts():
+    history = (config.EVAL_DIR / "history.md").read_text(encoding="utf-8")
+    readme = (config.ROOT / "README.md").read_text(encoding="utf-8")
+    note = "Labels hand-assigned against the written ICP by a reviewer, n=43, demo data."
+    for text in (history, readme):
+        assert note in text
+        assert "23/43" in text
+        assert "6/6" in text
+        assert "6/26" in text
+    commit = history.split("- commit: ", 1)[1].splitlines()[0].strip()
+    assert len(commit) == 40 and all(c in "0123456789abcdef" for c in commit)
+    for company in ("Greenhouse", "Remote", "Flexport", "Vanta"):
+        assert company in history
