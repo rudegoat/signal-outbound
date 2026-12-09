@@ -2,13 +2,13 @@
 
 [![ci](https://github.com/rudegoat/signal-outbound/actions/workflows/ci.yml/badge.svg)](https://github.com/rudegoat/signal-outbound/actions/workflows/ci.yml)
 
-Signal-based outbound qualification: live hiring signals from three public ATS platforms → rubric-scored LLM verdicts against a written ICP → **measured** with a hand-labelled eval harness → guardrailed openers. No email is ever sent by this repo.
+Signal-based outbound qualification: hiring signals from three public ATS platforms → rubric-scored LLM verdicts against a written ICP → an eval harness you can score once the set is labelled → guardrailed openers. No email is ever sent by this repo.
 
-> 🌐 **Live demo:** [signal-outbound.vercel.app](https://signal-outbound.vercel.app) · 🎥 **Demo video:** _Loom coming soon_
+> 🌐 **Live demo instance on demo data:** [signal-outbound.vercel.app](https://signal-outbound.vercel.app) — a committed snapshot collected from the real public job-board APIs; Qualify calls the model. 🎥 **Demo video:** _Loom coming soon_
 
 ## The idea
 
-Scenario: we sell a (fictional) sales-engagement platform. The strongest buying signal is public: **companies hiring SDR/BDR teams are about to buy sales tooling.** Greenhouse, Lever and Ashby expose every customer's job board as free JSON — no scraping, no vendor, no auth.
+Scenario: we sell a (fictional) sales-engagement platform. The strongest buying signal is public: **companies hiring SDR/BDR teams are about to buy sales tooling.** Greenhouse, Lever and Ashby expose each company's public job board as free JSON — no scraping, no vendor, no auth.
 
 Ashby matters more than it sounds: Greenhouse and Lever skew enterprise, while mid-market startups — exactly the ICP band — post on Ashby. Adding it roughly doubled board coverage when probing candidates.
 
@@ -31,26 +31,25 @@ flowchart TD
     GUARD -->|"violation - regenerate"| OP
     GUARD -->|pass| CSV["qualified.csv + openers.csv"]
 
-    HUMAN["Human labels<br/>eval/eval_set.json"] --> EVAL
-    Q -.->|verdicts| EVAL["Eval harness<br/>accuracy, precision, recall"]
-    EVAL --> HIST[("eval/history.md<br/>score per prompt version")]
+    HUMAN["Human labels<br/>eval/eval_set.json<br/>unlabelled in this repo"] --> EVAL
+    Q -.->|verdicts| EVAL["Eval harness<br/>accuracy, precision, recall<br/>once the set is labelled"]
 ```
 
 ## What makes this not a toy
 
-- **The eval harness is the point.** `eval/eval_set.json` holds human labels; `python -m eval.eval` scores the qualifier (accuracy/precision/recall + confusion matrix + per-miss reasoning) and appends to a scoreboard tied to `PROMPT_VERSION`. Prompt changes are measured, not vibed.
-- **The qualifier discriminates.** Tailscale scores 84 (dedicated SDR hiring, recent postings); Community Health Systems scores a flat 0 — *"24.7k employees, zero open sales roles, a healthcare operations organization, not a B2B SaaS company."* Judgement, not keyword matching.
+- **The eval harness is the point.** `eval/eval_set.json` is shaped for human labels; `python -m eval.eval` scores the qualifier (accuracy/precision/recall + confusion matrix + per-miss reasoning) per `PROMPT_VERSION` and appends a local scoreboard. Every committed label is still null, so the repo has no scored run and this README does not quote an accuracy. Prompt changes are measured once you label, not vibed.
+- **The qualifier discriminates.** Tailscale scores 82 (dedicated SDR hiring, recent postings); Community Health Systems scores a flat 0 — *"24.7k employees, zero open sales roles, a healthcare operations organization, not a B2B SaaS company."* Judgement, not keyword matching.
 - **Rubric scoring, because a single number collapses.** The first prompt returned the identical score of 15 for twelve different companies, which makes ranking and eval meaningless. The model now scores four dimensions separately and a validator rejects output where they don't sum to the reported total — it has to show its work. Result: 29 distinct scores across 43 companies.
 - **Recency is part of the signal.** A six-month-old open req is much weaker evidence than one posted last week, so `sales_roles_posted_30d` is computed explicitly rather than left for the model to infer.
 - **Openers have hard guardrails:** ≤40 words, must concretely reference the hiring signal, banned-phrase list (`config/banned.txt`), no exclamation marks. Violations regenerate with the violation named; persistent failures are flagged for human review, never silently shipped.
 - **ICP is config, not code.** Swap `config/icp.md` and `config/companies.yaml` for your product and market; nothing else changes.
-- **Live data, honest failure modes.** Dead board slugs are reported, not fatal; schema-violating LLM output retries with the validation error fed back.
+- **Live APIs, honest failure modes.** Dead board slugs are reported, not fatal; schema-violating LLM output retries with the validation error fed back. The web demo serves the committed snapshot of that collection.
 
 ## Observed metrics
 
 | Metric | Value |
 |---|---|
-| Companies on the watchlist | 43, all verified against live public boards |
+| Companies on the watchlist | 43, verified against the live public boards; the demo serves that snapshot |
 | ATS sources | Greenhouse, Lever, Ashby (Ashby ~doubled mid-market coverage) |
 | Score dispersion | 29 distinct scores across 43 companies, range 0–82 |
 | Before the rubric | 12 companies shared the identical score of 15 |
@@ -74,7 +73,7 @@ MOCK=true python -m app.runner        # fixture signals + canned verdicts
 cp .env.example .env                  # Anthropic key
 python -m app.runner                  # collect live -> qualify -> openers -> CSVs
 python -m eval.eval                   # score the qualifier against your labels
-python -m app.main                    # web demo (gated)
+python -m app.main                    # web demo (gated). /docs stays off unless ENABLE_DOCS=true
 ```
 
 ### Labelling the eval set
@@ -84,10 +83,12 @@ python -m eval.label      # walk the companies one at a time, one keypress each
 python -m eval.eval       # score the qualifier against your labels
 ```
 
-`eval.label` shows each company's real hiring signals and takes `q` (qualify),
+`eval.label` shows each company's hiring signals and takes `q` (qualify),
 `r` (reject) or `s` (skip), saving after every answer so it can be resumed.
-The labels are a human's judgement of the ICP — the model is then scored
-against them, per prompt version, in `eval/history.md`.
+The labels are a human's judgement of the ICP. `python -m eval.eval` then
+scores the model against those labels, per prompt version, and appends one
+row to a local scoreboard. That file is created on the first scored run and
+is not in the repo today: every `label` in `eval/eval_set.json` is still null.
 
 ## Tools and APIs used
 

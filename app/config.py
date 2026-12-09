@@ -16,3 +16,5 @@ ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 MODEL = os.getenv("MODEL", "claude-haiku-4-5-20251001")
 WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET", "")
 HTTP_TIMEOUT = float(os.getenv("HTTP_TIMEOUT", "30"))
+# Swagger, ReDoc, and openapi.json stay off unless this is set (the deployed demo leaves it unset).
+ENABLE_DOCS = os.getenv("ENABLE_DOCS", "").strip().lower() in {"1", "true", "yes"}
