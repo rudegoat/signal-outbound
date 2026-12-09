@@ -5,12 +5,15 @@
 # (the qualifier must reason without it, which is realistic).
 # expected_bucket is a sourcing hint only -- NOT a label. Labels live in
 # eval/eval_set.json and are set by a human.
+# Headcounts and industries that failed a public check were removed here so a
+# future collect does not hand them to the model. The August snapshot in
+# fixtures/ is unchanged; the demo labels those rows. See ACCURACY.md.
 
 - {company: Abnormal Security, source: greenhouse, slug: abnormalsecurity, domain: abnormalsecurity.com, employee_count: 1514, industry: "computer and network security"}
 - {company: Airlock Digital, source: greenhouse, slug: airlockdigital, domain: airlockdigital.com}
 - {company: AlphaSense, source: greenhouse, slug: alphasense, domain: alpha-sense.com}
-- {company: Delinea, source: ashby, slug: delinea, domain: centrify.com, employee_count: 68, industry: "software development"}
-- {company: Flexport, source: greenhouse, slug: flexport, domain: flexport.com, employee_count: 2857, industry: "truck transportation"}
+- {company: Delinea, source: ashby, slug: delinea, domain: delinea.com, industry: "software development"}
+- {company: Flexport, source: greenhouse, slug: flexport, domain: flexport.com, employee_count: 2857}
 - {company: Grafana Labs, source: greenhouse, slug: grafanalabs, domain: grafana.com, employee_count: 1824, industry: "software development"}
 - {company: Hightouch, source: greenhouse, slug: hightouch, domain: hightouch.com}
 - {company: Kong, source: ashby, slug: kong, domain: konghq.com, employee_count: 962, industry: "software development"}
@@ -23,7 +26,7 @@
 - {company: Xometry, source: greenhouse, slug: xometry, domain: xometry.com}
 - {company: Amplitude, source: greenhouse, slug: amplitude, domain: amplitude.com}
 - {company: Carta, source: greenhouse, slug: carta, domain: carta.com, employee_count: 2046, industry: "software development"}
-- {company: ClickUp, source: ashby, slug: clickup, domain: bit.ly, employee_count: 340, industry: "software development"}
+- {company: ClickUp, source: ashby, slug: clickup, domain: clickup.com, industry: "software development"}
 - {company: Cognism, source: greenhouse, slug: cognism, domain: cognism.com, employee_count: 461, industry: "software development"}
 - {company: Culture Amp, source: greenhouse, slug: cultureamp, domain: cultureamp.com, employee_count: 957, industry: "software development"}
 - {company: Drata, source: ashby, slug: drata, domain: drata.com, employee_count: 717, industry: "software development"}
@@ -36,16 +39,16 @@
 - {company: Pleo, source: ashby, slug: pleo, domain: pleo.io, employee_count: 952, industry: "financial services"}
 - {company: Sanity, source: ashby, slug: sanity, domain: sanity.io}
 - {company: Tailscale, source: greenhouse, slug: tailscale, domain: tailscale.com}
-- {company: Advocate Health Care, source: lever, slug: advocate, domain: advocatehealth.com}
+- {company: Advocate, source: lever, slug: advocate}
 - {company: Airwallex, source: ashby, slug: airwallex, domain: airwallex.com}
 - {company: Calendly, source: greenhouse, slug: calendly, domain: calendly.com}
-- {company: Community Health Systems, source: greenhouse, slug: community, domain: chs.net, employee_count: 24711, industry: "hospitals and health care"}
+- {company: Community Health Systems, source: greenhouse, slug: community, domain: chs.net, industry: "hospitals and health care"}
 - {company: Filigran, source: ashby, slug: filigran, domain: filigran.io, employee_count: 236, industry: "computer and network security"}
 - {company: Fivetran, source: greenhouse, slug: fivetran, domain: fivetran.com, employee_count: 1831, industry: "software development"}
 - {company: Harvey, source: ashby, slug: harvey, domain: harvey.ai, employee_count: 1314, industry: "software development"}
 - {company: Maven Clinic, source: ashby, slug: maven, domain: mavenclinic.com}
-- {company: Northside Hospital, source: greenhouse, slug: northside, domain: northside.com, employee_count: 16578, industry: "hospitals and health care"}
+- {company: Northside Veterinary Clinic, source: greenhouse, slug: northside}
 - {company: Pearpop, source: ashby, slug: pearpop, domain: pearpop.com}
-- {company: Tempo Software, source: greenhouse, slug: tempo, domain: tempo.io, employee_count: 365, industry: "software development"}
+- {company: Tempo, source: greenhouse, slug: tempo}
 - {company: Verkada, source: greenhouse, slug: verkada, domain: verkada.com, employee_count: 2678, industry: "software development"}
-- {company: Zeta Global, source: lever, slug: zeta, domain: zetaglobal.com}
+- {company: Zeta, source: lever, slug: zeta, domain: zeta.tech}

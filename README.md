@@ -38,7 +38,7 @@ flowchart TD
 ## What makes this not a toy
 
 - **The eval harness is the point.** `eval/eval_set.json` holds a reviewer's qualify/reject label and a `label_reason` for all 43 companies, decided from `config/icp.md` and the committed job-board snapshot. `python -m eval.eval` scores the committed verdicts in `fixtures/verdicts.json` (prompt `v4-rubric`; the same file `MOCK=true` uses) and writes `eval/history.md`. Labels hand-assigned against the written ICP by a reviewer, n=43, demo data. On that run the qualifier agrees with **23/43** labels (accuracy), precision is **6/6**, recall is **6/26**. Confusion matrix: true positive 6, false positive 0, false negative 20, true negative 17. The model never qualified a company the reviewer rejected, and it missed 20 companies the reviewer qualified. Counts are exact, not rounded. Boundary calls are listed in `eval/history.md`.
-- **The qualifier discriminates.** Tailscale scores 82 (dedicated SDR hiring, recent postings); Community Health Systems scores a flat 0 — *"24.7k employees, zero open sales roles, a healthcare operations organization, not a B2B SaaS company."* Judgement, not keyword matching.
+- **The qualifier discriminates.** Tailscale scores 82 (dedicated SDR hiring, recent postings). A row the snapshot called Community Health Systems scores 0 because that board had zero sales roles. The vendor headcount on that row (24,711) does not match the company's 10-K (about 57,000 at 31 December 2025), and the Greenhouse slug was a 404 when rechecked on 9 December 2026, so the demo no longer presents 24.7k as a fact. See `ACCURACY.md`.
 - **Rubric scoring, because a single number collapses.** The first prompt returned the identical score of 15 for twelve different companies, which makes ranking and eval meaningless. The model now scores four dimensions separately and a validator rejects output where they don't sum to the reported total — it has to show its work. Result: 29 distinct scores across 43 companies.
 - **Recency is part of the signal.** A six-month-old open req is much weaker evidence than one posted last week, so `sales_roles_posted_30d` is computed explicitly rather than left for the model to infer.
 - **Openers have hard guardrails:** ≤40 words, must concretely reference the hiring signal, banned-phrase list (`config/banned.txt`), no exclamation marks. Violations regenerate with the violation named; persistent failures are flagged for human review, never silently shipped.
@@ -49,7 +49,7 @@ flowchart TD
 
 | Metric | Value |
 |---|---|
-| Companies on the watchlist | 43, verified against the live public boards; the demo serves that snapshot |
+| Companies on the watchlist | 43 in the committed 2 August 2026 snapshot. A later check found wrong boards and vendor headcounts; the demo labels them. See `ACCURACY.md`. |
 | ATS sources | Greenhouse, Lever, Ashby (Ashby ~doubled mid-market coverage) |
 | Score dispersion | 29 distinct scores across 43 companies, range 0–82 |
 | Before the rubric | 12 companies shared the identical score of 15 |
@@ -78,6 +78,10 @@ python -m app.runner                  # collect live -> qualify -> openers -> CS
 python -m eval.eval                   # score committed verdicts vs hand labels; writes eval/history.md
 python -m app.main                    # web demo (gated). /docs stays off unless ENABLE_DOCS=true
 ```
+
+Live runs (`POST /qualify` and `POST /collect`) need `WEBHOOK_SECRET` and are rate limited: `DEMO_RATE_PER_HOUR` (default 5 per IP) and `DEMO_DAILY_CAP` (default 40 across every visitor). Counters are in-memory on each serverless instance unless `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are set. `ENABLE_WRITES` defaults off. This repo does not create CRM records or post to Slack; a live result says `would write: ...` instead. LLM calls use at most 1024 output tokens.
+
+A walkthrough video is optional. Commit it at `public/walkthrough.mp4` (served at `/walkthrough.mp4`). An optional poster is `public/walkthrough-poster.jpg`. The section stays hidden until that file exists.
 
 ### Labelling the eval set
 

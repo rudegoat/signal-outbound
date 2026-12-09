@@ -58,7 +58,7 @@ def check_guardrails(opener: str, signals: dict) -> list[str]:
 def generate_opener(signals: dict, angle: str, model=None) -> dict:
     if config.MOCK:
         opener = (f"Saw {signals['company']} has {signals['sales_roles']} open sales roles "
-                  f"including SDRs — usually the moment sequencing and coaching tooling "
+                  f"including SDRs - usually the moment sequencing and coaching tooling "
                   f"gets decided for the new team.")
         return {"opener": opener, "violations": [], "flagged": False}
 

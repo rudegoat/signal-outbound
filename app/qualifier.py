@@ -80,18 +80,32 @@ class Verdict(BaseModel):
         return self
 
 
+class ModelError(RuntimeError):
+    """The provider failed or the prompt was refused. Safe to show a generic message."""
+
+
 class RealModel:
     def complete(self, prompt: str) -> str:
-        resp = httpx.post(
-            "https://api.anthropic.com/v1/messages",
-            headers={"x-api-key": config.ANTHROPIC_API_KEY,
-                     "anthropic-version": "2023-06-01",
-                     "content-type": "application/json"},
-            json={"model": config.MODEL, "max_tokens": 800,
-                  "messages": [{"role": "user", "content": prompt}]},
-            timeout=60)
-        resp.raise_for_status()
-        return resp.json()["content"][0]["text"]
+        if len(prompt) > 24000:
+            raise ModelError("prompt too large")
+        try:
+            resp = httpx.post(
+                "https://api.anthropic.com/v1/messages",
+                headers={"x-api-key": config.ANTHROPIC_API_KEY,
+                         "anthropic-version": "2023-06-01",
+                         "content-type": "application/json"},
+                json={"model": config.MODEL, "max_tokens": config.MAX_OUTPUT_TOKENS,
+                      "messages": [{"role": "user", "content": prompt}]},
+                timeout=60)
+            resp.raise_for_status()
+        except httpx.HTTPError as exc:
+            log.warning("model request failed: %s", type(exc).__name__)
+            raise ModelError("model provider unavailable") from exc
+        try:
+            return resp.json()["content"][0]["text"]
+        except (KeyError, IndexError, ValueError, TypeError) as exc:
+            log.warning("model response was not text")
+            raise ModelError("model provider unavailable") from exc
 
 
 
@@ -133,4 +147,4 @@ def qualify(company_signals: dict, model=None) -> Verdict:
         except (json.JSONDecodeError, ValidationError) as exc:
             last_error = str(exc)[:400]
             log.warning("qualifier output invalid: %s", last_error[:120])
-    raise RuntimeError(f"qualifier failed validation 3x for {company_signals.get('slug')}")
+    raise ModelError(f"qualifier failed validation 3x for {company_signals.get('slug')}")

@@ -1,5 +1,8 @@
 {
   "functions": {
-    "main.py": { "maxDuration": 120 }
+    "main.py": {
+      "maxDuration": 120,
+      "includeFiles": "{fixtures,config,eval,public}/**"
+    }
   }
 }
