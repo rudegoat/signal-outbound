@@ -1,3 +1,4 @@
+import httpx
 import pytest
 
 from app import ratelimit
@@ -5,47 +6,43 @@ from app.ratelimit import RateLimited, check, client_id_from
 
 
 @pytest.fixture(autouse=True)
-def clean_state():
-    ratelimit._hits.clear()
-    ratelimit._daily.clear()
+def clean_state(monkeypatch):
+    monkeypatch.delenv("UPSTASH_REDIS_REST_URL", raising=False)
+    monkeypatch.delenv("UPSTASH_REDIS_REST_TOKEN", raising=False)
+    ratelimit.reset()
     yield
-    ratelimit._hits.clear()
-    ratelimit._daily.clear()
+    ratelimit.reset()
 
 
-def test_burst_limit_trips_then_reports_retry_after(monkeypatch):
-    monkeypatch.setattr(ratelimit, "MAX_PER_WINDOW", 3)
+def test_hourly_limit_trips_then_reports_retry_after(monkeypatch):
+    monkeypatch.setattr(ratelimit, "DEMO_RATE_PER_HOUR", 3)
+    monkeypatch.setattr(ratelimit, "DEMO_DAILY_CAP", 100)
     for _ in range(3):
         check("1.2.3.4")
     with pytest.raises(RateLimited) as exc:
         check("1.2.3.4")
-    assert exc.value.scope == "burst"
+    assert exc.value.scope == "hour"
     assert exc.value.retry_after > 0
+    assert "sample results" in str(exc.value).lower()
 
 
 def test_limits_are_per_client(monkeypatch):
-    monkeypatch.setattr(ratelimit, "MAX_PER_WINDOW", 2)
+    monkeypatch.setattr(ratelimit, "DEMO_RATE_PER_HOUR", 2)
+    monkeypatch.setattr(ratelimit, "DEMO_DAILY_CAP", 100)
     check("1.1.1.1")
     check("1.1.1.1")
-    check("2.2.2.2")          # a different caller is unaffected
+    check("2.2.2.2")
     with pytest.raises(RateLimited):
         check("1.1.1.1")
 
 
-def test_window_slides(monkeypatch):
-    monkeypatch.setattr(ratelimit, "MAX_PER_WINDOW", 2)
-    monkeypatch.setattr(ratelimit, "WINDOW_SECONDS", 0)   # everything is already stale
-    for _ in range(5):
-        check("1.2.3.4")      # no burst error: old hits fall out of the window
-
-
-def test_daily_ceiling_outranks_the_window(monkeypatch):
-    monkeypatch.setattr(ratelimit, "MAX_PER_WINDOW", 100)
-    monkeypatch.setattr(ratelimit, "MAX_PER_DAY", 4)
-    for _ in range(4):
-        check("9.9.9.9")
+def test_daily_ceiling_is_shared_across_visitors(monkeypatch):
+    monkeypatch.setattr(ratelimit, "DEMO_RATE_PER_HOUR", 100)
+    monkeypatch.setattr(ratelimit, "DEMO_DAILY_CAP", 2)
+    check("1.1.1.1")
+    check("2.2.2.2")
     with pytest.raises(RateLimited) as exc:
-        check("9.9.9.9")
+        check("3.3.3.3")
     assert exc.value.scope == "daily"
 
 
@@ -61,3 +58,66 @@ def test_client_id_prefers_forwarded_header():
         client = type("C", (), {"host": "10.0.0.1"})()
 
     assert client_id_from(Direct()) == "10.0.0.1"
+
+
+def test_upstash_counts_when_configured(monkeypatch):
+    monkeypatch.setenv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io")
+    monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", "secret-token")
+    monkeypatch.setattr(ratelimit, "DEMO_RATE_PER_HOUR", 5)
+    monkeypatch.setattr(ratelimit, "DEMO_DAILY_CAP", 40)
+    calls = {}
+
+    class Resp:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return [{"result": 1}, {"result": 1}, {"result": 1}, {"result": 1}]
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        calls["url"] = url
+        calls["auth"] = headers["Authorization"]
+        calls["json"] = json
+        return Resp()
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    check("203.0.113.9")
+    assert calls["url"] == "https://example.upstash.io/pipeline"
+    assert calls["auth"] == "Bearer secret-token"
+    assert calls["json"][0][0] == "INCR"
+    assert "203.0.113.9" in calls["json"][0][1]
+    assert "secret-token" not in str(RateLimited(1, "hour"))
+
+
+def test_upstash_over_cap_is_429_shaped(monkeypatch):
+    monkeypatch.setenv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io")
+    monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", "secret-token")
+    monkeypatch.setattr(ratelimit, "DEMO_RATE_PER_HOUR", 5)
+    monkeypatch.setattr(ratelimit, "DEMO_DAILY_CAP", 40)
+
+    class Resp:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return [{"result": 6}, {"result": 1}, {"result": 3}, {"result": 1}]
+
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: Resp())
+    with pytest.raises(RateLimited) as exc:
+        check("203.0.113.9")
+    assert exc.value.scope == "hour"
+
+
+def test_upstash_failure_falls_back_to_memory(monkeypatch):
+    monkeypatch.setenv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io")
+    monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", "secret-token")
+    monkeypatch.setattr(ratelimit, "DEMO_RATE_PER_HOUR", 1)
+    monkeypatch.setattr(ratelimit, "DEMO_DAILY_CAP", 10)
+
+    def boom(*args, **kwargs):
+        raise httpx.ConnectError("down")
+
+    monkeypatch.setattr(httpx, "post", boom)
+    check("9.9.9.9")
+    with pytest.raises(RateLimited):
+        check("9.9.9.9")

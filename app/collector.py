@@ -138,7 +138,11 @@ def collect(limit: int | None = None) -> dict:
 
     result = {"collected_at": datetime.now(timezone.utc).isoformat(),
               "companies": companies, "missing_boards": missing}
-    config.OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (config.OUT_DIR / "signals.json").write_text(json.dumps(result, indent=2),
-                                                 encoding="utf-8")
+    try:
+        config.OUT_DIR.mkdir(parents=True, exist_ok=True)
+        (config.OUT_DIR / "signals.json").write_text(json.dumps(result, indent=2),
+                                                     encoding="utf-8")
+    except OSError as exc:
+        # Serverless filesystems are read-only outside /tmp. The response still returns.
+        log.warning("could not persist signals snapshot: %s", type(exc).__name__)
     return result
