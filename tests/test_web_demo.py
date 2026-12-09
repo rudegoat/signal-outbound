@@ -153,11 +153,15 @@ def test_head_on_get_routes_returns_200_without_a_body():
         assert head.headers["content-type"].split(";")[0] == got.headers["content-type"].split(";")[0]
 
 
-def test_sample_page_labels_bad_rows_and_hides_a_missing_walkthrough():
+def test_sample_page_labels_bad_rows_and_shows_the_walkthrough():
     page = TestClient(web.app).get("/").text
     assert "Sample results" in page
     assert "Run live" in page
-    assert 'id="walkthrough" hidden' in page
+    assert 'id="walkthrough"' in page
+    assert 'id="walkthrough" hidden' not in page
+    assert 'src="/walkthrough.mp4"' in page
+    assert 'poster="/walkthrough-poster.jpg"' in page
+    assert "autoplay" not in page
     assert 'controls' in page and 'preload="metadata"' in page and "playsinline" in page
     assert "Northside Veterinary Clinic" in page
     assert "Vendor headcount 68" in page
