@@ -12,8 +12,9 @@
       "sales_to_total_pct": 30.6
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: computer and network security, so the company type fits B2B technology. 3 SDR/BDR roles and 22 sales roles (30.6% of 72) including a sales director. 72 openings is below the ICP reject for hundreds of open roles across many regions.",
+    "label_reason": "Qualifies: computer and network security, so the company type fits B2B technology. 3 SDR/BDR roles and 22 sales roles (30.6% of 72) including a sales director. 72 openings is below the ICP reject for hundreds of open roles across many regions."
   },
   {
     "slug": "airlockdigital",
@@ -28,8 +29,9 @@
       "sales_to_total_pct": 66.7
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: 3 SDR/BDR roles, 18 sales roles (66.7% of 27), and 13 senior sales titles. That is a team build, not one backfill, and 27 openings is not the enterprise-scale bar. Industry is blank in the snapshot; the titles are quota sales, not merchant ops.",
+    "label_reason": "Qualifies: 3 SDR/BDR roles, 18 sales roles (66.7% of 27), and 13 senior sales titles. That is a team build, not one backfill, and 27 openings is not the enterprise-scale bar. Industry is blank in the snapshot; the titles are quota sales, not merchant ops."
   },
   {
     "slug": "alphasense",
@@ -44,8 +46,9 @@
       "sales_to_total_pct": 14.3
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: 210 open roles across the US and UK. The ICP rejects obviously enterprise-scale orgs with hundreds of open roles across many regions. 5 SDR/BDR roles and 30 sales roles would qualify a smaller board.",
+    "label_reason": "Rejects: 210 open roles across the US and UK. The ICP rejects obviously enterprise-scale orgs with hundreds of open roles across many regions. 5 SDR/BDR roles and 30 sales roles would qualify a smaller board."
   },
   {
     "slug": "delinea",
@@ -60,8 +63,9 @@
       "sales_to_total_pct": 25.4
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 16 sales roles (25.4% of 63), an SDR-manager seat, and senior sales directors alongside individual contributors. 63 openings is under the hundreds bar. Several visible titles are account managers and channel roles.",
+    "label_reason": "Qualifies: software development, 16 sales roles (25.4% of 63), an SDR-manager seat, and senior sales directors alongside individual contributors. 63 openings is under the hundreds bar. Several visible titles are account managers and channel roles."
   },
   {
     "slug": "flexport",
@@ -76,8 +80,9 @@
       "sales_to_total_pct": 26.3
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: snapshot industry is truck transportation, not B2B software, and the ICP rejects non-B2B businesses whose sales hiring is not a SaaS motion. 13 SDR/BDR roles and 40 sales roles would qualify a software company.",
+    "label_reason": "Rejects: snapshot industry is truck transportation, not B2B software, and the ICP rejects non-B2B businesses whose sales hiring is not a SaaS motion. 13 SDR/BDR roles and 40 sales roles would qualify a software company."
   },
   {
     "slug": "grafanalabs",
@@ -92,8 +97,9 @@
       "sales_to_total_pct": 12.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 3 SDR/BDR roles and 17 sales roles (12.0% of 142) plus senior sales roles. 142 openings across several countries is below the ICP's hundreds bar.",
+    "label_reason": "Qualifies: software development, 3 SDR/BDR roles and 17 sales roles (12.0% of 142) plus senior sales roles. 142 openings across several countries is below the ICP's hundreds bar."
   },
   {
     "slug": "hightouch",
@@ -108,8 +114,9 @@
       "sales_to_total_pct": 41.2
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: 4 SDR/BDR roles, 28 sales roles (41.2% of 68), and 7 senior sales roles. 68 openings is not enterprise-scale. Industry is blank in the snapshot; titles are AE and SDR.",
+    "label_reason": "Qualifies: 4 SDR/BDR roles, 28 sales roles (41.2% of 68), and 7 senior sales roles. 68 openings is not enterprise-scale. Industry is blank in the snapshot; titles are AE and SDR."
   },
   {
     "slug": "kong",
@@ -124,8 +131,9 @@
       "sales_to_total_pct": 24.7
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 23 sales roles (24.7% of 93), one SDR/BDR role, and 7 senior sales roles. 93 openings does not meet the hundreds bar. Visible titles are mostly enterprise AEs across countries, so the outbound pod is thin.",
+    "label_reason": "Qualifies: software development, 23 sales roles (24.7% of 93), one SDR/BDR role, and 7 senior sales roles. 93 openings does not meet the hundreds bar. Visible titles are mostly enterprise AEs across countries, so the outbound pod is thin."
   },
   {
     "slug": "pigment",
@@ -140,8 +148,9 @@
       "sales_to_total_pct": 27.8
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 27 sales roles (27.8% of 97) and 12 senior sales roles alongside AE seats. No SDR/BDR role is open. The senior-hire and 2+ sales-role bullets still apply, and 97 openings is not hundreds.",
+    "label_reason": "Qualifies: software development, 27 sales roles (27.8% of 97) and 12 senior sales roles alongside AE seats. No SDR/BDR role is open. The senior-hire and 2+ sales-role bullets still apply, and 97 openings is not hundreds."
   },
   {
     "slug": "plaid",
@@ -156,8 +165,9 @@
       "sales_to_total_pct": 23.9
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 2 SDR/BDR roles, 27 sales roles (23.9% of 113), and 11 senior sales roles. 113 openings is below the hundreds bar.",
+    "label_reason": "Qualifies: software development, 2 SDR/BDR roles, 27 sales roles (23.9% of 113), and 11 senior sales roles. 113 openings is below the hundreds bar."
   },
   {
     "slug": "postman",
@@ -172,8 +182,9 @@
       "sales_to_total_pct": 15.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: 17 sales roles (15.0% of 113), including AEs, a regional sales director, and a head of GTM. No SDR/BDR role, and industry is blank in the snapshot. 113 openings is below the hundreds bar.",
+    "label_reason": "Qualifies: 17 sales roles (15.0% of 113), including AEs, a regional sales director, and a head of GTM. No SDR/BDR role, and industry is blank in the snapshot. 113 openings is below the hundreds bar."
   },
   {
     "slug": "profound",
@@ -188,8 +199,9 @@
       "sales_to_total_pct": 19.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 16 sales roles (19.0% of 84) with AE seats and senior GTM titles. No SDR/BDR role. The 2+ sales-role and senior-hire bullets apply; 84 openings is not the enterprise reject.",
+    "label_reason": "Qualifies: software development, 16 sales roles (19.0% of 84) with AE seats and senior GTM titles. No SDR/BDR role. The 2+ sales-role and senior-hire bullets apply; 84 openings is not the enterprise reject."
   },
   {
     "slug": "remotecom",
@@ -204,8 +216,9 @@
       "sales_to_total_pct": 13.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: 215 open roles across several countries, which is the ICP's enterprise-scale bar (hundreds of open roles across many regions). 15 SDR/BDR roles are a strong outbound signal and would qualify a smaller board.",
+    "label_reason": "Rejects: 215 open roles across several countries, which is the ICP's enterprise-scale bar (hundreds of open roles across many regions). 15 SDR/BDR roles are a strong outbound signal and would qualify a smaller board."
   },
   {
     "slug": "vanta",
@@ -220,8 +233,9 @@
       "sales_to_total_pct": 22.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 6 SDR/BDR roles, 22 sales roles (22.0% of 100), and 6 senior sales roles. 100 openings is not hundreds.",
+    "label_reason": "Qualifies: software development, 6 SDR/BDR roles, 22 sales roles (22.0% of 100), and 6 senior sales roles. 100 openings is not hundreds."
   },
   {
     "slug": "xometry",
@@ -236,8 +250,9 @@
       "sales_to_total_pct": 17.2
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: 227 open roles across many cities (enterprise-scale bar) and the visible sales titles are marketplace and supplier sales, the ICP's merchant-ops pattern rather than a SaaS outbound team. No SDR/BDR roles.",
+    "label_reason": "Rejects: 227 open roles across many cities (enterprise-scale bar) and the visible sales titles are marketplace and supplier sales, the ICP's merchant-ops pattern rather than a SaaS outbound team. No SDR/BDR roles."
   },
   {
     "slug": "amplitude",
@@ -252,8 +267,9 @@
       "sales_to_total_pct": 19.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: 2 SDR/BDR roles and 8 sales roles (19.0% of 42), a team rather than one AE backfill. No senior sales hire. Industry is blank in the snapshot; titles are SDR and AE.",
+    "label_reason": "Qualifies: 2 SDR/BDR roles and 8 sales roles (19.0% of 42), a team rather than one AE backfill. No senior sales hire. Industry is blank in the snapshot; titles are SDR and AE."
   },
   {
     "slug": "carta",
@@ -268,8 +284,9 @@
       "sales_to_total_pct": 10.2
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 1 SDR/BDR role and 6 sales roles (10.2% of 59). No senior sales hire. The sales share is a GTM slice (the ICP's 5-of-20 example), not 5 of 600.",
+    "label_reason": "Qualifies: software development, 1 SDR/BDR role and 6 sales roles (10.2% of 59). No senior sales hire. The sales share is a GTM slice (the ICP's 5-of-20 example), not 5 of 600."
   },
   {
     "slug": "clickup",
@@ -284,8 +301,9 @@
       "sales_to_total_pct": 23.4
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 1 SDR/BDR role, 15 sales roles (23.4% of 64), and 4 senior sales roles, including a new-business AE. Some titles are expansion AEs.",
+    "label_reason": "Qualifies: software development, 1 SDR/BDR role, 15 sales roles (23.4% of 64), and 4 senior sales roles, including a new-business AE. Some titles are expansion AEs."
   },
   {
     "slug": "cognism",
@@ -300,8 +318,9 @@
       "sales_to_total_pct": 54.5
     },
     "model_said": "qualify",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 3 SDR/BDR roles and 6 sales roles (54.5% of 11). No senior hire; the SDR seats plus AEs are a team build, not one backfill.",
+    "label_reason": "Qualifies: software development, 3 SDR/BDR roles and 6 sales roles (54.5% of 11). No senior hire; the SDR seats plus AEs are a team build, not one backfill."
   },
   {
     "slug": "cultureamp",
@@ -316,8 +335,9 @@
       "sales_to_total_pct": 14.8
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 1 SDR/BDR role, a new-business enterprise AE, and 2 senior sales roles. 4 sales roles are 14.8% of 27 openings.",
+    "label_reason": "Qualifies: software development, 1 SDR/BDR role, a new-business enterprise AE, and 2 senior sales roles. 4 sales roles are 14.8% of 27 openings."
   },
   {
     "slug": "drata",
@@ -332,8 +352,9 @@
       "sales_to_total_pct": 20.4
     },
     "model_said": "qualify",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 4 SDR/BDR roles, 11 sales roles (20.4% of 54), and a senior enterprise sales manager.",
+    "label_reason": "Qualifies: software development, 4 SDR/BDR roles, 11 sales roles (20.4% of 54), and a senior enterprise sales manager."
   },
   {
     "slug": "greenhouse",
@@ -348,8 +369,9 @@
       "sales_to_total_pct": 52.4
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 7 SDR/BDR roles, 11 sales roles (52.4% of 21), and a senior sales manager. Strongest team-build pattern in the set.",
+    "label_reason": "Qualifies: software development, 7 SDR/BDR roles, 11 sales roles (52.4% of 21), and a senior sales manager. Strongest team-build pattern in the set."
   },
   {
     "slug": "honeycomb",
@@ -364,8 +386,9 @@
       "sales_to_total_pct": 22.2
     },
     "model_said": "qualify",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 2 SDR/BDR roles (one req is hiring multiple headcount) and 4 sales roles, 22.2% of 18 openings. No senior sales hire.",
+    "label_reason": "Qualifies: software development, 2 SDR/BDR roles (one req is hiring multiple headcount) and 4 sales roles, 22.2% of 18 openings. No senior sales hire."
   },
   {
     "slug": "iterable",
@@ -380,8 +403,9 @@
       "sales_to_total_pct": 38.5
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: software development, 1 SDR/BDR role, 10 sales roles (38.5% of 26), and senior sales roles.",
+    "label_reason": "Qualifies: software development, 1 SDR/BDR role, 10 sales roles (38.5% of 26), and senior sales roles."
   },
   {
     "slug": "justworks",
@@ -396,8 +420,9 @@
       "sales_to_total_pct": 10.2
     },
     "model_said": "qualify",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: 3 SDR/BDR roles, 9 sales roles (10.2% of 88), and a sales-development manager. Industry is blank in the snapshot; the titles are AE and SDR, not merchant ops.",
+    "label_reason": "Qualifies: 3 SDR/BDR roles, 9 sales roles (10.2% of 88), and a sales-development manager. Industry is blank in the snapshot; the titles are AE and SDR, not merchant ops."
   },
   {
     "slug": "mercury",
@@ -412,8 +437,9 @@
       "sales_to_total_pct": 8.8
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies on the role mix: 2 SDR/BDR roles, 5 sales roles (8.8% of 57), and a senior seat. 5 of 57 is a real GTM slice, not the ICP's 5-of-600 business-as-usual case. Snapshot industry is financial services, not software; the titles are SDR/AE, not merchant ops.",
+    "label_reason": "Qualifies on the role mix: 2 SDR/BDR roles, 5 sales roles (8.8% of 57), and a senior seat. 5 of 57 is a real GTM slice, not the ICP's 5-of-600 business-as-usual case. Snapshot industry is financial services, not software; the titles are SDR/AE, not merchant ops."
   },
   {
     "slug": "outreach",
@@ -428,8 +454,9 @@
       "sales_to_total_pct": 30.3
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: 1 SDR/BDR role, 10 sales roles (30.3% of 33), and senior sales titles, plus quota AE seats. Solutions-consultant titles are also open, but the board is not consultant-only. Industry is blank in the snapshot.",
+    "label_reason": "Qualifies: 1 SDR/BDR role, 10 sales roles (30.3% of 33), and senior sales titles, plus quota AE seats. Solutions-consultant titles are also open, but the board is not consultant-only. Industry is blank in the snapshot."
   },
   {
     "slug": "pleo",
@@ -444,8 +471,9 @@
       "sales_to_total_pct": 31.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies on the role mix: 5 SDR/BDR roles, 13 sales roles (31.0% of 42), and 4 senior sales roles. Snapshot industry is financial services, not software. Titles are SDR/AE, not merchant ops, so the non-B2B reject example does not fit.",
+    "label_reason": "Qualifies on the role mix: 5 SDR/BDR roles, 13 sales roles (31.0% of 42), and 4 senior sales roles. Snapshot industry is financial services, not software. Titles are SDR/AE, not merchant ops, so the non-B2B reject example does not fit."
   },
   {
     "slug": "sanity",
@@ -460,8 +488,9 @@
       "sales_to_total_pct": 40.0
     },
     "model_said": "qualify",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: an outbound SDR, a sales manager, and enterprise AEs. 10 sales roles are 40.0% of 25 openings, with 3 senior sales roles. Industry is blank in the snapshot.",
+    "label_reason": "Qualifies: an outbound SDR, a sales manager, and enterprise AEs. 10 sales roles are 40.0% of 25 openings, with 3 senior sales roles. Industry is blank in the snapshot."
   },
   {
     "slug": "tailscale",
@@ -476,8 +505,9 @@
       "sales_to_total_pct": 14.5
     },
     "model_said": "qualify",
-    "label": null,
-    "note": ""
+    "label": "qualify",
+    "note": "Qualifies: 8 sales roles (14.5% of 55), including an outbound SDR and new-business AEs. All 8 sales roles are in the snapshot's 30-day posting count. No senior sales hire. Industry is blank in the snapshot.",
+    "label_reason": "Qualifies: 8 sales roles (14.5% of 55), including an outbound SDR and new-business AEs. All 8 sales roles are in the snapshot's 30-day posting count. No senior sales hire. Industry is blank in the snapshot."
   },
   {
     "slug": "advocate",
@@ -492,8 +522,9 @@
       "sales_to_total_pct": 0.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: no open sales roles, so no outbound team is forming.",
+    "label_reason": "Rejects: no open sales roles, so no outbound team is forming."
   },
   {
     "slug": "airwallex",
@@ -508,8 +539,9 @@
       "sales_to_total_pct": 21.4
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: 622 open roles across Australia, Canada, and China. The ICP rejects enterprise-scale orgs with hundreds of open roles across many regions.",
+    "label_reason": "Rejects: 622 open roles across Australia, Canada, and China. The ICP rejects enterprise-scale orgs with hundreds of open roles across many regions."
   },
   {
     "slug": "calendly",
@@ -524,8 +556,9 @@
       "sales_to_total_pct": 0.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: no open sales roles, so no outbound team is forming.",
+    "label_reason": "Rejects: no open sales roles, so no outbound team is forming."
   },
   {
     "slug": "community",
@@ -540,8 +573,9 @@
       "sales_to_total_pct": 0.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: no open sales roles. Industry is hospitals and health care, outside B2B software.",
+    "label_reason": "Rejects: no open sales roles. Industry is hospitals and health care, outside B2B software."
   },
   {
     "slug": "filigran",
@@ -556,8 +590,9 @@
       "sales_to_total_pct": 0.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: no open sales roles, so no outbound team is forming. Industry is computer and network security, which would fit, but the motion is absent.",
+    "label_reason": "Rejects: no open sales roles, so no outbound team is forming. Industry is computer and network security, which would fit, but the motion is absent."
   },
   {
     "slug": "fivetran",
@@ -572,8 +607,9 @@
       "sales_to_total_pct": 24.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: 200 open roles across AMER, EMEA, and APAC. That meets the ICP bar for hundreds of open roles across many regions. One SDR/BDR role among 48 sales roles reads as an installed enterprise sales org.",
+    "label_reason": "Rejects: 200 open roles across AMER, EMEA, and APAC. That meets the ICP bar for hundreds of open roles across many regions. One SDR/BDR role among 48 sales roles reads as an installed enterprise sales org."
   },
   {
     "slug": "harvey",
@@ -588,8 +624,9 @@
       "sales_to_total_pct": 18.1
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: 360 open roles across the US, Ireland, the UK, Spain, and Mexico. That is the enterprise-scale bar. 7 SDR/BDR roles would qualify a smaller board.",
+    "label_reason": "Rejects: 360 open roles across the US, Ireland, the UK, Spain, and Mexico. That is the enterprise-scale bar. 7 SDR/BDR roles would qualify a smaller board."
   },
   {
     "slug": "maven",
@@ -604,8 +641,9 @@
       "sales_to_total_pct": 0.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: no open sales roles, so no outbound team is forming.",
+    "label_reason": "Rejects: no open sales roles, so no outbound team is forming."
   },
   {
     "slug": "northside",
@@ -620,8 +658,9 @@
       "sales_to_total_pct": 0.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: no open sales roles. Industry is hospitals and health care, outside B2B software.",
+    "label_reason": "Rejects: no open sales roles. Industry is hospitals and health care, outside B2B software."
   },
   {
     "slug": "pearpop",
@@ -636,8 +675,9 @@
       "sales_to_total_pct": 0.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: no open sales roles, so no outbound team is forming.",
+    "label_reason": "Rejects: no open sales roles, so no outbound team is forming."
   },
   {
     "slug": "tempo",
@@ -652,8 +692,9 @@
       "sales_to_total_pct": 0.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: industry is software development, but there are no open sales roles.",
+    "label_reason": "Rejects: industry is software development, but there are no open sales roles."
   },
   {
     "slug": "verkada",
@@ -668,8 +709,9 @@
       "sales_to_total_pct": 33.5
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: 275 open roles and 92 sales roles across many cities. That is the enterprise-scale bar, even though industry is software development and 6 SDR/BDR roles are open.",
+    "label_reason": "Rejects: 275 open roles and 92 sales roles across many cities. That is the enterprise-scale bar, even though industry is software development and 6 SDR/BDR roles are open."
   },
   {
     "slug": "zeta",
@@ -684,7 +726,8 @@
       "sales_to_total_pct": 0.0
     },
     "model_said": "reject",
-    "label": null,
-    "note": ""
+    "label": "reject",
+    "note": "Rejects: no open sales roles, so no outbound team is forming.",
+    "label_reason": "Rejects: no open sales roles, so no outbound team is forming."
   }
 ]

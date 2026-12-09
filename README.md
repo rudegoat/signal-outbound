@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/rudegoat/signal-outbound/actions/workflows/ci.yml/badge.svg)](https://github.com/rudegoat/signal-outbound/actions/workflows/ci.yml)
 
-Signal-based outbound qualification: hiring signals from three public ATS platforms → rubric-scored LLM verdicts against a written ICP → an eval harness you can score once the set is labelled → guardrailed openers. No email is ever sent by this repo.
+Signal-based outbound qualification: hiring signals from three public ATS platforms → rubric-scored LLM verdicts against a written ICP → a hand-labelled eval of those verdicts → guardrailed openers. No email is ever sent by this repo.
 
 > 🌐 **Live demo instance on demo data:** [signal-outbound.vercel.app](https://signal-outbound.vercel.app) — a committed snapshot collected from the real public job-board APIs; Qualify calls the model. 🎥 **Demo video:** _Loom coming soon_
 
@@ -31,13 +31,13 @@ flowchart TD
     GUARD -->|"violation - regenerate"| OP
     GUARD -->|pass| CSV["qualified.csv + openers.csv"]
 
-    HUMAN["Human labels<br/>eval/eval_set.json<br/>unlabelled in this repo"] --> EVAL
-    Q -.->|verdicts| EVAL["Eval harness<br/>accuracy, precision, recall<br/>once the set is labelled"]
+    HUMAN["Human labels<br/>eval/eval_set.json<br/>43 companies"] --> EVAL
+    Q -.->|verdicts| EVAL["Eval harness<br/>23/43 accuracy<br/>eval/history.md"]
 ```
 
 ## What makes this not a toy
 
-- **The eval harness is the point.** `eval/eval_set.json` is shaped for human labels; `python -m eval.eval` scores the qualifier (accuracy/precision/recall + confusion matrix + per-miss reasoning) per `PROMPT_VERSION` and appends a local scoreboard. Every committed label is still null, so the repo has no scored run and this README does not quote an accuracy. Prompt changes are measured once you label, not vibed.
+- **The eval harness is the point.** `eval/eval_set.json` holds a reviewer's qualify/reject label and a `label_reason` for all 43 companies, decided from `config/icp.md` and the committed job-board snapshot. `python -m eval.eval` scores the committed verdicts in `fixtures/verdicts.json` (prompt `v4-rubric`; the same file `MOCK=true` uses) and writes `eval/history.md`. Labels hand-assigned against the written ICP by a reviewer, n=43, demo data. On that run the qualifier agrees with **23/43** labels (accuracy), precision is **6/6**, recall is **6/26**. Confusion matrix: true positive 6, false positive 0, false negative 20, true negative 17. The model never qualified a company the reviewer rejected, and it missed 20 companies the reviewer qualified. Counts are exact, not rounded. Boundary calls are listed in `eval/history.md`.
 - **The qualifier discriminates.** Tailscale scores 82 (dedicated SDR hiring, recent postings); Community Health Systems scores a flat 0 — *"24.7k employees, zero open sales roles, a healthcare operations organization, not a B2B SaaS company."* Judgement, not keyword matching.
 - **Rubric scoring, because a single number collapses.** The first prompt returned the identical score of 15 for twelve different companies, which makes ranking and eval meaningless. The model now scores four dimensions separately and a validator rejects output where they don't sum to the reported total — it has to show its work. Result: 29 distinct scores across 43 companies.
 - **Recency is part of the signal.** A six-month-old open req is much weaker evidence than one posted last week, so `sales_roles_posted_30d` is computed explicitly rather than left for the model to infer.
@@ -53,7 +53,10 @@ flowchart TD
 | ATS sources | Greenhouse, Lever, Ashby (Ashby ~doubled mid-market coverage) |
 | Score dispersion | 29 distinct scores across 43 companies, range 0–82 |
 | Before the rubric | 12 companies shared the identical score of 15 |
-| Qualified by the current ICP | 6 of 43 |
+| Qualified by the model on this snapshot | 6 of 43 |
+| Hand labels: qualify | 26 of 43 |
+| Hand labels: reject | 17 of 43 |
+| Agreement with hand labels | accuracy 23/43, precision 6/6, recall 6/26 |
 | Rubric enforcement | verdicts whose four dimensions don't sum to the reported score are rejected and retried |
 | Qualification cost | ~$0.01 per company on Haiku |
 
@@ -72,7 +75,7 @@ MOCK=true python -m app.runner        # fixture signals + canned verdicts
 ```bash
 cp .env.example .env                  # Anthropic key
 python -m app.runner                  # collect live -> qualify -> openers -> CSVs
-python -m eval.eval                   # score the qualifier against your labels
+python -m eval.eval                   # score committed verdicts vs hand labels; writes eval/history.md
 python -m app.main                    # web demo (gated). /docs stays off unless ENABLE_DOCS=true
 ```
 
@@ -80,15 +83,40 @@ python -m app.main                    # web demo (gated). /docs stays off unless
 
 ```bash
 python -m eval.label      # walk the companies one at a time, one keypress each
-python -m eval.eval       # score the qualifier against your labels
+python -m eval.eval       # score committed verdicts; writes eval/history.md
 ```
 
 `eval.label` shows each company's hiring signals and takes `q` (qualify),
 `r` (reject) or `s` (skip), saving after every answer so it can be resumed.
-The labels are a human's judgement of the ICP. `python -m eval.eval` then
-scores the model against those labels, per prompt version, and appends one
-row to a local scoreboard. That file is created on the first scored run and
-is not in the repo today: every `label` in `eval/eval_set.json` is still null.
+Labels hand-assigned against the written ICP by a reviewer, n=43, demo data.
+`python -m eval.eval` scores `fixtures/verdicts.json` against them and writes
+`eval/history.md` (date, commit, exact accuracy/precision/recall, confusion matrix, misses).
+Pass `--live` to call the model instead of the committed verdicts.
+
+The 20 misses, where the reviewer said qualify and the committed verdict says reject:
+
+- Abnormal Security
+- Airlock Digital
+- Amplitude
+- Carta
+- ClickUp
+- Culture Amp
+- Delinea
+- Grafana Labs
+- Greenhouse
+- Hightouch
+- Iterable
+- Kong
+- Mercury
+- Outreach
+- Pigment
+- Plaid
+- Pleo
+- Postman
+- Profound
+- Vanta
+
+No committed qualify verdict disagreed with a reject label.
 
 ## Tools and APIs used
 
