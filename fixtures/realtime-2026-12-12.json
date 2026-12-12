@@ -1,0 +1,184 @@
+{
+  "collected_at": "2026-12-12T09:50:48.043803+00:00",
+  "label": "Real run on 12 December 2026",
+  "note": "Public Greenhouse and Ashby job-board APIs only. Counts come from app.collector.summarize on those responses. No model scores and no vendor headcounts.",
+  "companies": [
+    {
+      "company": "Tailscale",
+      "source": "greenhouse",
+      "slug": "tailscale",
+      "total_open_roles": 90,
+      "sales_roles": 18,
+      "sales_to_total_pct": 20.0,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 3,
+      "sales_roles_posted_30d": 18,
+      "sales_titles": [
+        "Customer Account Executive",
+        "Director, APAC Go-to-Market",
+        "Director, Revenue Enablement",
+        "Enterprise Account Executive",
+        "GTM Engineer",
+        "Senior Customer Account Executive",
+        "Senior New Business Account Executive",
+        "Strategic Enterprise Account Executive"
+      ],
+      "locations": [
+        "Hybrid (Denver, Colorado, United States)",
+        "Hybrid (London, England, United Kingdom)",
+        "Hybrid (Toronto, Ontario)",
+        "Hybrid (Vancouver, British Columbia)",
+        "Remote (Canada)",
+        "Remote (New York, New York, United States)"
+      ],
+      "board_name_from_api": "Tailscale",
+      "name_source": "api"
+    },
+    {
+      "company": "Cognism",
+      "source": "greenhouse",
+      "slug": "cognism",
+      "total_open_roles": 6,
+      "sales_roles": 1,
+      "sales_to_total_pct": 16.7,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 1,
+      "sales_roles_posted_30d": 1,
+      "sales_titles": [
+        "Sales Director, France"
+      ],
+      "locations": [
+        "Paris"
+      ],
+      "board_name_from_api": "Cognism",
+      "name_source": "api"
+    },
+    {
+      "company": "Honeycomb.io",
+      "source": "greenhouse",
+      "slug": "honeycomb",
+      "total_open_roles": 17,
+      "sales_roles": 4,
+      "sales_to_total_pct": 23.5,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 0,
+      "sales_roles_posted_30d": 2,
+      "sales_titles": [
+        "Enterprise Account Executive - Central",
+        "Enterprise Account Executive - East",
+        "Enterprise Account Executive - West",
+        "Mid Market Account Executive"
+      ],
+      "locations": [
+        "Remote - United States"
+      ],
+      "board_name_from_api": "Honeycomb.io",
+      "name_source": "api"
+    },
+    {
+      "company": "Grafana Labs",
+      "source": "greenhouse",
+      "slug": "grafanalabs",
+      "total_open_roles": 123,
+      "sales_roles": 21,
+      "sales_to_total_pct": 17.1,
+      "sdr_bdr_roles": 3,
+      "senior_sales_roles": 3,
+      "sales_roles_posted_30d": 15,
+      "sales_titles": [
+        "Commercial Account Executive, Growth | Remote | Germany",
+        "Enterprise Account Executive, Acquisition | DMV | Remote",
+        "Enterprise Account Executive, Acquisition | New York | Remote",
+        "Enterprise Account Executive, Acquisition | Tokyo, Japan",
+        "Enterprise Account Executive, Growth | Remote | Netherlands",
+        "Future Sales Openings: Account Executive, US |Remote|",
+        "Major Account Executive | Remote | Germany",
+        "Major Account Executive | Remote | Netherlands",
+        "Major Account Executive | Remote | Sweden",
+        "Majors Account Executive - Key Customers | Bay Area | Remote",
+        "Regional Sales Director, Enterprise Acquisition | West | Remote",
+        "Regional Sales Director, Growth (Germany)"
+      ],
+      "locations": [
+        "France (Remote)",
+        "Germany (Remote)",
+        "Japan (Remote)",
+        "Netherlands (Remote)",
+        "Sweden (Remote)",
+        "United States (Remote)"
+      ],
+      "board_name_from_api": "Grafana Labs",
+      "name_source": "api"
+    },
+    {
+      "company": "Vanta",
+      "source": "ashby",
+      "slug": "vanta",
+      "total_open_roles": 49,
+      "sales_roles": 20,
+      "sales_to_total_pct": 40.8,
+      "sdr_bdr_roles": 1,
+      "senior_sales_roles": 6,
+      "sales_roles_posted_30d": 4,
+      "sales_titles": [
+        "Account Executive - Japan",
+        "Account Executive, Early Stage",
+        "Account Executive, Early Stage - DACH",
+        "Account Executive, Early Stage - UK&I",
+        "Account Executive, Enterprise",
+        "Account Executive, Federal",
+        "Account Executive, LatAm (Brazil)",
+        "Account Executive, SLED Government - East",
+        "Director, GTM & G&A Recruiting",
+        "Head of Enterprise Sales, EMEA",
+        "Sales Development Representative, Enterprise",
+        "Senior Account Executive, Mid Market"
+      ],
+      "locations": [
+        "Dublin, Ireland",
+        "London, UK",
+        "Remote U.S.",
+        "San Francisco, CA",
+        "Tokyo, Japan",
+        "Washington, D.C."
+      ],
+      "board_name_from_api": null,
+      "name_source": "watchlist-slug-only",
+      "identity_note": "Ashby JSON has no organization name. A listed job URL is https://jobs.ashbyhq.com/vanta/7e8b02ec-cf23-41de-87c7-3910459f34a2 and the posting text begins \"At Vanta, our mission\"."
+    },
+    {
+      "company": "ClickUp",
+      "source": "ashby",
+      "slug": "clickup",
+      "total_open_roles": 50,
+      "sales_roles": 10,
+      "sales_to_total_pct": 20.0,
+      "sdr_bdr_roles": 0,
+      "senior_sales_roles": 5,
+      "sales_roles_posted_30d": 4,
+      "sales_titles": [
+        "Enterprise Account Executive - DACH- Germany Based",
+        "GTM DevOps Engineer",
+        "Growth Account Executive",
+        "Growth Account Executive - DACH",
+        "Senior Regional Director, Enterprise Sales EMEA",
+        "Senior Technical Account Manager (AMER)",
+        "Senior Technical Account Manager (EMEA)",
+        "Senior Technical Account Manager - Strategic Services (EMEA)",
+        "Staff Analyst, GTM",
+        "Technical Account Manager"
+      ],
+      "locations": [
+        "Ireland",
+        "Ireland - Dublin Office",
+        "Philippines",
+        "Remote",
+        "United Kingdom",
+        "United States"
+      ],
+      "board_name_from_api": null,
+      "name_source": "watchlist-slug-only",
+      "identity_note": "Ashby JSON has no organization name. A listed job URL is https://jobs.ashbyhq.com/clickup/1e8c7f3d-3cd6-4393-b17f-6a858f480ba9 and the posting text begins \"At ClickUp,\"."
+    }
+  ]
+}

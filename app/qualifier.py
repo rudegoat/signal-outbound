@@ -85,13 +85,23 @@ class ModelError(RuntimeError):
 
 
 class RealModel:
+    def __init__(self, api_key: str | None = None):
+        # A request key replaces the owner's env key for this object only.
+        self._api_key = api_key if api_key else config.ANTHROPIC_API_KEY
+
+    def __repr__(self) -> str:
+        return "RealModel(api_key='set')" if self._api_key else "RealModel(api_key='')"
+
     def complete(self, prompt: str) -> str:
         if len(prompt) > 24000:
             raise ModelError("prompt too large")
+        if not self._api_key:
+            log.warning("model request skipped: no api key")
+            raise ModelError("model provider unavailable")
         try:
             resp = httpx.post(
                 "https://api.anthropic.com/v1/messages",
-                headers={"x-api-key": config.ANTHROPIC_API_KEY,
+                headers={"x-api-key": self._api_key,
                          "anthropic-version": "2023-06-01",
                          "content-type": "application/json"},
                 json={"model": config.MODEL, "max_tokens": config.MAX_OUTPUT_TOKENS,
@@ -99,13 +109,14 @@ class RealModel:
                 timeout=60)
             resp.raise_for_status()
         except httpx.HTTPError as exc:
+            # Log the type only. The exception text can carry request headers.
             log.warning("model request failed: %s", type(exc).__name__)
-            raise ModelError("model provider unavailable") from exc
+            raise ModelError("model provider unavailable") from None
         try:
             return resp.json()["content"][0]["text"]
-        except (KeyError, IndexError, ValueError, TypeError) as exc:
+        except (KeyError, IndexError, ValueError, TypeError):
             log.warning("model response was not text")
-            raise ModelError("model provider unavailable") from exc
+            raise ModelError("model provider unavailable") from None
 
 
 
@@ -129,12 +140,12 @@ def _parse(raw: str) -> Verdict:
     return Verdict.model_validate(json.loads(plain_punctuation(text)))
 
 
-def qualify(company_signals: dict, model=None) -> Verdict:
+def qualify(company_signals: dict, model=None, *, api_key: str | None = None) -> Verdict:
     if config.MOCK:
         canned = json.loads((config.FIXTURES_DIR / "verdicts.json").read_text(encoding="utf-8"))
         return Verdict.model_validate(canned[company_signals["slug"]])
 
-    model = model or RealModel()
+    model = model or RealModel(api_key=api_key)
     icp = (config.CONFIG_DIR / "icp.md").read_text(encoding="utf-8")
     prompt = PROMPT.format(icp=icp, signals=json.dumps(company_signals, indent=1))
     last_error = ""

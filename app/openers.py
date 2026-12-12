@@ -55,14 +55,14 @@ def check_guardrails(opener: str, signals: dict) -> list[str]:
     return violations
 
 
-def generate_opener(signals: dict, angle: str, model=None) -> dict:
+def generate_opener(signals: dict, angle: str, model=None, *, api_key: str | None = None) -> dict:
     if config.MOCK:
         opener = (f"Saw {signals['company']} has {signals['sales_roles']} open sales roles "
                   f"including SDRs - usually the moment sequencing and coaching tooling "
                   f"gets decided for the new team.")
-        return {"opener": opener, "violations": [], "flagged": False}
+        return {"opener": opener, "violations": [], "flagged": False, "source": "template"}
 
-    model = model or RealModel()
+    model = model or RealModel(api_key=api_key)
     feedback = ""
     for attempt in range(3):
         opener = model.complete(PROMPT.format(

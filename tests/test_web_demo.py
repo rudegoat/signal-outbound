@@ -24,11 +24,18 @@ def test_homepage_states_the_demo_result_and_drops_the_prompt():
     assert "6 of 43" in page
     assert "29 distinct scores" in page
     assert "0–82" in page
-    assert "Live demo instance on demo data" in page
     assert 'id="access-key"' in page
-    assert "Save key" in page
-    assert "Locked" in page and "Unlocked" in page
-    assert "No key? Request access:" in page
+    assert 'id="anthropic-key"' in page
+    assert "Use your own keys" in page
+    assert "Remember on this device" in page
+    assert 'type="text"' in page and 'inputmode="url"' in page
+    assert 'type="url"' not in page
+    assert 'id="try-live"' in page
+    assert 'id="tab-live"' in page and 'aria-selected="true"' in page
+    assert page.index('id="tab-live"') < page.index('id="tab-sample"')
+    assert "console.anthropic.com/settings/keys" in page
+    assert "never stored server-side or logged" in page
+    assert "issued by Suraj" in page
     assert "mailto:surajsantlaniwork@gmail.com" in page
     assert "That access key was rejected" in page
     assert "prompt(" not in page
@@ -42,6 +49,8 @@ def test_homepage_states_the_demo_result_and_drops_the_prompt():
     assert "recall 6/26" in page
     assert "false negative 20" in page
     assert "still empty" not in page
+    assert "Real run on 12 December 2026" in page
+    assert "Real run on 2 August 2026" in page
     for company in ("Greenhouse", "Vanta", "Abnormal Security", "Pleo"):
         assert company in page
 
@@ -172,8 +181,8 @@ def test_sample_page_labels_bad_rows_and_shows_the_walkthrough():
     assert "Built by Suraj Santlani" in page
     assert "https://in.linkedin.com/in/freelancersuraj" in page
     assert "https://github.com/rudegoat" in page
-    assert "Limits and honesty" in page
     assert "How it works" in page
+    assert "max-width: 1120px" in page
 
 
 def test_live_qualify_reports_would_write_and_does_not_call_out(monkeypatch):
@@ -223,7 +232,7 @@ def test_model_failure_is_a_friendly_502(monkeypatch):
     monkeypatch.setattr(config, "MOCK", False)
     ratelimit.reset()
 
-    def explode(company, model=None):
+    def explode(company, model=None, api_key=None):
         raise ModelError("model provider unavailable")
 
     monkeypatch.setattr(web, "qualify", explode)
@@ -269,3 +278,146 @@ def test_live_scrub_drops_the_false_northside_headcount():
     assert "employee_count" not in cleaned
     assert "industry" not in cleaned
     assert cleaned["sales_roles"] == 0
+
+
+def test_domain_input_normalizes_and_qualifies_a_bare_host(monkeypatch):
+    monkeypatch.setattr(config, "WEBHOOK_SECRET", "expected")
+    monkeypatch.setattr(config, "MOCK", True)
+    ratelimit.reset()
+    client = TestClient(web.app)
+    res = client.post(
+        "/qualify",
+        json={"domain": "https://www.tailscale.com/careers/jobs?x=1"},
+        headers={"X-Webhook-Secret": "expected"},
+    )
+    assert res.status_code == 200, res.text
+    body = res.json()
+    assert body["run"]["domain"] == "https://www.tailscale.com"
+    assert body["run"]["mode"] == "snapshot"
+    assert body["run"]["slug"] == "tailscale"
+    assert body["verdict"]["score"] == 82
+    assert body["verdict"]["verdict"] == "qualify"
+    assert "ANTHROPIC" not in res.text
+    assert "WEBHOOK_SECRET" not in res.text
+
+    bare = client.post(
+        "/qualify",
+        json={"domain": "tailscale.com"},
+        headers={"X-Webhook-Secret": "expected"},
+    )
+    assert bare.status_code == 200
+    assert bare.json()["run"]["domain"] == "https://tailscale.com"
+
+    invalid = client.post(
+        "/qualify",
+        json={"domain": "not a domain"},
+        headers={"X-Webhook-Secret": "expected"},
+    )
+    assert invalid.status_code == 400
+    assert "tailscale.com" in invalid.json()["detail"]
+    assert "Please enter a URL" not in invalid.text
+
+    unknown = client.post(
+        "/qualify",
+        json={"domain": "www.contenttorque.com"},
+        headers={"X-Webhook-Secret": "expected"},
+    )
+    assert unknown.status_code == 400
+    assert "not on this watchlist" in unknown.json()["detail"]
+
+
+def test_own_key_is_used_instead_of_the_owner_key(monkeypatch, caplog):
+    import json as jsonlib
+    import logging
+
+    import httpx
+
+    owner = "sk-ant-owner-key-should-not-leak"
+    visitor = "sk-ant-visitor-key-1234567890"
+    monkeypatch.setattr(config, "WEBHOOK_SECRET", "expected")
+    monkeypatch.setattr(config, "ANTHROPIC_API_KEY", owner)
+    monkeypatch.setattr(config, "MOCK", False)
+    ratelimit.reset()
+    captured = {}
+
+    class Resp:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"content": [{"text": jsonlib.dumps({
+                "size_fit": 0,
+                "industry_fit": 0,
+                "motion_fit": 0,
+                "timing": 0,
+                "score": 0,
+                "verdict": "reject",
+                "reasoning": "No sales motion on this board.",
+                "key_signals": [],
+                "risks": [],
+                "suggested_angle": "",
+            })}]}
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        captured["key"] = (headers or {}).get("x-api-key")
+        return Resp()
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    caplog.set_level(logging.DEBUG)
+    client = TestClient(web.app)
+    signals = {"slug": "example", "company": "Example", "sales_roles": 1, "sdr_bdr_roles": 0}
+    res = client.post(
+        "/qualify",
+        json={"signals": signals, "anthropic_api_key": visitor},
+        headers={"X-Webhook-Secret": "wrong", "X-Anthropic-Key": visitor},
+    )
+    assert res.status_code == 200, res.text
+    assert captured["key"] == visitor
+    assert visitor not in res.text
+    assert owner not in res.text
+    assert visitor not in caplog.text
+    assert owner not in caplog.text
+
+    captured.clear()
+    owner_run = client.post(
+        "/qualify",
+        json={"signals": signals},
+        headers={"X-Webhook-Secret": "expected"},
+    )
+    assert owner_run.status_code == 200, owner_run.text
+    assert captured["key"] == owner
+    assert owner not in owner_run.text
+
+    rejected = client.post(
+        "/qualify",
+        json={"signals": signals},
+        headers={"X-Anthropic-Key": "too-short", "X-Webhook-Secret": "expected"},
+    )
+    assert rejected.status_code == 400
+    assert "doesn't look valid" in rejected.json()["detail"]
+
+
+def test_own_key_rate_limit_is_looser_than_the_demo_key(monkeypatch):
+    monkeypatch.setattr(config, "WEBHOOK_SECRET", "expected")
+    monkeypatch.setattr(config, "MOCK", True)
+    monkeypatch.setattr(ratelimit, "DEMO_RATE_PER_HOUR", 1)
+    monkeypatch.setattr(ratelimit, "DEMO_DAILY_CAP", 100)
+    ratelimit.reset()
+    client = TestClient(web.app)
+    own = {"X-Anthropic-Key": "sk-ant-own-key-1234567890abcd"}
+    for _ in range(2):
+        res = client.post("/qualify", json={"domain": "tailscale.com"}, headers=own)
+        assert res.status_code == 200, res.text
+        assert "sk-ant-own-key" not in res.text
+    ratelimit._own_ip_counts["testclient"] = (ratelimit._hour_key(), ratelimit.OWN_KEY_RATE_PER_HOUR)
+    blocked = client.post("/qualify", json={"domain": "tailscale.com"}, headers=own)
+    assert blocked.status_code == 429
+    assert "20 per hour" in blocked.json()["detail"]
+
+    ratelimit.reset()
+    demo = {"X-Webhook-Secret": "expected"}
+    assert client.post("/qualify", json={"domain": "tailscale.com"}, headers=demo).status_code == 200
+    limited = client.post("/qualify", json={"domain": "tailscale.com"}, headers=demo)
+    assert limited.status_code == 429
+    denied = client.post("/qualify", json={"domain": "tailscale.com"})
+    assert denied.status_code == 401

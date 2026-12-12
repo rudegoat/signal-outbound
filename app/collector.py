@@ -109,11 +109,46 @@ def summarize(company: str, source: str, slug: str, jobs: list[dict]) -> dict:
     }
 
 
+def load_boards() -> list[dict]:
+    data = yaml.safe_load((config.CONFIG_DIR / "companies.yaml").read_text(encoding="utf-8"))
+    return data or []
+
+
+def board_for_host(host: str) -> dict | None:
+    from app.domains import lookup_hosts
+
+    wanted = set(lookup_hosts(host))
+    for board in load_boards():
+        domain = str(board.get("domain") or "").strip().lower().rstrip(".")
+        if domain and domain in wanted:
+            return board
+    return None
+
+
+def collect_board(board: dict) -> dict | None:
+    """Fetch one public board. None means the board was missing or unreachable."""
+    fetcher = FETCHERS.get(board.get("source"))
+    if fetcher is None:
+        return None
+    try:
+        jobs = fetcher(board["slug"])
+    except httpx.HTTPError as exc:
+        log.warning("board %s failed: %s", board.get("slug"), type(exc).__name__)
+        return None
+    if jobs is None:
+        return None
+    summary = summarize(board["company"], board["source"], board["slug"], jobs)
+    for key in ("employee_count", "industry", "hq"):
+        if board.get(key):
+            summary[key] = board[key]
+    return summary
+
+
 def collect(limit: int | None = None) -> dict:
     if config.MOCK:
         return json.loads((config.FIXTURES_DIR / "signals.json").read_text(encoding="utf-8"))
 
-    boards = yaml.safe_load((config.CONFIG_DIR / "companies.yaml").read_text(encoding="utf-8"))
+    boards = load_boards()
     companies, missing = [], []
     for board in (boards[:limit] if limit else boards):
         fetcher = FETCHERS.get(board["source"])
