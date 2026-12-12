@@ -2,6 +2,25 @@
 
 Checked 9 December 2026 against the committed snapshot (`fixtures/signals.json`, collected 2 August 2026) and `fixtures/verdicts.json`. Job-board identity was rechecked on the public Greenhouse, Lever, and Ashby APIs the same day. Headcounts were checked against the pages linked below. Eval math was recomputed from `eval/eval_set.json` and the committed verdicts.
 
+## Real run on 12 December 2026
+
+`fixtures/realtime-2026-12-12.json` is a collector run, not a new model score. It was produced at `2026-12-12T09:50:48Z` by `app.collector.summarize` on the live public job-board responses. No vendor headcount was copied in. The model was not called: this environment has no Anthropic key, so the scored table on the page is still the 2 August 2026 verdict file. Those verdicts were not edited.
+
+| Board | What was requested | Name returned | Open roles | Sales | SDR/BDR | Posted in 30 days |
+|---|---|---|---|---|---|---|
+| Greenhouse `tailscale` | `GET https://boards-api.greenhouse.io/v1/boards/tailscale` and the jobs list | Tailscale | 90 | 18 | 0 | 18 |
+| Greenhouse `cognism` | `GET https://boards-api.greenhouse.io/v1/boards/cognism` and the jobs list | Cognism | 6 | 1 | 0 | 1 |
+| Greenhouse `honeycomb` | `GET https://boards-api.greenhouse.io/v1/boards/honeycomb` and the jobs list | Honeycomb.io | 17 | 4 | 0 | 2 |
+| Greenhouse `grafanalabs` | `GET https://boards-api.greenhouse.io/v1/boards/grafanalabs` and the jobs list | Grafana Labs | 123 | 21 | 3 | 15 |
+| Ashby `vanta` | `GET https://api.ashbyhq.com/posting-api/job-board/vanta` | No organization field. A listed job URL is `https://jobs.ashbyhq.com/vanta/7e8b02ec-cf23-41de-87c7-3910459f34a2` and the posting text begins "At Vanta, our mission". The row keeps the watchlist name. | 49 | 20 | 1 | 4 |
+| Ashby `clickup` | `GET https://api.ashbyhq.com/posting-api/job-board/clickup` | No organization field. A listed job URL is `https://jobs.ashbyhq.com/clickup/1e8c7f3d-3cd6-4393-b17f-6a858f480ba9` and the posting text begins "At ClickUp,". The row keeps the watchlist name. | 50 | 10 | 0 | 4 |
+
+Tailscale's open-role count was 55 in the 2 August snapshot, 89 when the board was rechecked on 9 December 2026, and 90 in this collect. The August score of 82 was not applied to the new counts.
+
+The README used to say firmographics come from AI-Ark. The collector does not call that API. Headcounts on the August rows are the vendor fields stored with that snapshot. The 12 December file has none.
+
+The page still shows the August model text, including sentences the 9 December audit marked ungrounded. Those notes are on the row. Scores were not rewritten.
+
 The qualifier is strict. That is a real result, not a rounding choice: accuracy 23/43, precision 6/6, recall 6/26, false negatives 20, false positives 0. Those counts were not changed. Verdict scores were not rewritten. Where a sentence in the model text contradicts the snapshot, the demo shows a note next to the original text.
 
 | Claim | Source checked | Verdict | Fix |

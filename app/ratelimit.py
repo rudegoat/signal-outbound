@@ -23,20 +23,30 @@ log = logging.getLogger(__name__)
 
 DEMO_RATE_PER_HOUR = config.DEMO_RATE_PER_HOUR
 DEMO_DAILY_CAP = config.DEMO_DAILY_CAP
+# Visitor-supplied provider keys. The owner is not paying, so the cap is looser
+# and the shared daily ceiling is not charged.
+OWN_KEY_RATE_PER_HOUR = 20
 
 _ip_counts: dict[str, tuple[str, int]] = {}
+_own_ip_counts: dict[str, tuple[str, int]] = {}
 _day_count = {"day": "", "n": 0}
 _lock = Lock()
 
 
 class RateLimited(Exception):
-    def __init__(self, retry_after: int, scope: str):
+    def __init__(self, retry_after: int, scope: str, *, own_key: bool = False):
         self.retry_after = max(1, int(retry_after))
         self.scope = scope
+        self.own_key = own_key
         if scope == "daily":
             message = (
                 "This demo has hit its daily cap on live runs, so new runs are paused. "
                 "Sample results stay available and do not use a key."
+            )
+        elif own_key:
+            message = (
+                "Too many runs with your own key from this network in the last hour "
+                "(20 per hour). Sample results stay available and do not use a key."
             )
         else:
             message = (
@@ -50,6 +60,7 @@ def reset() -> None:
     """Clear in-memory counters. Tests use this; a new process starts clean too."""
     with _lock:
         _ip_counts.clear()
+        _own_ip_counts.clear()
         _day_count["day"] = ""
         _day_count["n"] = 0
 
@@ -97,6 +108,10 @@ def _upstash_counts(ip_key: str, day_key: str) -> tuple[int, int]:
     return ip_count, day_count
 
 
+def _safe_id(client_id: str) -> str:
+    return "".join(ch for ch in client_id if ch.isalnum() or ch in ".:-")[:80] or "unknown"
+
+
 def _memory_check(client_id: str) -> None:
     hour = _hour_key()
     day = _day_key()
@@ -115,12 +130,59 @@ def _memory_check(client_id: str) -> None:
         _day_count["n"] += 1
 
 
-def check(client_id: str) -> None:
-    """Raise RateLimited when this IP is over the hourly cap or the day is full."""
+def _memory_own(client_id: str) -> None:
+    """Hourly cap only. Does not touch the owner's shared daily counter."""
+    hour = _hour_key()
+    with _lock:
+        stamp, count = _own_ip_counts.get(client_id, (hour, 0))
+        if stamp != hour:
+            stamp, count = hour, 0
+        if count >= OWN_KEY_RATE_PER_HOUR:
+            raise RateLimited(_seconds_until_next_hour(), "hour", own_key=True)
+        _own_ip_counts[client_id] = (stamp, count + 1)
+
+
+def _upstash_hourly(ip_key: str) -> int:
+    base = os.environ["UPSTASH_REDIS_REST_URL"].strip().rstrip("/")
+    token = os.environ["UPSTASH_REDIS_REST_TOKEN"].strip()
+    commands = [
+        ["INCR", ip_key],
+        ["EXPIRE", ip_key, 7200],
+    ]
+    resp = httpx.post(
+        f"{base}/pipeline",
+        headers={"Authorization": f"Bearer {token}"},
+        json=commands,
+        timeout=5.0,
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    return int(data[0]["result"] if isinstance(data[0], dict) else data[0])
+
+
+def check(client_id: str, *, own_key: bool = False) -> None:
+    """Raise RateLimited when this IP is over its cap.
+
+    own_key uses 20 runs an hour and does not consume the owner's daily cap.
+    """
+    if own_key:
+        if upstash_configured():
+            safe = _safe_id(client_id)
+            try:
+                ip_count = _upstash_hourly(f"so:own:h:{safe}:{_hour_key()}")
+            except httpx.HTTPError:
+                log.warning("upstash rate limit unreachable; using in-memory counters")
+                _memory_own(client_id)
+                return
+            if ip_count > OWN_KEY_RATE_PER_HOUR:
+                raise RateLimited(_seconds_until_next_hour(), "hour", own_key=True)
+            return
+        _memory_own(client_id)
+        return
     if upstash_configured():
         hour = _hour_key()
         day = _day_key()
-        safe = "".join(ch for ch in client_id if ch.isalnum() or ch in ".:-")[:80] or "unknown"
+        safe = _safe_id(client_id)
         try:
             ip_count, day_count = _upstash_counts(f"so:h:{safe}:{hour}", f"so:d:{day}")
         except httpx.HTTPError:

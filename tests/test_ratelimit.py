@@ -108,6 +108,43 @@ def test_upstash_over_cap_is_429_shaped(monkeypatch):
     assert exc.value.scope == "hour"
 
 
+def test_own_key_hourly_cap_does_not_use_the_owner_daily_counter(monkeypatch):
+    monkeypatch.setattr(ratelimit, "DEMO_RATE_PER_HOUR", 1)
+    monkeypatch.setattr(ratelimit, "DEMO_DAILY_CAP", 1)
+    for _ in range(20):
+        check("9.9.9.9", own_key=True)
+    with pytest.raises(RateLimited) as exc:
+        check("9.9.9.9", own_key=True)
+    assert exc.value.own_key is True
+    assert exc.value.scope == "hour"
+    # The owner's daily counter was not charged, so a demo run still fits.
+    check("8.8.8.8")
+
+
+def test_own_key_upstash_skips_the_shared_daily_key(monkeypatch):
+    monkeypatch.setenv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io")
+    monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", "secret-token")
+    calls = {}
+
+    class Resp:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return [{"result": 1}, {"result": 1}]
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        calls["json"] = json
+        return Resp()
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    check("203.0.113.9", own_key=True)
+    assert calls["json"][0][0] == "INCR"
+    assert calls["json"][0][1].startswith("so:own:h:")
+    assert len(calls["json"]) == 2
+    assert all("so:d:" not in cmd[1] for cmd in calls["json"])
+
+
 def test_upstash_failure_falls_back_to_memory(monkeypatch):
     monkeypatch.setenv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io")
     monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", "secret-token")

@@ -79,7 +79,7 @@ python -m eval.eval                   # score committed verdicts vs hand labels;
 python -m app.main                    # web demo (gated). /docs stays off unless ENABLE_DOCS=true
 ```
 
-Live runs (`POST /qualify` and `POST /collect`) need `WEBHOOK_SECRET` and are rate limited: `DEMO_RATE_PER_HOUR` (default 5 per IP) and `DEMO_DAILY_CAP` (default 40 across every visitor). Counters are in-memory on each serverless instance unless `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are set. `ENABLE_WRITES` defaults off. This repo does not create CRM records or post to Slack; a live result says `would write: ...` instead. LLM calls use at most 1024 output tokens.
+Live runs (`POST /qualify` and `POST /collect`) accept either the demo access key (`WEBHOOK_SECRET`, sent as `X-Webhook-Secret`) or the visitor's own Anthropic key for that request only (`X-Anthropic-Key` or `anthropic_api_key` in the JSON body). A visitor key is used instead of `ANTHROPIC_API_KEY`, is never logged or stored, and is capped at 20 runs per IP per hour. It does not consume the owner's daily cap. The demo access key uses the owner's key and the tighter caps: `DEMO_RATE_PER_HOUR` (default 5 per IP) and `DEMO_DAILY_CAP` (default 40 across every visitor). Counters are in-memory on each serverless instance unless `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are set. `ENABLE_WRITES` defaults off. This repo does not create CRM records or post to Slack; a live result says `would write: ...` instead. LLM calls use at most 1024 output tokens. A company website field accepts a bare domain, a www host, or a full URL; the server adds `https://` and drops the path.
 
 A walkthrough video is optional. Commit it at `public/walkthrough.mp4` (served at `/walkthrough.mp4`). An optional poster is `public/walkthrough-poster.jpg`. The section stays hidden until that file exists.
 
@@ -129,7 +129,7 @@ No committed qualify verdict disagreed with a reject label.
 | Signal sources | Greenhouse Job Board API, Lever Postings API, Ashby Job Board API — all public, no auth, no scraping |
 | LLM | Anthropic Claude API (Messages) — `claude-haiku-4-5` by default |
 | Schema enforcement | pydantic, including a validator that rejects verdicts whose dimensions don't sum to the reported score |
-| Firmographics | AI-Ark company search (headcount, industry) |
+| Firmographics | Headcount and industry fields on `config/companies.yaml`. The collector does not call an enrichment API. |
 | Config | YAML watchlist and a Markdown ICP the revenue team can edit |
 | Key libraries | httpx, pydantic, PyYAML, python-dotenv |
 | Language / runtime | Python 3.11+, FastAPI, Uvicorn |
